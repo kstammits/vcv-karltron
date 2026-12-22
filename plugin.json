@@ -1,0 +1,77 @@
+{
+  "slug": "karltron",
+  "name": "karltron",
+  "version": "2.5.0",
+  "license": "proprietary",
+  "brand": "karltron",
+  "author": "",
+  "authorEmail": "",
+  "authorUrl": "",
+  "pluginUrl": "",
+  "manualUrl": "",
+  "sourceUrl": "",
+  "donateUrl": "",
+  "changelogUrl": "",
+  "modules": [
+    {
+      "slug": "module1",
+      "name": "module1",
+      "description": "",
+      "tags": []
+    },
+    {
+      "slug": "mult",
+      "name": "Mult",
+      "description": "Passive mult: 3 sets of 4 jacks; normalization switch chains adjacent sets like the hardware jumper",
+      "tags": [
+        "Mult",
+        "Utility"
+      ]
+    },
+    {
+      "slug": "uvco",
+      "name": "uVCO",
+      "description": "Utility VCO: saw core with triangle + sine converters and PW square; hard sync resets waveforms; 0.1 Hz to >15 kHz",
+      "tags": [
+        "VCO",
+        "Oscillator"
+      ]
+    },
+    {
+      "slug": "ad-ar",
+      "name": "AD/AR",
+      "description": "555-style envelope: AD or AR mode, gate/mute/trig switch, manual trigger button, +/-10 V buffered outputs",
+      "tags": [
+        "Envelope",
+        "AD"
+      ]
+    },
+    {
+      "slug": "mixer",
+      "name": "Mixer",
+      "description": "DC-coupled 4-channel summing bus with per-channel level and master",
+      "tags": [
+        "Mixer",
+        "Utility"
+      ]
+    },
+    {
+      "slug": "dual-delay",
+      "name": "Dual Delay",
+      "description": "Two PT2399-style digital delays with brightness, sustain/feedback, dry-wet and A-B crossfaders",
+      "tags": [
+        "Delay",
+        "Effect"
+      ]
+    },
+    {
+      "slug": "tm2",
+      "name": "TM2",
+      "description": "Dual random-voltage sequencer: turing or 256-note pattern mode, prob/length/atten per channel",
+      "tags": [
+        "Sequencer",
+        "Random"
+      ]
+    }
+  ]
+}

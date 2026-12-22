@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="60.96mm"
+   height="128.5mm"
+   viewBox="0 0 60.96 128.5"
+   version="1.1"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:xlink="http://www.w3.org/1999/xlink">
+  <rect x="0" y="0" width="60.96" height="128.5" fill="#f2f0ea"/>
+  <ellipse cx="5" cy="4" rx="2.4" ry="1.3" fill="#b9bdc2"/>
+  <ellipse cx="5" cy="4" rx="1.6" ry="0.7" fill="#222"/>
+  <ellipse cx="56" cy="4" rx="2.4" ry="1.3" fill="#b9bdc2"/>
+  <ellipse cx="56" cy="4" rx="1.6" ry="0.7" fill="#222"/>
+  <ellipse cx="5" cy="124.5" rx="2.4" ry="1.3" fill="#b9bdc2"/>
+  <ellipse cx="5" cy="124.5" rx="1.6" ry="0.7" fill="#222"/>
+  <ellipse cx="56" cy="124.5" rx="2.4" ry="1.3" fill="#b9bdc2"/>
+  <ellipse cx="56" cy="124.5" rx="1.6" ry="0.7" fill="#222"/>
+  <text x="30.5" y="10" font-family="Arial Rounded MT Bold" font-size="5" font-weight="bold" text-anchor="middle" fill="#111">Dual Delay</text>
+  <text x="31" y="34" font-family="Helvetica" font-size="2.4" text-anchor="middle" fill="#333">time</text>
+  <text x="50" y="46.5" font-family="Helvetica" font-size="2.2" text-anchor="middle" fill="#333">dry wet</text>
+  <text x="31" y="62" font-family="Helvetica" font-size="2.4" text-anchor="middle" fill="#333">bright</text>
+  <text x="50" y="76.5" font-family="Helvetica" font-size="2.4" text-anchor="middle" fill="#333">A &#8722; B</text>
+  <text x="31" y="89" font-family="Helvetica" font-size="2.4" text-anchor="middle" fill="#333">sustain</text>
+  <text x="28" y="92.5" font-family="Helvetica" font-size="2.2" text-anchor="middle" fill="#333">sep</text>
+  <text x="24.5" y="106.5" font-family="Helvetica" font-size="2" text-anchor="middle" fill="#333">m</text>
+  <text x="31.5" y="106.5" font-family="Helvetica" font-size="2" text-anchor="middle" fill="#333">x</text>
+  <text x="4.5" y="99" font-family="Helvetica" font-size="2.2" text-anchor="middle" fill="#333" transform="rotate(-90 4.5 97)">in</text>
+  <text x="17" y="107.5" font-family="Helvetica" font-size="3.5" font-weight="bold" text-anchor="middle" fill="#111">A</text>
+  <text x="37" y="107.5" font-family="Helvetica" font-size="3.5" font-weight="bold" text-anchor="middle" fill="#111">B</text>
+  <text x="52" y="116.5" font-family="Helvetica" font-size="2.4" text-anchor="middle" fill="#333">mix</text>
+  <text x="4.5" y="121" font-family="Helvetica" font-size="2.2" text-anchor="middle" fill="#333" transform="rotate(-90 4.5 120)">out</text>
+</svg>

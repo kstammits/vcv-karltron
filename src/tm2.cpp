@@ -1,0 +1,139 @@
+// karltron TM2 — dual random-voltage sequencer, TM-inspired (karltron.com/tm2)
+// Karl's own design; the Arduino Nano firmware (github.com/kstammits/
+// ArduinoEurorack TM2) is the behavioral spec, ported here sample-accurate:
+//   - Turing mode: per step, the running value may be replaced by a random one;
+//     full CW prob = 50% flip rate (firmware: P > random(0,2048))
+//   - Pattern (deterministic) mode: Prob knob = start position in a 256-note
+//     script (SEQMEM tables, verbatim from the firmware)
+//   - Length knob = 1..32 steps; Atten = passive output attenuator
+//   - left trig normals to right: B trig follows A when B is unconnected
+//   - DAC 12-bit 0..4095 -> 0..5 V out; LED flashes on each step
+// Panel per ModularGrid render: 2 cols x 3 rows of metal-top knobs, mode
+// toggles, green LEDs, trig + out jacks, snail bottom.
+#include "plugin.hpp"
+#include "knob.hpp"
+#include "snail.hpp"
+#include "switches.hpp"
+#include "tm2seqmem.hpp"
+#include <random>
+
+struct TMChannel {
+	int mem[32];
+	int step = 0;
+	float outV = 0.f;
+	bool trigPrev = false;
+	bool fired = false;
+
+	TMChannel() {
+		for (int i = 0; i < 32; i++) mem[i] = 1 + (int)(random::uniform() * 4093.f);
+		fired = true; // firmware pretends one trigger on bootup
+	}
+};
+
+struct TM2 : Module {
+	enum ParamId {
+		PROB_A, LEN_A, ATT_A, MODE_A,
+		PROB_B, LEN_B, ATT_B, MODE_B,
+		PARAMS_LEN
+	};
+	enum InputId { TRIG_A_INPUT, TRIG_B_INPUT, INPUTS_LEN };
+	enum OutputId { OUT_A_OUTPUT, OUT_B_OUTPUT, OUTPUTS_LEN };
+	enum LightId { LED_A, LED_B, LIGHTS_LEN };
+
+	TMChannel chA, chB;
+
+	TM2() {
+		config(PARAMS_LEN, INPUTS_LEN, OUTPUTS_LEN, LIGHTS_LEN);
+		configParam(PROB_A, 0.f, 1.f, 0.f, "Probability of change (0 = repeat, 1 = 50% random)");
+		configParam(LEN_A, 0.f, 1.f, 0.25f, "Sequence length (1 .. 32 steps)");
+		configParam(ATT_A, 0.f, 1.f, 1.f, "Output attenuation");
+		configSwitch(MODE_A, 0.f, 1.f, 0.f, "Mode (turing / pattern)");
+		configParam(PROB_B, 0.f, 1.f, 0.f, "Probability of change (0 = repeat, 1 = 50% random)");
+		configParam(LEN_B, 0.f, 1.f, 0.25f, "Sequence length (1 .. 32 steps)");
+		configParam(ATT_B, 0.f, 1.f, 1.f, "Output attenuation");
+		configSwitch(MODE_B, 0.f, 1.f, 0.f, "Mode (turing / pattern)");
+		configInput(TRIG_A_INPUT, "Trig A");
+		configInput(TRIG_B_INPUT, "Trig B (normalled from A)");
+		configOutput(OUT_A_OUTPUT, "Out A (0 .. 5 V)");
+		configOutput(OUT_B_OUTPUT, "Out B (0 .. 5 V)");
+	}
+
+	// one firmware trigger: advance, maybe re-randomize, latch the output
+	void step(TMChannel& c, const int* script, float prob, float lenP, bool pattern,
+		float atten, float& flash) {
+		int patLen = (int)(lenP * 1023.f / 32.f) + 1; // firmware: POT/32+1
+		c.step = (c.step + 1) % patLen;
+		int val;
+		if (pattern) {
+			int base = (int)(prob * 1023.f) / 4; // firmware: P/4, 0..255
+			int ii = (base + c.step) % 256;
+			val = script[ii];
+		} else {
+			// full CW = 50% flip; prob knob scales the 0..2048 threshold
+			if (random::uniform() < prob * 0.5f) {
+				c.mem[c.step] = 1 + (int)(random::uniform() * 4093.f);
+			}
+			val = c.mem[c.step];
+		}
+		c.outV = (val / 4095.f) * 5.f * atten;
+		flash = 1.f;
+	}
+
+	void process(const ProcessArgs& args) override {
+		// trig B normalled from A when unconnected
+		float tA = inputs[TRIG_A_INPUT].getVoltage();
+		float tB = inputs[TRIG_B_INPUT].isConnected()
+			? inputs[TRIG_B_INPUT].getVoltage()
+			: tA;
+		bool hiA = tA > 1.f, hiB = tB > 1.f;
+		bool edgeA = hiA && !chA.trigPrev, edgeB = hiB && !chB.trigPrev;
+		chA.trigPrev = hiA;
+		chB.trigPrev = hiB;
+
+		float flashA = 0.f, flashB = 0.f;
+		if (chA.fired || edgeA) {
+			step(chA, SEQMEM1, params[PROB_A].getValue(), params[LEN_A].getValue(),
+				params[MODE_A].getValue() > 0.5f, params[ATT_A].getValue(), flashA);
+			chA.fired = false;
+		}
+		if (chB.fired || edgeB) {
+			step(chB, SEQMEM2, params[PROB_B].getValue(), params[LEN_B].getValue(),
+				params[MODE_B].getValue() > 0.5f, params[ATT_B].getValue(), flashB);
+			chB.fired = false;
+		}
+		outputs[OUT_A_OUTPUT].setVoltage(chA.outV);
+		outputs[OUT_B_OUTPUT].setVoltage(chB.outV);
+		lights[LED_A].setSmoothBrightness(flashA, args.sampleTime);
+		lights[LED_B].setSmoothBrightness(flashB, args.sampleTime);
+	}
+};
+
+struct TM2Widget : ModuleWidget {
+	TM2Widget(TM2* module) : ModuleWidget(module) {
+		setPanel(createPanel(asset::plugin(pluginInstance, "res/tm2.svg")));
+
+		const float xs[2] = {11.f, 29.f};
+		const float ys[3] = {22.f, 45.f, 68.f};
+		for (int c = 0; c < 2; c++) {
+			addParam(createParamCentered<MetalKnob>(mm2px(Vec(xs[c], ys[0])), module, TM2::PROB_A + c * 4));
+			addParam(createParamCentered<MetalKnob>(mm2px(Vec(xs[c], ys[1])), module, TM2::LEN_A + c * 4));
+			addParam(createParamCentered<MetalKnob>(mm2px(Vec(xs[c], ys[2])), module, TM2::ATT_A + c * 4));
+		}
+
+		for (int c = 0; c < 2; c++) {
+			LeverSwitch* m = createParamCentered<LeverSwitch>(mm2px(Vec(xs[c], 86.f)), module, TM2::MODE_A + c * 4);
+			addParam(m);
+			m->positions = 2;
+			addChild(createLightCentered<MediumLight<GreenLight>>(mm2px(Vec(xs[c], 96.f)), module, TM2::LED_A + c));
+			addInput(createInputCentered<PJ301MPort>(mm2px(Vec(xs[c], 106.f)), module, TM2::TRIG_A_INPUT + c));
+			addOutput(createOutputCentered<PJ301MPort>(mm2px(Vec(xs[c], 117.f)), module, TM2::OUT_A_OUTPUT + c));
+		}
+
+		SnailWidget* sn = new SnailWidget();
+		sn->box.pos = mm2px(Vec(16.f, 120.5f));
+		sn->box.size = mm2px(Vec(13.f, 7.15f));
+		addChild(sn);
+	}
+};
+
+Model* modelTM2 = createModel<TM2, TM2Widget>("tm2");

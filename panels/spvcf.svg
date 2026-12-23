@@ -6,16 +6,17 @@
    version="1.1"
    xmlns="http://www.w3.org/2000/svg"
    xmlns:xlink="http://www.w3.org/1999/xlink">
-  <rect x="0" y="0" width="40.64" height="128.5" fill="#f2f0ea"/>
+  <!-- panel background punched at the mount holes (nonzero winding: outer CW,
+       holes CCW) so the rack rails underneath show through the holes -->
+  <path fill="#f2f0ea" d="M0 0 H40.64 V128.5 H0 Z M9.04 0.8 L6.44 0.8 A2.2 2.2 0 0 0 6.44 5.2 L9.04 5.2 A2.2 2.2 0 0 0 9.04 0.8 Z M9.04 123.3 L6.44 123.3 A2.2 2.2 0 0 0 6.44 127.7 L9.04 127.7 A2.2 2.2 0 0 0 9.04 123.3 Z"/>
   <!-- measured from mg_spvcf.jpg: knobs (27.4,21.5)/(12,34.2)/(27.3,47.7)/(11.8,60.1);
        one gold trim (27.8,36.3); 9 jacks in 3 rows: v/o FM Res (labels above),
        Lo Med Hi (labels below, rotated "in" left), 3 passive taps (black rings,
-       rotated "out" left); philips screws top/bottom left, not stadium holes -->
-  <!-- philips screws top/bottom left (hardware photo) -->
-  <circle cx="6.7" cy="3.3" r="2.8" fill="#c9c9c9"/><circle cx="6.7" cy="3.3" r="2.4" fill="#dadada"/>
-  <line x1="5.1" y1="3.3" x2="8.3" y2="3.3" stroke="#909090" stroke-width="0.5"/><line x1="6.7" y1="1.7" x2="6.7" y2="4.9" stroke="#909090" stroke-width="0.5"/>
-  <circle cx="6.7" cy="125.2" r="2.8" fill="#c9c9c9"/><circle cx="6.7" cy="125.2" r="2.4" fill="#dadada"/>
-  <line x1="5.1" y1="125.2" x2="8.3" y2="125.2" stroke="#909090" stroke-width="0.5"/><line x1="6.7" y1="123.6" x2="6.7" y2="126.8" stroke="#909090" stroke-width="0.5"/>
+       rotated "out" left); stadium mount holes top/bottom left, punched -->
+  <!-- stadium mount-hole rims, stroke only: the hole itself is the punched
+       background above, rails show through -->
+  <path fill="none" stroke="#8f8f8f" stroke-width="0.35" d="M9.04 0.8 L6.44 0.8 A2.2 2.2 0 0 0 6.44 5.2 L9.04 5.2 A2.2 2.2 0 0 0 9.04 0.8 Z"/>
+  <path fill="none" stroke="#8f8f8f" stroke-width="0.35" d="M9.04 123.3 L6.44 123.3 A2.2 2.2 0 0 0 6.44 127.7 L9.04 127.7 A2.2 2.2 0 0 0 9.04 123.3 Z"/>
   <text x="21.5" y="8.5" font-family="Arial Rounded MT Bold" font-size="5.5" font-weight="bold" text-anchor="middle" fill="#111">spVCF</text>
   <!-- knob range ticks (silkscreen, per hardware photo) -->
   <line x1="20.2" y1="14.3" x2="17.8" y2="11.9" stroke="#333" stroke-width="0.35"/><line x1="34.6" y1="14.3" x2="37.0" y2="11.9" stroke="#333" stroke-width="0.35"/>

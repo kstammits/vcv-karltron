@@ -77,9 +77,8 @@ struct ShadyWidget : ModuleWidget {
 		}
 
 		// big snail bottom-right, per the hardware render (~11-30 x 116-128);
-		// white ink on the black panel, like the hardware
+		// light panel -> house black ink
 		SnailWidget* sn = new SnailWidget();
-		sn->white = true;
 		sn->box.pos = mm2px(Vec(10.2f, 116.3f));
 		sn->box.size = mm2px(Vec(19.8f, 10.89f));
 		addChild(sn);

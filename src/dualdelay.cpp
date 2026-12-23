@@ -151,8 +151,8 @@ struct DualDelayWidget : ModuleWidget {
 		addOutput(createOutputCentered<PJ301MPort>(mm2px(Vec(52.f, 108.f)), module, DualDelay::MIX_OUTPUT));
 
 		SnailWidget* sn = new SnailWidget();
-		sn->box.pos = mm2px(Vec(22.f, 119.5f));
-		sn->box.size = mm2px(Vec(13.f, 7.15f));
+		sn->box.pos = mm2px(Vec(19.1f, 115.7f));
+		sn->box.size = mm2px(Vec(22.2f, 12.2f));
 		addChild(sn);
 	}
 };

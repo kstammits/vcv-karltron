@@ -30,6 +30,29 @@ struct TMChannel {
 	}
 };
 
+// Length display: show the real step count (1..32) instead of the raw 0..1
+// knob value. Same formula the model uses for patLen (firmware POT/32+1), so
+// the tooltip always reads what the sequencer is actually on.
+// Rack formats the value with %g, where precision = SIGNIFICANT DIGITS
+// (0 -> 1 digit -> "1e+01" at 10, and 15 would round to "2e+01"). Steps are
+// integers 1..32, so 2 significant digits renders every value as a plain
+// integer, no scientific notation, no rounding.
+struct LenQuantity : ParamQuantity {
+	LenQuantity() {
+		displayPrecision = 2;
+	}
+
+	float getDisplayValue() override {
+		return (float)((int)(getValue() * 1023.f / 32.f) + 1);
+	}
+
+	void setDisplayValue(float displayValue) override {
+		int s = math::clamp((int)(displayValue + 0.5f), 1, 32);
+		// mid-step of that step's value band, so floor() lands back on s-1
+		setImmediateValue(((float)(s - 1) + 0.5f) * 32.f / 1023.f);
+	}
+};
+
 struct TM2 : Module {
 	enum ParamId {
 		PROB_A, LEN_A, ATT_A, MODE_A,
@@ -45,11 +68,11 @@ struct TM2 : Module {
 	TM2() {
 		config(PARAMS_LEN, INPUTS_LEN, OUTPUTS_LEN, LIGHTS_LEN);
 		configParam(PROB_A, 0.f, 1.f, 0.f, "Probability of change (0 = repeat, 1 = 50% random)");
-		configParam(LEN_A, 0.f, 1.f, 0.25f, "Sequence length (1 .. 32 steps)");
+		configParam<LenQuantity>(LEN_A, 0.f, 1.f, 0.25f, "Sequence length", " steps");
 		configParam(ATT_A, 0.f, 1.f, 1.f, "Output attenuation");
 		configSwitch(MODE_A, 0.f, 1.f, 0.f, "Mode (turing / pattern)");
 		configParam(PROB_B, 0.f, 1.f, 0.f, "Probability of change (0 = repeat, 1 = 50% random)");
-		configParam(LEN_B, 0.f, 1.f, 0.25f, "Sequence length (1 .. 32 steps)");
+		configParam<LenQuantity>(LEN_B, 0.f, 1.f, 0.25f, "Sequence length", " steps");
 		configParam(ATT_B, 0.f, 1.f, 1.f, "Output attenuation");
 		configSwitch(MODE_B, 0.f, 1.f, 0.f, "Mode (turing / pattern)");
 		configInput(TRIG_A_INPUT, "Trig A");
@@ -130,8 +153,8 @@ struct TM2Widget : ModuleWidget {
 		}
 
 		SnailWidget* sn = new SnailWidget();
-		sn->box.pos = mm2px(Vec(16.f, 120.5f));
-		sn->box.size = mm2px(Vec(13.f, 7.15f));
+		sn->box.pos = mm2px(Vec(11.7f, 116.0f));
+		sn->box.size = mm2px(Vec(20.7f, 11.4f));
 		addChild(sn);
 	}
 };

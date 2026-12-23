@@ -95,12 +95,14 @@ struct MetalKnob : Knob {
 		nvgStrokeColor(args.vg, nvgRGBA(0x55, 0x5d, 0x66, 255));
 		nvgStrokeWidth(args.vg, R * 0.12f);
 		nvgStroke(args.vg);
-		// polished dome, highlight up-left like the render
-		float r2 = R - 2.8f;
+		// polished dome, highlight up-left like the render; kept smaller than
+		// the skirt so the black ribs stay visible (first pass looked like a
+		// pearl ball)
+		float r2 = R - 4.2f;
 		nvgBeginPath(args.vg);
 		nvgCircle(args.vg, c.x, c.y, r2);
 		NVGpaint g = nvgRadialGradient(args.vg, c.x - r2 * 0.35f, c.y - r2 * 0.35f, r2 * 0.15f, r2,
-			nvgRGBA(0xf5, 0xf7, 0xf9, 255), nvgRGBA(0x8d, 0x94, 0x9b, 255));
+			nvgRGBA(0xdf, 0xe3, 0xe6, 255), nvgRGBA(0x84, 0x89, 0x8f, 255));
 		nvgFillPaint(args.vg, g);
 		nvgFill(args.vg);
 		nvgBeginPath(args.vg);

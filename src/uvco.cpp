@@ -143,8 +143,8 @@ struct UVCOWidget : ModuleWidget {
 
 		// snail brand mark as texture (Rack's SVG renderer ignores <image>)
 		SnailWidget* sn = new SnailWidget();
-		sn->box.pos = mm2px(Vec(12.57f, 118.5f));
-		sn->box.size = mm2px(Vec(15.5f, 8.53f));
+		sn->box.pos = mm2px(Vec(9.4f, 116.0f));
+		sn->box.size = mm2px(Vec(21.6f, 11.9f));
 		addChild(sn);
 	}
 };

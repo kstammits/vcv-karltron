@@ -145,8 +145,8 @@ struct ADARWidget : ModuleWidget {
 
 		// snail brand mark, bottom (texture widget; Rack SVG ignores <image>)
 		SnailWidget* sn = new SnailWidget();
-		sn->box.pos = mm2px(Vec(3.66f, 121.05f));
-		sn->box.size = mm2px(Vec(13.f, 7.15f));
+		sn->box.pos = mm2px(Vec(2.8f, 118.6f));
+		sn->box.size = mm2px(Vec(17.5f, 9.6f));
 		addChild(sn);
 	}
 };

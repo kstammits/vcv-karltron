@@ -2,7 +2,7 @@
 // Rack jacks are one-directional, so each set = 1 input + 3 outputs; the two
 // NORM switches reproduce the hardware jumper that ties adjacent sets together.
 #include "plugin.hpp"
-#include "snail.hpp"
+#include "switches.hpp"
 
 struct Mult : Module {
 	enum ParamId {
@@ -75,9 +75,10 @@ struct MultWidget : ModuleWidget {
 	MultWidget(Mult* module) : ModuleWidget(module) {
 		setPanel(createPanel(asset::plugin(pluginInstance, "res/mult.svg")));
 
-		// jack layout: 3 sets of 2x2, cols at x=6.4 / x=13.92, rows y=22..92
+		// jack layout: 3 sets of 2x2, cols at x=6.4 / x=13.92, rows y=23..108
+		// (spread wider after title/snail removal left the bottom third empty)
 		float xs[2] = {6.4f, 13.92f};
-		float ys[6] = {22.f, 36.f, 50.f, 64.f, 78.f, 92.f};
+		float ys[6] = {23.f, 40.f, 57.f, 74.f, 91.f, 108.f};
 		int inIdx[3] = {Mult::IN0_INPUT, Mult::IN1_INPUT, Mult::IN2_INPUT};
 		for (int s = 0; s < 3; s++) {
 			// input = top-left jack of the set
@@ -88,15 +89,10 @@ struct MultWidget : ModuleWidget {
 			addOutput(createOutputCentered<PJ301MPort>(mm2px(Vec(xs[1], ys[s * 2 + 1])), module, Mult::OUT0_OUTPUT + s * 3 + 2));
 		}
 
-		// normalization switches on the divider lines
-		addParam(createParam<Switch>(mm2px(Vec(10.16f, 43.f)), module, Mult::NORM1_PARAM));
-		addParam(createParam<Switch>(mm2px(Vec(10.16f, 71.f)), module, Mult::NORM2_PARAM));
-
-		// snail brand mark as texture (Rack's SVG renderer ignores <image>)
-		SnailWidget* sn = new SnailWidget();
-		sn->box.pos = mm2px(Vec(3.46f, 103.1f));
-		sn->box.size = mm2px(Vec(13.4f, 7.37f));
-		addChild(sn);
+		// normalization switches on the divider lines (visible slide state);
+		// box aligned so the knob rides centered in the panel's drawn body rect
+		addParam(createParam<NormSwitch>(mm2px(Vec(7.66f, 47.f)), module, Mult::NORM1_PARAM));
+		addParam(createParam<NormSwitch>(mm2px(Vec(7.66f, 81.f)), module, Mult::NORM2_PARAM));
 	}
 };
 

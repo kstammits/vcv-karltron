@@ -22,11 +22,12 @@ struct Mixer : Module {
 
 	Mixer() {
 		config(PARAMS_LEN, INPUTS_LEN, OUTPUTS_LEN);
-		configParam(CH1_PARAM, 0.f, 2.f, 1.f, "Channel 1 level");
-		configParam(CH2_PARAM, 0.f, 2.f, 1.f, "Channel 2 level");
-		configParam(CH3_PARAM, 0.f, 2.f, 1.f, "Channel 3 level");
-		configParam(CH4_PARAM, 0.f, 2.f, 1.f, "Channel 4 level");
-		configParam(MASTER_PARAM, 0.f, 2.f, 1.f, "Master out");
+		// channel knobs attenuate (0..1, unity = max); only the master boosts (0..2x)
+		configParam(CH1_PARAM, 0.f, 1.f, 1.f, "Channel 1 level");
+		configParam(CH2_PARAM, 0.f, 1.f, 1.f, "Channel 2 level");
+		configParam(CH3_PARAM, 0.f, 1.f, 1.f, "Channel 3 level");
+		configParam(CH4_PARAM, 0.f, 1.f, 1.f, "Channel 4 level");
+		configParam(MASTER_PARAM, 0.f, 2.f, 1.f, "Master out (0 .. 2x)");
 		configInput(IN1_INPUT, "In 1 (DC-coupled)");
 		configInput(IN2_INPUT, "In 2 (DC-coupled)");
 		configInput(IN3_INPUT, "In 3 (DC-coupled)");
@@ -63,8 +64,8 @@ struct MixerWidget : ModuleWidget {
 
 		// snail brand mark, bottom (texture widget; Rack SVG ignores <image>)
 		SnailWidget* sn = new SnailWidget();
-		sn->box.pos = mm2px(Vec(11.f, 119.5f));
-		sn->box.size = mm2px(Vec(13.f, 7.15f));
+		sn->box.pos = mm2px(Vec(7.4f, 115.6f));
+		sn->box.size = mm2px(Vec(22.4f, 12.3f));
 		addChild(sn);
 	}
 };

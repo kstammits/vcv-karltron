@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="30.48mm"
+   height="128.5mm"
+   viewBox="0 0 30.48 128.5"
+   version="1.1"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:xlink="http://www.w3.org/1999/xlink">
+  <!-- panel background punched at the mount holes (nonzero winding: outer CW,
+       holes CCW) - house inner stadium; black panel so the hole reads dark
+       against the rails, no blend needed -->
+  <path fill="#161616" d="M0 0 H30.48 V128.5 H0 Z M8.94 1.4 L6.54 1.4 A1.6 1.6 0 0 0 6.54 4.6 L8.94 4.6 A1.6 1.6 0 0 0 8.94 1.4 Z M8.94 123.9 L6.54 123.9 A1.6 1.6 0 0 0 6.54 127.1 L8.94 127.1 A1.6 1.6 0 0 0 8.94 123.9 Z"/>
+  <!-- measured from mgm_shady.jpg: title right of the top hole, knobs
+       (19,17.5)/(19,37)/(19,56.5) with switch column at x 5 and bowtie /
+       triangle mode glyphs, white LEDs mid at x 15 labelled 1/2/3, in/out
+       jacks x 5.2/24.3 rows 79.5/93.5/107.5, snail bottom right -->
+  <text x="21" y="8.6" font-family="Arial Rounded MT Bold" font-size="5.5" font-weight="bold" text-anchor="middle" fill="#f2f0ea">Shady</text>
+  <!-- mode glyphs per channel: bowtie (attenuverter) above, triangle
+       (attenuator) below the switch -->
+  <path fill="#f2f0ea" d="M3.2 10.8 L5 12.5 L3.2 14.2 Z M6.8 10.8 L5 12.5 L6.8 14.2 Z M3.3 23 L6.7 23 L6.7 26.3 Z"/>
+  <path fill="#f2f0ea" d="M3.2 30.3 L5 32 L3.2 33.7 Z M6.8 30.3 L5 32 L6.8 33.7 Z M3.3 42.5 L6.7 42.5 L6.7 45.8 Z"/>
+  <path fill="#f2f0ea" d="M3.2 49.8 L5 51.5 L3.2 53.2 Z M6.8 49.8 L5 51.5 L6.8 53.2 Z M3.3 62 L6.7 62 L6.7 65.3 Z"/>
+  <!-- channel numbers upper-LEFT of each LED, per the hardware render -->
+  <text x="14.6" y="76.2" font-family="Arial Rounded MT Bold" font-size="3.6" font-weight="bold" text-anchor="middle" fill="#f2f0ea">1</text>
+  <text x="14.6" y="90.2" font-family="Arial Rounded MT Bold" font-size="3.6" font-weight="bold" text-anchor="middle" fill="#f2f0ea">2</text>
+  <text x="14.6" y="104.2" font-family="Arial Rounded MT Bold" font-size="3.6" font-weight="bold" text-anchor="middle" fill="#f2f0ea">3</text>
+</svg>

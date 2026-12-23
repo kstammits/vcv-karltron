@@ -19,3 +19,5 @@ extern Model* modelSaws;
 extern Model* modelXorbell;
 extern Model* modelPerk;
 extern Model* modelSpvcf;
+extern Model* modelShady;
+extern Model* modelCrimps;

@@ -103,6 +103,14 @@
         "Oscillator",
         "Logic"
       ]
+    },
+    {
+      "slug": "shady",
+      "name": "Shady"
+    },
+    {
+      "slug": "crimps",
+      "name": "Crimps"
     }
   ]
 }

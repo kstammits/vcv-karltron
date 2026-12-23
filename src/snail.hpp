@@ -6,6 +6,10 @@
 #include <widget/Widget.hpp>
 
 struct SnailWidget : Widget {
+	// black ink is the house snail for light panels; dark panels (Shady) get
+	// the white-ink twin, per the hardware renders
+	bool white = false;
+
 	SnailWidget() {
 		box.size = mm2px(Vec(13.f, 7.15f));
 	}
@@ -13,7 +17,8 @@ struct SnailWidget : Widget {
 	void drawLayer(const DrawArgs& args, int layer) override {
 		if (layer != 1) return;
 		// Window caches by path; re-fetch per frame per its API contract
-		std::shared_ptr<Image> img = APP->window->loadImage(asset::plugin(pluginInstance, "res/snail.png"));
+		std::shared_ptr<Image> img = APP->window->loadImage(
+			asset::plugin(pluginInstance, white ? "res/snail_white.png" : "res/snail.png"));
 		if (!img) return;
 		nvgSave(args.vg);
 		// nvgImagePattern RETURNS the paint; it must be passed to nvgFillPaint

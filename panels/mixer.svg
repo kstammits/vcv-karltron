@@ -7,8 +7,9 @@
    xmlns="http://www.w3.org/2000/svg"
    xmlns:xlink="http://www.w3.org/1999/xlink">
   <rect x="0" y="0" width="30.48" height="128.5" fill="#f2f0ea"/>
-  <circle cx="7.5" cy="3" r="1.9" fill="#c9c9c9"/><circle cx="7.5" cy="3" r="1.4" fill="#141414"/>
-  <circle cx="7.5" cy="125.5" r="1.9" fill="#c9c9c9"/><circle cx="7.5" cy="125.5" r="1.4" fill="#141414"/>
+  <circle cx="6.20" cy="3.00" r="2.20" fill="#c9c9c9"/><circle cx="8.80" cy="3.00" r="2.20" fill="#c9c9c9"/><rect x="6.20" y="0.80" width="2.60" height="4.40" fill="#c9c9c9"/><circle cx="6.30" cy="3.00" r="1.60" fill="#141414"/><circle cx="8.70" cy="3.00" r="1.60" fill="#141414"/><rect x="6.30" y="1.40" width="2.40" height="3.20" fill="#141414"/>
+  <circle cx="6.20" cy="125.50" r="2.20" fill="#c9c9c9"/><circle cx="8.80" cy="125.50" r="2.20" fill="#c9c9c9"/><rect x="6.20" y="123.30" width="2.60" height="4.40" fill="#c9c9c9"/><circle cx="6.30" cy="125.50" r="1.60" fill="#141414"/><circle cx="8.70" cy="125.50" r="1.60" fill="#141414"/><rect x="6.30" y="123.90" width="2.40" height="3.20" fill="#141414"/>
   <text x="19" y="10" font-family="Arial Rounded MT Bold" font-size="7.5" font-weight="bold" text-anchor="middle" fill="#111">Mixer</text>
   <line x1="4" y1="100" x2="26.5" y2="100" stroke="#111" stroke-width="0.8"/>
+<circle cx="7.5" cy="22" r="2.3" fill="#c9c9c9"/><circle cx="7.5" cy="22" r="1.5" fill="#1c1c1c"/><circle cx="7.5" cy="44" r="2.3" fill="#c9c9c9"/><circle cx="7.5" cy="44" r="1.5" fill="#1c1c1c"/><circle cx="7.5" cy="66" r="2.3" fill="#c9c9c9"/><circle cx="7.5" cy="66" r="1.5" fill="#1c1c1c"/><circle cx="7.5" cy="88" r="2.3" fill="#c9c9c9"/><circle cx="7.5" cy="88" r="1.5" fill="#1c1c1c"/><circle cx="7.5" cy="112" r="2.3" fill="#c9c9c9"/><circle cx="7.5" cy="112" r="1.5" fill="#1c1c1c"/>
 </svg>

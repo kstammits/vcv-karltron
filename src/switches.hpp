@@ -115,6 +115,85 @@ struct NormSwitch : ParamWidget {
 	}
 };
 
+// Karl's Saws2 slide switch: small vertical slider, squarish thumb in a
+// short track. Hardware cutout is only ~2.1x the toggle body tall (Karl),
+// so the track is 7.1 mm over a 3.6 mm thumb; silver house palette because
+// near-black was hard to read on the cream panel. Up = engaged, matching the
+// panel's "+" mark; click toggles and the thumb springs between detents.
+struct SlideSwitch : ParamWidget {
+	float dispPos = 0.f; // -1 (off, down) .. +1 (on, up)
+	float dispVel = 0.f;
+	double lastT = 0.f;
+
+	SlideSwitch() {
+		box.size = mm2px(Vec(6.f, 9.f));
+	}
+
+	void onButton(const ButtonEvent& e) override {
+		if (e.button != GLFW_MOUSE_BUTTON_LEFT || e.action != GLFW_PRESS) return;
+		ParamQuantity* pq = getParamQuantity();
+		if (!pq) return; // null-guard: quantity absent while previews set up
+		pq->setValue(pq->getValue() > 0.5f ? 0.f : 1.f);
+	}
+
+	void drawLayer(const DrawArgs& args, int layer) override {
+		if (layer != 1) return;
+		ParamQuantity* pq = getParamQuantity();
+		bool on = pq && pq->getValue() > 0.5f;
+		float target = on ? 1.f : -1.f;
+		// same spring as LeverSwitch/NormSwitch: snappy travel, substeps keep
+		// a hitched frame from diverging
+		double t = glfwGetTime();
+		if (lastT == 0.0) { dispPos = target; lastT = t; }
+		float dt = (float)(t - lastT);
+		lastT = t;
+		if (dt > 0.25f) dt = 0.25f;
+		float rem = dt, h = 1.f / 240.f;
+		while (rem > 0.f) {
+			float s = rem < h ? rem : h;
+			dispVel += ((target - dispPos) * 2200.f - dispVel * 55.f) * s;
+			dispPos += dispVel * s;
+			rem -= s;
+		}
+		if (!std::isfinite(dispPos) || !std::isfinite(dispVel) || std::fabs(dispPos) > 1.5f) {
+			dispPos = target;
+			dispVel = 0.f;
+		}
+		float S = box.size.y / 9.f; // px per mm
+		float cx = box.size.x / 2.f;
+		float cy = box.size.y / 2.f;
+		nvgBeginPath(args.vg); // track body
+		nvgRoundedRect(args.vg, cx - 2.1f * S, cy - 3.55f * S, 4.2f * S, 7.1f * S, 1.0f * S);
+		nvgFillColor(args.vg, nvgRGBA(0x7d, 0x82, 0x86, 255));
+		nvgFill(args.vg);
+		nvgBeginPath(args.vg); // slot
+		nvgRoundedRect(args.vg, cx - 0.9f * S, cy - 2.8f * S, 1.8f * S, 5.6f * S, 0.9f * S);
+		nvgFillColor(args.vg, nvgRGBA(0x3f, 0x42, 0x45, 255));
+		nvgFill(args.vg);
+		// squarish ribbed thumb, silver like the house metal
+		float ty = cy - dispPos * 1.75f * S;
+		nvgBeginPath(args.vg);
+		nvgRoundedRect(args.vg, cx - 1.8f * S, ty - 1.8f * S, 3.6f * S, 3.6f * S, 0.8f * S);
+		nvgFillColor(args.vg, nvgRGBA(0xd2, 0xd5, 0xd8, 255));
+		nvgFill(args.vg);
+		nvgBeginPath(args.vg); // ribs
+		for (int i = 0; i < 3; i++) {
+			float ry = ty - 1.0f * S + i * 1.0f * S;
+			nvgMoveTo(args.vg, cx - 1.3f * S, ry);
+			nvgLineTo(args.vg, cx + 1.3f * S, ry);
+		}
+		nvgStrokeColor(args.vg, nvgRGBA(0x63, 0x66, 0x69, 255));
+		nvgStrokeWidth(args.vg, 0.3f * S);
+		nvgStroke(args.vg);
+		nvgBeginPath(args.vg); // top highlight
+		nvgMoveTo(args.vg, cx - 1.2f * S, ty - 1.45f * S);
+		nvgLineTo(args.vg, cx + 1.2f * S, ty - 1.45f * S);
+		nvgStrokeColor(args.vg, nvgRGBA(0xf2, 0xf4, 0xf6, 255));
+		nvgStrokeWidth(args.vg, 0.25f * S);
+		nvgStroke(args.vg);
+	}
+};
+
 // Mini toggle switch per the hardware photos (adar_4847, IMG_4940): round
 // knurled nut on the panel, thin steel bat with a ball tip, ~20 deg travel
 // per side. Click cycles positions; the bat snaps to the detent with a short

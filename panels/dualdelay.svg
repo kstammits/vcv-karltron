@@ -7,25 +7,22 @@
    xmlns="http://www.w3.org/2000/svg"
    xmlns:xlink="http://www.w3.org/1999/xlink">
   <rect x="0" y="0" width="60.96" height="128.5" fill="#f2f0ea"/>
-  <ellipse cx="5" cy="4" rx="2.4" ry="1.3" fill="#b9bdc2"/>
-  <ellipse cx="5" cy="4" rx="1.6" ry="0.7" fill="#222"/>
-  <ellipse cx="56" cy="4" rx="2.4" ry="1.3" fill="#b9bdc2"/>
-  <ellipse cx="56" cy="4" rx="1.6" ry="0.7" fill="#222"/>
-  <ellipse cx="5" cy="124.5" rx="2.4" ry="1.3" fill="#b9bdc2"/>
-  <ellipse cx="5" cy="124.5" rx="1.6" ry="0.7" fill="#222"/>
-  <ellipse cx="56" cy="124.5" rx="2.4" ry="1.3" fill="#b9bdc2"/>
-  <ellipse cx="56" cy="124.5" rx="1.6" ry="0.7" fill="#222"/>
+  <circle cx="3.70" cy="4.00" r="2.20" fill="#b9bdc2"/><circle cx="6.30" cy="4.00" r="2.20" fill="#b9bdc2"/><rect x="3.70" y="1.80" width="2.60" height="4.40" fill="#b9bdc2"/><circle cx="3.80" cy="4.00" r="1.60" fill="#222"/><circle cx="6.20" cy="4.00" r="1.60" fill="#222"/><rect x="3.80" y="2.40" width="2.40" height="3.20" fill="#222"/>
+  <circle cx="54.70" cy="4.00" r="2.20" fill="#b9bdc2"/><circle cx="57.30" cy="4.00" r="2.20" fill="#b9bdc2"/><rect x="54.70" y="1.80" width="2.60" height="4.40" fill="#b9bdc2"/><circle cx="54.80" cy="4.00" r="1.60" fill="#222"/><circle cx="57.20" cy="4.00" r="1.60" fill="#222"/><rect x="54.80" y="2.40" width="2.40" height="3.20" fill="#222"/>
+  <circle cx="3.70" cy="124.50" r="2.20" fill="#b9bdc2"/><circle cx="6.30" cy="124.50" r="2.20" fill="#b9bdc2"/><rect x="3.70" y="122.30" width="2.60" height="4.40" fill="#b9bdc2"/><circle cx="3.80" cy="124.50" r="1.60" fill="#222"/><circle cx="6.20" cy="124.50" r="1.60" fill="#222"/><rect x="3.80" y="122.90" width="2.40" height="3.20" fill="#222"/>
+  <circle cx="54.70" cy="124.50" r="2.20" fill="#b9bdc2"/><circle cx="57.30" cy="124.50" r="2.20" fill="#b9bdc2"/><rect x="54.70" y="122.30" width="2.60" height="4.40" fill="#b9bdc2"/><circle cx="54.80" cy="124.50" r="1.60" fill="#222"/><circle cx="57.20" cy="124.50" r="1.60" fill="#222"/><rect x="54.80" y="122.90" width="2.40" height="3.20" fill="#222"/>
   <text x="30.5" y="10" font-family="Arial Rounded MT Bold" font-size="5" font-weight="bold" text-anchor="middle" fill="#111">Dual Delay</text>
-  <text x="22" y="34" font-family="Helvetica" font-size="2.4" text-anchor="middle" fill="#333">time</text>
-  <text x="50" y="46.5" font-family="Helvetica" font-size="2.2" text-anchor="middle" fill="#333">dry wet</text>
+  <text x="22" y="34.5" font-family="Helvetica" font-size="2.8" text-anchor="middle" fill="#333">time</text>
+  <text x="50" y="47" font-family="Helvetica" font-size="2.6" text-anchor="middle" fill="#333">dry wet</text>
   <text x="22" y="62" font-family="Helvetica" font-size="2.9" text-anchor="middle" fill="#333">bright</text>
-  <text x="50" y="76.5" font-family="Helvetica" font-size="2.4" text-anchor="middle" fill="#333">A &#8722; B</text>
-  <text x="22" y="89" font-family="Helvetica" font-size="2.9" text-anchor="middle" fill="#333">sustain</text>
+  <text x="50" y="77" font-family="Helvetica" font-size="2.8" text-anchor="middle" fill="#333">A &#8722; B</text>
+  <text x="22" y="86" font-family="Helvetica" font-size="2.9" text-anchor="middle" fill="#333">sustain</text>
   <text x="22" y="91.5" font-family="Helvetica" font-size="2.2" text-anchor="middle" fill="#333">sep</text>
-  <text x="22" y="108.5" font-family="Helvetica" font-size="2.2" text-anchor="middle" fill="#333">mux</text>
+  <text x="22" y="103.5" font-family="Helvetica" font-size="2.2" text-anchor="middle" fill="#333">mux</text>
   <text x="6" y="94" font-family="Helvetica" font-size="2.2" text-anchor="middle" fill="#333" transform="rotate(-90 6 94)">in</text>
-  <text x="13" y="101.5" font-family="Helvetica" font-size="3.5" font-weight="bold" text-anchor="middle" fill="#111">A</text>
-  <text x="31" y="101.5" font-family="Helvetica" font-size="3.5" font-weight="bold" text-anchor="middle" fill="#111">B</text>
+  <text x="13" y="103.5" font-family="Helvetica" font-size="3.5" font-weight="bold" text-anchor="middle" fill="#111">A</text>
+  <text x="31" y="103.5" font-family="Helvetica" font-size="3.5" font-weight="bold" text-anchor="middle" fill="#111">B</text>
   <text x="50" y="105.5" font-family="Helvetica" font-size="2.4" text-anchor="middle" fill="#333">mix</text>
-  <text x="6" y="107" font-family="Helvetica" font-size="2.2" text-anchor="middle" fill="#333" transform="rotate(-90 6 107)">out</text>
+  <text x="6" y="110.5" font-family="Helvetica" font-size="2.2" text-anchor="middle" fill="#333" transform="rotate(-90 6 110.5)">out</text>
+<circle cx="13" cy="94" r="2.3" fill="#c9c9c9"/><circle cx="13" cy="94" r="1.5" fill="#1c1c1c"/><circle cx="31" cy="94" r="2.3" fill="#c9c9c9"/><circle cx="31" cy="94" r="1.5" fill="#1c1c1c"/><circle cx="13" cy="110.5" r="2.3" fill="#c9c9c9"/><circle cx="13" cy="110.5" r="1.5" fill="#1c1c1c"/><circle cx="31" cy="110.5" r="2.3" fill="#c9c9c9"/><circle cx="31" cy="110.5" r="1.5" fill="#1c1c1c"/><circle cx="50" cy="100.5" r="2.3" fill="#c9c9c9"/><circle cx="50" cy="100.5" r="1.5" fill="#1c1c1c"/>
 </svg>

@@ -7,8 +7,7 @@
    xmlns="http://www.w3.org/2000/svg"
    xmlns:xlink="http://www.w3.org/1999/xlink">
   <rect x="0" y="0" width="40.64" height="128.5" fill="#f2f0ea"/>
-  <circle cx="7.5" cy="125.5" r="1.9" fill="#c9c9c9"/>
-  <circle cx="7.5" cy="125.5" r="1.4" fill="#141414"/>
+  <circle cx="6.20" cy="125.50" r="2.20" fill="#c9c9c9"/><circle cx="8.80" cy="125.50" r="2.20" fill="#c9c9c9"/><rect x="6.20" y="123.30" width="2.60" height="4.40" fill="#c9c9c9"/><circle cx="6.30" cy="125.50" r="1.60" fill="#141414"/><circle cx="8.70" cy="125.50" r="1.60" fill="#141414"/><rect x="6.30" y="123.90" width="2.40" height="3.20" fill="#141414"/>
   <text x="20.3" y="10" font-family="Arial Rounded MT Bold" font-size="5.5" font-weight="bold" text-anchor="middle" fill="#111">TM2/Seq</text>
   <text x="20.3" y="31.5" font-family="Helvetica" font-size="2.4" text-anchor="middle" fill="#333">Prob</text>
   <text x="20.3" y="54.5" font-family="Helvetica" font-size="2.4" text-anchor="middle" fill="#333">Length</text>
@@ -16,4 +15,6 @@
   <text x="20.3" y="87" font-family="Helvetica" font-size="2.4" text-anchor="middle" fill="#333">Mode</text>
   <text x="20.3" y="107" font-family="Helvetica" font-size="2.2" text-anchor="middle" fill="#333">Trig</text>
   <text x="20.3" y="118" font-family="Helvetica" font-size="2.2" text-anchor="middle" fill="#333">Out</text>
+<circle cx="11" cy="106" r="2.3" fill="#c9c9c9"/><circle cx="11" cy="106" r="1.5" fill="#1c1c1c"/><circle cx="11" cy="117" r="2.3" fill="#c9c9c9"/><circle cx="11" cy="117" r="1.5" fill="#1c1c1c"/><circle cx="29" cy="106" r="2.3" fill="#c9c9c9"/><circle cx="29" cy="106" r="1.5" fill="#1c1c1c"/><circle cx="29" cy="117" r="2.3" fill="#c9c9c9"/><circle cx="29" cy="117" r="1.5" fill="#1c1c1c"/>
+<circle cx="6.20" cy="3.00" r="2.20" fill="#c9c9c9"/><circle cx="8.80" cy="3.00" r="2.20" fill="#c9c9c9"/><rect x="6.20" y="0.80" width="2.60" height="4.40" fill="#c9c9c9"/><circle cx="6.30" cy="3.00" r="1.60" fill="#141414"/><circle cx="8.70" cy="3.00" r="1.60" fill="#141414"/><rect x="6.30" y="1.40" width="2.40" height="3.20" fill="#141414"/>
 </svg>

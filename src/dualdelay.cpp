@@ -8,6 +8,15 @@
 // in-B jacks on one row, out A / out B on the row below, mix at the right.
 // Hardware has five jacks; the dry/wet knob blends per channel onto the A and
 // B output jacks (no separate sum jack, matching the panel).
+// The clip LED sits IN SERIES with the feedback path: its ~2.7 V forward drop
+// clips the positive swing and the reverse side clips early, so mad runaway
+// feedback gets the hardware's asymmetric squash (tone "color" set by Vf).
+// Below the knee the feedback is untouched; at high sustain the knob range
+// walks straight into it.
+// Volume chain (Karl): the passive input mux loses level to the unpatched
+// jack and the PT2399 headroom is a fraction of Eurorack's swing; the digital
+// render fixes both - dry unity, chip domain 0.5 in / 2.0 out make-up, lossy
+// mux average instead of a hot sum.
 // sep switch: vertical bat, sep up / mux down (value 0 = mux, inputs summed;
 // 1 = sep, each input feeds its own delay).
 #include "plugin.hpp"
@@ -16,6 +25,20 @@
 #include "switches.hpp"
 #include <vector>
 #include <cmath>
+
+// LED-in-series feedback clip (Karl): the LED only bites near the chip's
+// headroom (runaway territory), never at playing level. Above a knee it
+// COMPRESSES (slope < 1), asymmetric per hardware: forward knee at the
+// Vf-limited top, reverse side a touch earlier. Knees sit ABOVE the loop's
+// peak swing (~2.4 V at full sustain + hot input): knees inside the swing
+// lock the loop into a limit-cycle buzz - laser noises, no repeats (2.6.17).
+// (2.6.14 fixed the earlier reverse knee at -1 V with slope > 1.)
+static float ledFb(float v) {
+	const float p = 2.6f, n = -2.4f; // chip-domain knees (HEAD = 0.5 of +-5 V)
+	if (v > p) return p + std::tanh((v - p) * 0.35f) * 0.9f;
+	if (v < n) return n - std::tanh((n - v) * 0.5f) * 0.7f;
+	return v;
+}
 
 struct DelayLine {
 	std::vector<float> buf;
@@ -55,7 +78,8 @@ struct DualDelay : Module {
 	enum LightId { LED_A, LED_B, LIGHTS_LEN };
 
 	DelayLine dA, dB;
-	float lpA = 0.f, lpB = 0.f; // bright one-poles on the feedback path
+	float lpA = 0.f, lpB = 0.f; // bright one-poles on the feedback
+	float ledSmA = 0.f, ledSmB = 0.f; // audio-presence LED states path
 	bool initDone = false;
 
 	DualDelay() {
@@ -66,8 +90,8 @@ struct DualDelay : Module {
 		configParam(BRIGHT_B, 0.f, 1.f, 0.5f, "Delay B brightness");
 		configParam(SUST_A, 0.f, 1.f, 0.f, "Delay A sustain / feedback");
 		configParam(SUST_B, 0.f, 1.f, 0.f, "Delay B sustain / feedback");
-		configParam(DWET, 0.f, 1.f, 0.5f, "Dry / wet");
-		configParam(ABPAN, 0.f, 1.f, 0.5f, "A - B pan");
+		configParam(DWET, 0.f, 1.f, 0.5f, "Mix out: dry (A) to wet mix");
+		configParam(ABPAN, 0.f, 1.f, 0.5f, "Wet A - B on mix out");
 		configSwitch(SEP_SWITCH, 0.f, 1.f, 0.f, "Input switch (m mix / x separate)");
 		configInput(IN_INPUT, "In");
 		configInput(INB_INPUT, "In B");
@@ -76,9 +100,12 @@ struct DualDelay : Module {
 		configOutput(MIX_OUTPUT, "Mix (wet sum)");
 	}
 
-	// Karl's measured time law: 40 ms at CCW, 440 at noon, ~1200 at CW
+	// Karl's measured time law: 40 ms at CCW, 440 at noon, ~1200 at CW.
+	// Lower half uses 121 (= 11^2): the exponent spans half the knob, so
+	// noon lands on 440 and the two branches meet. (11 gave 133 at noon -
+	// a cliff at mid-knob: laser noises on drag, dead lower range. 2.6.18.)
 	static float timeMs(float p) {
-		if (p <= 0.5f) return 40.f * std::pow(11.f, p); // 40 -> 440
+		if (p <= 0.5f) return 40.f * std::pow(121.f, p); // 40 -> 440
 		return 440.f * std::pow(2.73f, (p - 0.5f) * 2.f); // 440 -> ~1200
 	}
 
@@ -93,33 +120,59 @@ struct DualDelay : Module {
 		float in = inputs[IN_INPUT].getVoltage();
 		float inb = inputs[INB_INPUT].getVoltage();
 		bool sep = params[SEP_SWITCH].getValue() > 0.5f;
-		float feedA = sep ? in : in + inb;
-		float feedB = sep ? inb : in + inb;
+		// hardware volume chain (Karl): passive mux loses level to the
+		// unpatched jack, and the PT2399 only takes a fraction of Eurorack's
+		// swing (scaled down in, back up out). Digital render fixes both:
+		// the chip lives in its headroom domain (HEAD in, MAKEUP out), and
+		// the mux sum is a lossy average, not a hot +.
+		// In mux mode the mux precedes the dry tap too: both stacks take dry
+		// from the same mix, so the A and B outs match (Karl).
+		const float MUX = 0.7f, HEAD = 0.5f, MAKEUP = 2.0f;
+		float mix = in + inb;
+		float srcA = sep ? in : mix * MUX; // dry and feed taps share the source
+		float srcB = sep ? inb : mix * MUX;
+		float dryA = srcA, dryB = srcB;
+		float feedA = srcA * HEAD, feedB = srcB * HEAD;
 
 		// channel A
 		float outA = dA.readMs(timeMs(params[TIME_A].getValue()), sr);
 		float alpha = 0.05f + params[BRIGHT_A].getValue() * 0.6f; // one-pole coeff
 		lpA += alpha * (outA - lpA);
-		dA.write(feedA + lpA * params[SUST_A].getValue() * 0.95f);
+		dA.write(feedA + ledFb(lpA * params[SUST_A].getValue() * 0.95f));
 
 		// channel B
 		float outB = dB.readMs(timeMs(params[TIME_B].getValue()), sr);
 		float beta = 0.05f + params[BRIGHT_B].getValue() * 0.6f;
 		lpB += beta * (outB - lpB);
-		dB.write(feedB + lpB * params[SUST_B].getValue() * 0.95f);
+		dB.write(feedB + ledFb(lpB * params[SUST_B].getValue() * 0.95f));
 
 		float pan = params[ABPAN].getValue();
-		float wet = outA * (1.f - pan) + outB * pan;
+		float wetA = outA * MAKEUP, wetB = outB * MAKEUP;
+		float wetMix = wetA * (1.f - pan) + wetB * pan;
 		float dw = params[DWET].getValue();
 
-		// hardware has no sum jack: the dry/wet knob blends each channel's dry
-		// feed onto that channel's output jack
-		outputs[A_OUTPUT].setVoltage(feedA * (1.f - dw) + outA * dw);
-		outputs[B_OUTPUT].setVoltage(feedB * (1.f - dw) + outB * dw);
-		outputs[MIX_OUTPUT].setVoltage(wet);
+		// Karl's routing: each channel stack's out jack is a fixed 40% dry /
+		// 60% wet blend of its own channel. The mixer knob ("dry wet" silk)
+		// touches only the mix jack: dry (A input) crossfaded against the wet
+		// mix, and the A - B knob picks which channel's wet feeds that jack.
+		outputs[A_OUTPUT].setVoltage(0.4f * dryA + 0.6f * wetA);
+		outputs[B_OUTPUT].setVoltage(0.4f * dryB + 0.6f * wetB);
+		outputs[MIX_OUTPUT].setVoltage(dryA * (1.f - dw) + wetMix * dw);
 
-		lights[LED_A].setSmoothBrightness(std::min(1.f, std::fabs(outA) * 0.5f + std::fabs(feedA) * 0.3f), args.sampleTime);
-		lights[LED_B].setSmoothBrightness(std::min(1.f, std::fabs(outB) * 0.5f + std::fabs(feedB) * 0.3f), args.sampleTime);
+		// Audio-presence LEDs (Karl): only real audio lights them. A dead
+		// zone keeps idle residual / DC from holding them on; ~10 ms attack,
+		// ~0.35 s release so they go dark when the sound stops.
+		auto ledTarget = [](float a, float b) {
+			float s = std::max(std::fabs(a), std::fabs(b));
+			return s < 0.15f ? 0.f : std::min(1.f, 0.35f + s * 0.15f);
+		};
+		float dt = args.sampleTime;
+		float kUp = 1.f - std::expf(-dt / 0.01f), kDn = 1.f - std::expf(-dt / 0.35f);
+		float tA = ledTarget(srcA, wetA), tB = ledTarget(srcB, wetB);
+		ledSmA += (tA - ledSmA) * (tA > ledSmA ? kUp : kDn);
+		ledSmB += (tB - ledSmB) * (tB > ledSmB ? kUp : kDn);
+		lights[LED_A].setBrightness(ledSmA);
+		lights[LED_B].setBrightness(ledSmB);
 	}
 };
 
@@ -134,11 +187,11 @@ struct DualDelayWidget : ModuleWidget {
 		addParam(createParamCentered<MetalKnob>(mm2px(Vec(13.f, 52.f)), module, DualDelay::BRIGHT_A));
 		addParam(createParamCentered<MetalKnob>(mm2px(Vec(31.f, 52.f)), module, DualDelay::BRIGHT_B));
 		addParam(createParamCentered<MetalKnob>(mm2px(Vec(50.f, 64.f)), module, DualDelay::ABPAN));
-		addParam(createParamCentered<MetalKnob>(mm2px(Vec(13.f, 80.f)), module, DualDelay::SUST_A));
-		addParam(createParamCentered<MetalKnob>(mm2px(Vec(31.f, 80.f)), module, DualDelay::SUST_B));
+		addParam(createParamCentered<MetalKnob>(mm2px(Vec(13.f, 77.f)), module, DualDelay::SUST_A));
+		addParam(createParamCentered<MetalKnob>(mm2px(Vec(31.f, 77.f)), module, DualDelay::SUST_B));
 
-		addChild(createLightCentered<MediumLight<YellowLight>>(mm2px(Vec(13.f, 68.f)), module, DualDelay::LED_A));
-		addChild(createLightCentered<MediumLight<YellowLight>>(mm2px(Vec(31.f, 68.f)), module, DualDelay::LED_B));
+		addChild(createLightCentered<MediumLight<YellowLight>>(mm2px(Vec(13.f, 65.5f)), module, DualDelay::LED_A));
+		addChild(createLightCentered<MediumLight<YellowLight>>(mm2px(Vec(31.f, 65.5f)), module, DualDelay::LED_B));
 
 		// jack zone per the hardware photo: jacks sit in the knob columns
 		// (in under time/bright/sustain A, inB under the B column), vertical
@@ -151,8 +204,8 @@ struct DualDelayWidget : ModuleWidget {
 		sep->flip = true; // sep up / mux down, like the panel labels
 		addInput(createInputCentered<PJ301MPort>(mm2px(Vec(31.f, 94.f)), module, DualDelay::INB_INPUT));
 
-		addOutput(createOutputCentered<PJ301MPort>(mm2px(Vec(13.f, 107.f)), module, DualDelay::A_OUTPUT));
-		addOutput(createOutputCentered<PJ301MPort>(mm2px(Vec(31.f, 107.f)), module, DualDelay::B_OUTPUT));
+		addOutput(createOutputCentered<PJ301MPort>(mm2px(Vec(13.f, 110.5f)), module, DualDelay::A_OUTPUT));
+		addOutput(createOutputCentered<PJ301MPort>(mm2px(Vec(31.f, 110.5f)), module, DualDelay::B_OUTPUT));
 		addOutput(createOutputCentered<PJ301MPort>(mm2px(Vec(50.f, 100.5f)), module, DualDelay::MIX_OUTPUT));
 
 		SnailWidget* sn = new SnailWidget();

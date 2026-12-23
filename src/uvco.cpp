@@ -1,9 +1,10 @@
 // karltron uVCO — saw-core VCO/LFO with tri + sine converters and PW square
 // Hardware (karltron.com/uvco): 8HP; saw core, triangle converter, sine converter,
 // square with pulse-width knob + CV; hard sync resets all waveforms to minimum;
-// coarse 0.1 Hz..>15 kHz; trimpot = V/oct cal (not modeled in Rack).
-// Rack mapping: outputs +/-5 V; FM knob = amount applied to the fm jack;
-// LED at the old trimmer spot tracks smoothed output level.
+// coarse 0.1 Hz..>15 kHz. The brass dot left of PW is the board's cal trimpot
+// (RV4, hole at 13.7/69.5 from the board): digital repro scales the octave range 0.9-1.1x,
+// default 1.0. (The old level LED sat on that hole; the board has no LED.)
+// Rack mapping: outputs +/-5 V; FM knob = amount applied to the fm jack.
 #include "plugin.hpp"
 #include "knob.hpp"
 #include "snail.hpp"
@@ -15,6 +16,7 @@ struct UVCO : Module {
 		FINE_PARAM,
 		FM_PARAM,
 		PW_PARAM,
+		TRIM_PARAM,
 		PARAMS_LEN
 	};
 	enum InputId {
@@ -32,7 +34,6 @@ struct UVCO : Module {
 		OUTPUTS_LEN
 	};
 	enum LightId {
-		TRACK_LIGHT,
 		LIGHTS_LEN
 	};
 
@@ -41,7 +42,6 @@ struct UVCO : Module {
 
 	double phase = 0.0;
 	bool syncPrev = false;
-	float vu = 0.0f;
 
 	UVCO() {
 		config(PARAMS_LEN, INPUTS_LEN, OUTPUTS_LEN, LIGHTS_LEN);
@@ -49,6 +49,7 @@ struct UVCO : Module {
 		configParam(FINE_PARAM, -1.f, 1.f, 0.f, "Fine tune (+/- 1 octave)");
 		configParam(FM_PARAM, 0.f, 1.f, 0.f, "FM amount for fm input");
 		configParam(PW_PARAM, 0.f, 1.f, 0.f, "Pulse width");
+		configParam<TrimQuantity>(TRIM_PARAM, 0.9f, 1.1f, 1.0f, "V/oct cal trim (scales the whole octave range)");
 		configInput(VO_INPUT, "1 V/oct");
 		configInput(FM_INPUT, "FM CV (amount by FM knob)");
 		configInput(SYNC_INPUT, "Sync (rising edge resets all waveforms)");
@@ -80,7 +81,9 @@ struct UVCO : Module {
 		// fully CW = >15 kHz; piecewise-linear in octaves around the up position
 		float cp = params[COARSE_PARAM].getValue();
 		float k = (cp <= 0.5f) ? cp * 24.212f : 12.106f + (cp - 0.5f) * 10.368f;
-		float oct = k + params[FINE_PARAM].getValue() + fmOct + voV;
+		// cal trim (Karl): scales the whole octave sum, not just v/oct
+		float oct = params[TRIM_PARAM].getValue() *
+			(k + params[FINE_PARAM].getValue() + fmOct + voV);
 		double freq = 0.1 * std::pow(2.0, oct);
 
 		// pulse width: knob + CV, clamped 1%..99%
@@ -103,13 +106,6 @@ struct UVCO : Module {
 		outputs[TRI_OUTPUT].setVoltage(tri);
 		outputs[SINE_OUTPUT].setVoltage(sine);
 		outputs[SQUARE_OUTPUT].setVoltage(square);
-
-		// LED at the trimmer position: smoothed output level tracker
-		float mag = std::fabs(saw) / 5.0f;
-		vu += (mag - vu) * (float)(dt * 12.0);
-		// lights[], not outputs[]: TRACK_LIGHT is enum 0, so writing it to
-		// outputs[] clobbered SAW_OUTPUT with the meter level every block
-		lights[TRACK_LIGHT].setBrightness(vu);
 	}
 };
 
@@ -141,7 +137,9 @@ struct UVCOWidget : ModuleWidget {
 		addOutput(createOutputCentered<PJ301MPort>(mm2px(Vec(20.32f, 108.f)), module, UVCO::TRI_OUTPUT));
 		addOutput(createOutputCentered<PJ301MPort>(mm2px(Vec(32.14f, 108.f)), module, UVCO::SINE_OUTPUT));
 
-		addChild(createLightCentered<MediumLight<RedLight>>(mm2px(Vec(12.f, 68.f)), module, UVCO::TRACK_LIGHT));
+		// gold cal trimpot at the board's RV4 hole, left of PW (same widget
+		// and cal mapping as Saws: drag/wheel scales v/oct, dbl-click resets)
+		addParam(createParamCentered<GoldTrimpot>(mm2px(Vec(13.7f, 69.5f)), module, UVCO::TRIM_PARAM));
 
 		// snail brand mark as texture (Rack's SVG renderer ignores <image>)
 		SnailWidget* sn = new SnailWidget();

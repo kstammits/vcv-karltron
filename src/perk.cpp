@@ -9,7 +9,7 @@
 // Panel per the hardware photo (perk_pix_face.jpg).
 // Digital render: trigger charges the envelope, envelope decays exponential
 // (decay knob + CV); cutoff = base exp + freq CV + env*depth; resonant
-// 2-pole SVF; VCA ctrl = max(env, level jack).
+// 2-pole SVF; VCA ctrl = max(env, level jack), exponential law (6 dB/V).
 #include "plugin.hpp"
 #include "knob.hpp"
 #include "snail.hpp"
@@ -80,12 +80,15 @@ struct Perk : Module {
 		bp = std::min(std::max(bp, -10.f), 10.f);
 		lp = std::min(std::max(lp, -10.f), 10.f);
 
-		// VCA ctrl: the internal envelope, or the BYO level jack held open
+		// VCA ctrl: the internal envelope, or the BYO level jack held open.
+		// Exponential law (Karl): 6 dB/V, 0 dB at 5 V; the 1/32 floor is
+		// subtracted so a closed VCA is silent instead of leaking ~3%.
 		float ctrl = std::max(env, std::min(std::max(inputs[LEVEL_INPUT].getVoltage(), 0.f), 5.f));
+		float vca = std::max(0.f, std::pow(2.f, ctrl - 5.f) - 0.03125f) * 1.032258f;
 
 		outputs[ENV_OUTPUT].setVoltage(env);
 		outputs[NOISE_OUTPUT].setVoltage(noise);
-		outputs[OUT_OUTPUT].setVoltage(std::min(std::max(std::tanh(lp * 0.8f) * 5.f * (ctrl / 5.f), -6.f), 6.f));
+		outputs[OUT_OUTPUT].setVoltage(std::min(std::max(std::tanh(lp * 0.8f) * 5.f * vca, -6.f), 6.f));
 
 		lights[LED].setBrightness(env / 5.f);
 	}

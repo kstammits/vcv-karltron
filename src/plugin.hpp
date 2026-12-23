@@ -16,3 +16,6 @@ extern Model* modelMixer;
 extern Model* modelDualDelay;
 extern Model* modelTM2;
 extern Model* modelSaws;
+extern Model* modelXorbell;
+extern Model* modelPerk;
+extern Model* modelSpvcf;

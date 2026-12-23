@@ -1,7 +1,7 @@
 {
   "slug": "karltron",
   "name": "karltron",
-  "version": "2.6.20",
+  "version": "2.7.0",
   "license": "proprietary",
   "brand": "karltron",
   "author": "",
@@ -74,6 +74,34 @@
       "tags": [
         "VCO",
         "Oscillator"
+      ]
+    },
+    {
+      "slug": "spvcf",
+      "name": "spVCF",
+      "description": "Steiner-Parker VCF: one signal path, three injection inputs (Lo/Med/Hi), three passive filtered taps; v/oct + FM + Res CVs, cutoff/FM/Res/Drive knobs, tracking trimpot",
+      "tags": [
+        "Filter",
+        "VCF"
+      ]
+    },
+    {
+      "slug": "perk",
+      "name": "Perk",
+      "description": "Percussion voice: input through resonant filter and envelope-controlled VCA; internal noise and envelope outputs, BYO level jack held open = direct filter",
+      "tags": [
+        "Percussion",
+        "Filter",
+        "Envelope"
+      ]
+    },
+    {
+      "slug": "xorbell",
+      "name": "XORBell",
+      "description": "Cascaded XOR over five detuned drones: out A = 3-osc parity, out B = 5-osc parity, normals at every input; per-side tune + CV attenuverters, five v/oct cal trims",
+      "tags": [
+        "Oscillator",
+        "Logic"
       ]
     }
   ]

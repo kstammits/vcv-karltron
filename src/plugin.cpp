@@ -16,6 +16,9 @@ void init(Plugin* p) {
 	p->addModel(modelDualDelay);
 	p->addModel(modelTM2);
 	p->addModel(modelSaws);
+	p->addModel(modelXorbell);
+	p->addModel(modelPerk);
+	p->addModel(modelSpvcf);
 
 	// Any other plugin initialization may go here.
 	// As an alternative, consider lazy-loading assets and lookup tables when your module is created to reduce startup times of Rack.

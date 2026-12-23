@@ -9,7 +9,6 @@ extern Plugin* pluginInstance;
 
 // Declare each Model, defined in each module source file
 // extern Model* modelMyModule;
-extern Model* modelModule1;
 extern Model* modelMult;
 extern Model* modelUvco;
 extern Model* modelAdar;

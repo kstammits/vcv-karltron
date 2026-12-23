@@ -1,7 +1,7 @@
 {
   "slug": "karltron",
   "name": "karltron",
-  "version": "2.5.14",
+  "version": "2.5.15",
   "license": "proprietary",
   "brand": "karltron",
   "author": "",
@@ -13,12 +13,6 @@
   "donateUrl": "",
   "changelogUrl": "",
   "modules": [
-    {
-      "slug": "module1",
-      "name": "module1",
-      "description": "",
-      "tags": []
-    },
     {
       "slug": "mult",
       "name": "Mult",

@@ -6,10 +6,17 @@
    version="1.1"
    xmlns="http://www.w3.org/2000/svg"
    xmlns:xlink="http://www.w3.org/1999/xlink">
-  <rect x="0" y="0" width="30.48" height="128.5" fill="#f2f0ea"/>
+<!-- MOUNT-HOLES:BEGIN (house style, stamped by make-holes.py) -->
+HOLE-COLS: 7.74
+  <path fill="#f2f0ea" d="M0 0 H30.48 V128.5 H0 ZM8.94 1.4 L6.54 1.4 A1.6 1.6 0 0 0 6.54 4.6 L8.94 4.6 A1.6 1.6 0 0 0 8.94 1.4 ZM8.94 123.9 L6.54 123.9 A1.6 1.6 0 0 0 6.54 127.1 L8.94 127.1 A1.6 1.6 0 0 0 8.94 123.9 Z"/>
+  <path fill="#c9c9c9" d="M6.44 0.8 L9.04 0.8 A2.2 2.2 0 0 1 9.04 5.2 L6.44 5.2 A2.2 2.2 0 0 1 6.44 0.8 ZM8.94 1.4 L6.54 1.4 A1.6 1.6 0 0 0 6.54 4.6 L8.94 4.6 A1.6 1.6 0 0 0 8.94 1.4 ZM6.44 123.3 L9.04 123.3 A2.2 2.2 0 0 1 9.04 127.7 L6.44 127.7 A2.2 2.2 0 0 1 6.44 123.3 ZM8.94 123.9 L6.54 123.9 A1.6 1.6 0 0 0 6.54 127.1 L8.94 127.1 A1.6 1.6 0 0 0 8.94 123.9 Z"/>
+  <path fill="#1c1c1c" fill-opacity="0.55" d="M8.94 1.4 L6.54 1.4 A1.6 1.6 0 0 0 6.54 4.6 L8.94 4.6 A1.6 1.6 0 0 0 8.94 1.4 ZM8.94 123.9 L6.54 123.9 A1.6 1.6 0 0 0 6.54 127.1 L8.94 127.1 A1.6 1.6 0 0 0 8.94 123.9 Z"/>
+  <!-- MOUNT-HOLES:END -->
+
+  
   <!-- mount holes top/bottom left, per the Saws2s panel photo -->
-  <circle cx="6.44" cy="3.00" r="2.20" fill="#c9c9c9"/><circle cx="9.04" cy="3.00" r="2.20" fill="#c9c9c9"/><rect x="6.44" y="0.80" width="2.60" height="4.40" fill="#c9c9c9"/><circle cx="6.54" cy="3.00" r="1.60" fill="#1c1c1c"/><circle cx="8.94" cy="3.00" r="1.60" fill="#1c1c1c"/><rect x="6.54" y="1.40" width="2.40" height="3.20" fill="#1c1c1c"/>
-  <circle cx="7.74" cy="125.5" r="2.3" fill="#c9c9c9"/><circle cx="7.74" cy="125.5" r="1.5" fill="#1c1c1c"/>
+  
+  
   <!-- labels at Saws2s silkscreen coords (board 50..80 -> svg 0..30.48),
        sizes bumped from the 2.25-2.5 mm print for the Rack display -->
   <text x="20.09" y="6.2" font-family="Arial Rounded MT Bold" font-size="5.5" font-weight="bold" text-anchor="middle" fill="#111">Saws</text>

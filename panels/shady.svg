@@ -6,15 +6,22 @@
    version="1.1"
    xmlns="http://www.w3.org/2000/svg"
    xmlns:xlink="http://www.w3.org/1999/xlink">
+<!-- MOUNT-HOLES:BEGIN (house style, stamped by make-holes.py) -->
+HOLE-COLS: 7.74
+  <path fill="#f2f0ea" d="M0 0 H30.48 V128.5 H0 ZM8.94 1.4 L6.54 1.4 A1.6 1.6 0 0 0 6.54 4.6 L8.94 4.6 A1.6 1.6 0 0 0 8.94 1.4 ZM8.94 123.9 L6.54 123.9 A1.6 1.6 0 0 0 6.54 127.1 L8.94 127.1 A1.6 1.6 0 0 0 8.94 123.9 Z"/>
+  <path fill="#c9c9c9" d="M6.44 0.8 L9.04 0.8 A2.2 2.2 0 0 1 9.04 5.2 L6.44 5.2 A2.2 2.2 0 0 1 6.44 0.8 ZM8.94 1.4 L6.54 1.4 A1.6 1.6 0 0 0 6.54 4.6 L8.94 4.6 A1.6 1.6 0 0 0 8.94 1.4 ZM6.44 123.3 L9.04 123.3 A2.2 2.2 0 0 1 9.04 127.7 L6.44 127.7 A2.2 2.2 0 0 1 6.44 123.3 ZM8.94 123.9 L6.54 123.9 A1.6 1.6 0 0 0 6.54 127.1 L8.94 127.1 A1.6 1.6 0 0 0 8.94 123.9 Z"/>
+  <path fill="#1c1c1c" fill-opacity="0.55" d="M8.94 1.4 L6.54 1.4 A1.6 1.6 0 0 0 6.54 4.6 L8.94 4.6 A1.6 1.6 0 0 0 8.94 1.4 ZM8.94 123.9 L6.54 123.9 A1.6 1.6 0 0 0 6.54 127.1 L8.94 127.1 A1.6 1.6 0 0 0 8.94 123.9 Z"/>
+  <!-- MOUNT-HOLES:END -->
+
   <!-- light theme, standard house print (Karl, Dec 23): off-white like the
        Saws/Mixer panels, #111 title / #333 labels. Mount holes drawn, not
        punched: house top stadium stack, round bottom (same as Crimps/Saws). -->
-  <rect x="0" y="0" width="30.48" height="128.5" fill="#f2f0ea"/>
-  <circle cx="6.44" cy="3.00" r="2.20" fill="#c9c9c9"/><circle cx="9.04" cy="3.00" r="2.20" fill="#c9c9c9"/><rect x="6.44" y="0.80" width="2.60" height="4.40" fill="#c9c9c9"/><circle cx="6.54" cy="3.00" r="1.60" fill="#1c1c1c"/><circle cx="8.94" cy="3.00" r="1.60" fill="#1c1c1c"/><rect x="6.54" y="1.40" width="2.40" height="3.20" fill="#1c1c1c"/>
-  <circle cx="7.74" cy="125.5" r="2.3" fill="#c9c9c9"/><circle cx="7.74" cy="125.5" r="1.5" fill="#1c1c1c"/>
+  
+  
+  
   <!-- measured from mgm_shady.jpg: title right of the top hole, knobs
        (19,17.5)/(19,37)/(19,56.5) with switch column at x 5 and bowtie /
-       triangle mode glyphs, white LEDs mid at x 15 labelled 1/2/3, in/out
+       triangle mode glyphs, polarity LEDs mid at x 15 labelled 1/2/3, in/out
        jacks x 5.2/24.3 rows 79.5/93.5/107.5, snail bottom right -->
   <text x="21" y="8.6" font-family="Arial Rounded MT Bold" font-size="5.5" font-weight="bold" text-anchor="middle" fill="#111">Shady</text>
   <!-- mode marks per channel, saws-style small position labels on the slide
@@ -22,7 +29,8 @@
   <path fill="#333" d="M3.7 10.2 L5 11.5 L3.7 12.8 Z M6.3 10.2 L5 11.5 L6.3 12.8 Z M5 24.2 L6.4 26.8 L3.6 26.8 Z"/>
   <path fill="#333" d="M3.7 29.7 L5 31 L3.7 32.3 Z M6.3 29.7 L5 31 L6.3 32.3 Z M5 43.7 L6.4 46.3 L3.6 46.3 Z"/>
   <path fill="#333" d="M3.7 49.2 L5 50.5 L3.7 51.8 Z M6.3 49.2 L5 50.5 L6.3 51.8 Z M5 63.2 L6.4 65.8 L3.6 65.8 Z"/>
-  <!-- channel numbers upper-LEFT of each LED, per the hardware render -->
+  <!-- channel numbers upper-LEFT of each LED, per the hardware render;
+       LEDs are polarity meters: green = positive mix, red = negative -->
   <text x="14.6" y="76.2" font-family="Arial Rounded MT Bold" font-size="3.6" font-weight="bold" text-anchor="middle" fill="#333">1</text>
   <text x="14.6" y="90.2" font-family="Arial Rounded MT Bold" font-size="3.6" font-weight="bold" text-anchor="middle" fill="#333">2</text>
   <text x="14.6" y="104.2" font-family="Arial Rounded MT Bold" font-size="3.6" font-weight="bold" text-anchor="middle" fill="#333">3</text>

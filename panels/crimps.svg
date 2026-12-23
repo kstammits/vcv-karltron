@@ -6,12 +6,19 @@
    version="1.1"
    xmlns="http://www.w3.org/2000/svg"
    xmlns:xlink="http://www.w3.org/1999/xlink">
+<!-- MOUNT-HOLES:BEGIN (house style, stamped by make-holes.py) -->
+HOLE-COLS: 7.74
+  <path fill="#f2f0ea" d="M0 0 H20.32 V128.5 H0 ZM8.94 1.4 L6.54 1.4 A1.6 1.6 0 0 0 6.54 4.6 L8.94 4.6 A1.6 1.6 0 0 0 8.94 1.4 ZM8.94 123.9 L6.54 123.9 A1.6 1.6 0 0 0 6.54 127.1 L8.94 127.1 A1.6 1.6 0 0 0 8.94 123.9 Z"/>
+  <path fill="#c9c9c9" d="M6.44 0.8 L9.04 0.8 A2.2 2.2 0 0 1 9.04 5.2 L6.44 5.2 A2.2 2.2 0 0 1 6.44 0.8 ZM8.94 1.4 L6.54 1.4 A1.6 1.6 0 0 0 6.54 4.6 L8.94 4.6 A1.6 1.6 0 0 0 8.94 1.4 ZM6.44 123.3 L9.04 123.3 A2.2 2.2 0 0 1 9.04 127.7 L6.44 127.7 A2.2 2.2 0 0 1 6.44 123.3 ZM8.94 123.9 L6.54 123.9 A1.6 1.6 0 0 0 6.54 127.1 L8.94 127.1 A1.6 1.6 0 0 0 8.94 123.9 Z"/>
+  <path fill="#1c1c1c" fill-opacity="0.55" d="M8.94 1.4 L6.54 1.4 A1.6 1.6 0 0 0 6.54 4.6 L8.94 4.6 A1.6 1.6 0 0 0 8.94 1.4 ZM8.94 123.9 L6.54 123.9 A1.6 1.6 0 0 0 6.54 127.1 L8.94 127.1 A1.6 1.6 0 0 0 8.94 123.9 Z"/>
+  <!-- MOUNT-HOLES:END -->
+
   <!-- light panel, standard theme (Karl, Dec 23): off-white like the Saws
        panel, house #111/#333 print (the navy in the MG photo is a color-tone
        artifact). Mount holes: house top stadium stack, round bottom. -->
-  <rect x="0" y="0" width="20.32" height="128.5" fill="#f2f0ea"/>
-  <circle cx="6.44" cy="3.00" r="2.20" fill="#c9c9c9"/><circle cx="9.04" cy="3.00" r="2.20" fill="#c9c9c9"/><rect x="6.44" y="0.80" width="2.60" height="4.40" fill="#c9c9c9"/><circle cx="6.54" cy="3.00" r="1.60" fill="#1c1c1c"/><circle cx="8.94" cy="3.00" r="1.60" fill="#1c1c1c"/><rect x="6.54" y="1.40" width="2.40" height="3.20" fill="#1c1c1c"/>
-  <circle cx="7.74" cy="125.5" r="2.3" fill="#c9c9c9"/><circle cx="7.74" cy="125.5" r="1.5" fill="#1c1c1c"/>
+  
+  
+  
   <text x="10.16" y="9.2" font-family="Arial Rounded MT Bold" font-size="5.2" font-weight="bold" text-anchor="middle" fill="#111">Crimps</text>
   <!-- SIGN section: sign in (left), invert out (right); labels + wave glyphs
        below the jacks per the render -->

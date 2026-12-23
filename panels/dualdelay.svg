@@ -6,11 +6,18 @@
    version="1.1"
    xmlns="http://www.w3.org/2000/svg"
    xmlns:xlink="http://www.w3.org/1999/xlink">
-  <rect x="0" y="0" width="60.96" height="128.5" fill="#f2f0ea"/>
-  <circle cx="3.70" cy="4.00" r="2.20" fill="#b9bdc2"/><circle cx="6.30" cy="4.00" r="2.20" fill="#b9bdc2"/><rect x="3.70" y="1.80" width="2.60" height="4.40" fill="#b9bdc2"/><circle cx="3.80" cy="4.00" r="1.60" fill="#222"/><circle cx="6.20" cy="4.00" r="1.60" fill="#222"/><rect x="3.80" y="2.40" width="2.40" height="3.20" fill="#222"/>
-  <circle cx="54.70" cy="4.00" r="2.20" fill="#b9bdc2"/><circle cx="57.30" cy="4.00" r="2.20" fill="#b9bdc2"/><rect x="54.70" y="1.80" width="2.60" height="4.40" fill="#b9bdc2"/><circle cx="54.80" cy="4.00" r="1.60" fill="#222"/><circle cx="57.20" cy="4.00" r="1.60" fill="#222"/><rect x="54.80" y="2.40" width="2.40" height="3.20" fill="#222"/>
-  <circle cx="3.70" cy="124.50" r="2.20" fill="#b9bdc2"/><circle cx="6.30" cy="124.50" r="2.20" fill="#b9bdc2"/><rect x="3.70" y="122.30" width="2.60" height="4.40" fill="#b9bdc2"/><circle cx="3.80" cy="124.50" r="1.60" fill="#222"/><circle cx="6.20" cy="124.50" r="1.60" fill="#222"/><rect x="3.80" y="122.90" width="2.40" height="3.20" fill="#222"/>
-  <circle cx="54.70" cy="124.50" r="2.20" fill="#b9bdc2"/><circle cx="57.30" cy="124.50" r="2.20" fill="#b9bdc2"/><rect x="54.70" y="122.30" width="2.60" height="4.40" fill="#b9bdc2"/><circle cx="54.80" cy="124.50" r="1.60" fill="#222"/><circle cx="57.20" cy="124.50" r="1.60" fill="#222"/><rect x="54.80" y="122.90" width="2.40" height="3.20" fill="#222"/>
+<!-- MOUNT-HOLES:BEGIN (house style, stamped by make-holes.py) -->
+HOLE-COLS: 5.0, 56.0
+  <path fill="#f2f0ea" d="M0 0 H60.96 V128.5 H0 ZM6.2 1.4 L3.8 1.4 A1.6 1.6 0 0 0 3.8 4.6 L6.2 4.6 A1.6 1.6 0 0 0 6.2 1.4 ZM57.2 1.4 L54.8 1.4 A1.6 1.6 0 0 0 54.8 4.6 L57.2 4.6 A1.6 1.6 0 0 0 57.2 1.4 ZM6.2 123.9 L3.8 123.9 A1.6 1.6 0 0 0 3.8 127.1 L6.2 127.1 A1.6 1.6 0 0 0 6.2 123.9 ZM57.2 123.9 L54.8 123.9 A1.6 1.6 0 0 0 54.8 127.1 L57.2 127.1 A1.6 1.6 0 0 0 57.2 123.9 Z"/>
+  <path fill="#c9c9c9" d="M3.7 0.8 L6.3 0.8 A2.2 2.2 0 0 1 6.3 5.2 L3.7 5.2 A2.2 2.2 0 0 1 3.7 0.8 ZM6.2 1.4 L3.8 1.4 A1.6 1.6 0 0 0 3.8 4.6 L6.2 4.6 A1.6 1.6 0 0 0 6.2 1.4 ZM54.7 0.8 L57.3 0.8 A2.2 2.2 0 0 1 57.3 5.2 L54.7 5.2 A2.2 2.2 0 0 1 54.7 0.8 ZM57.2 1.4 L54.8 1.4 A1.6 1.6 0 0 0 54.8 4.6 L57.2 4.6 A1.6 1.6 0 0 0 57.2 1.4 ZM3.7 123.3 L6.3 123.3 A2.2 2.2 0 0 1 6.3 127.7 L3.7 127.7 A2.2 2.2 0 0 1 3.7 123.3 ZM6.2 123.9 L3.8 123.9 A1.6 1.6 0 0 0 3.8 127.1 L6.2 127.1 A1.6 1.6 0 0 0 6.2 123.9 ZM54.7 123.3 L57.3 123.3 A2.2 2.2 0 0 1 57.3 127.7 L54.7 127.7 A2.2 2.2 0 0 1 54.7 123.3 ZM57.2 123.9 L54.8 123.9 A1.6 1.6 0 0 0 54.8 127.1 L57.2 127.1 A1.6 1.6 0 0 0 57.2 123.9 Z"/>
+  <path fill="#1c1c1c" fill-opacity="0.55" d="M6.2 1.4 L3.8 1.4 A1.6 1.6 0 0 0 3.8 4.6 L6.2 4.6 A1.6 1.6 0 0 0 6.2 1.4 ZM57.2 1.4 L54.8 1.4 A1.6 1.6 0 0 0 54.8 4.6 L57.2 4.6 A1.6 1.6 0 0 0 57.2 1.4 ZM6.2 123.9 L3.8 123.9 A1.6 1.6 0 0 0 3.8 127.1 L6.2 127.1 A1.6 1.6 0 0 0 6.2 123.9 ZM57.2 123.9 L54.8 123.9 A1.6 1.6 0 0 0 54.8 127.1 L57.2 127.1 A1.6 1.6 0 0 0 57.2 123.9 Z"/>
+  <!-- MOUNT-HOLES:END -->
+
+  
+  <circle cx="3.80" cy="4.00" r="1.60" fill="#222"/><circle cx="6.20" cy="4.00" r="1.60" fill="#222"/><rect x="3.80" y="2.40" width="2.40" height="3.20" fill="#222"/>
+  <circle cx="54.80" cy="4.00" r="1.60" fill="#222"/><circle cx="57.20" cy="4.00" r="1.60" fill="#222"/><rect x="54.80" y="2.40" width="2.40" height="3.20" fill="#222"/>
+  <circle cx="3.80" cy="124.50" r="1.60" fill="#222"/><circle cx="6.20" cy="124.50" r="1.60" fill="#222"/><rect x="3.80" y="122.90" width="2.40" height="3.20" fill="#222"/>
+  <circle cx="54.80" cy="124.50" r="1.60" fill="#222"/><circle cx="57.20" cy="124.50" r="1.60" fill="#222"/><rect x="54.80" y="122.90" width="2.40" height="3.20" fill="#222"/>
   <text x="30.5" y="10" font-family="Arial Rounded MT Bold" font-size="5" font-weight="bold" text-anchor="middle" fill="#111">Dual Delay</text>
   <text x="22" y="34.5" font-family="Helvetica" font-size="2.8" text-anchor="middle" fill="#333">time</text>
   <text x="50" y="47" font-family="Helvetica" font-size="2.6" text-anchor="middle" fill="#333">dry wet</text>

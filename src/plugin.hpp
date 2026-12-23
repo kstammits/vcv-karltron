@@ -24,3 +24,4 @@ extern Model* modelCrimps;
 extern Model* modelVca;
 extern Model* modelCmp;
 extern Model* modelNoise;
+extern Model* modelClock;

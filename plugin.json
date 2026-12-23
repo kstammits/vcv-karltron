@@ -1,7 +1,7 @@
 {
   "slug": "karltron",
   "name": "karltron",
-  "version": "2.1.22",
+  "version": "2.1.24",
   "license": "proprietary",
   "brand": "karltron",
   "author": "",
@@ -9,7 +9,7 @@
   "authorUrl": "",
   "pluginUrl": "https://karltron.com/",
   "manualUrl": "",
-  "sourceUrl": "",
+  "sourceUrl": "https://github.com/kstammits/vcv-karltron",
   "donateUrl": "",
   "changelogUrl": "",
   "modules": [
@@ -111,6 +111,15 @@
     {
       "slug": "crimps",
       "name": "Crimps"
+    },
+    {
+      "slug": "clock",
+      "name": "Clock",
+      "description": "ComplexClock: free-running 555 master (a patched in-jack clock replaces it; off cuts both); source switch feeds the counter from x1 or x2, count switch picks 3rd/5th: 1,2,3,6 / 1,2,5,10 / 1,2,6,12 / 1,2,10,20",
+      "tags": [
+        "Clock",
+        "Utility"
+      ]
     },
     {
       "slug": "noise",

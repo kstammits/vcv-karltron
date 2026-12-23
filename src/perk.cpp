@@ -9,7 +9,9 @@
 // Panel per the hardware photo (perk_pix_face.jpg).
 // Digital render: trigger charges the envelope, envelope decays exponential
 // (decay knob + CV); cutoff = base exp + freq CV + env*depth; resonant
-// 2-pole SVF; VCA ctrl = max(env, level jack), exponential law (6 dB/V).
+// 2-pole SVF; the level jack is a BYO envelope that REPLACES the internal
+// one for the whole voice when patched (depth + VCA + LED), exponential
+// law (6 dB/V).
 #include "plugin.hpp"
 #include "knob.hpp"
 #include "snail.hpp"
@@ -36,7 +38,7 @@ struct Perk : Module {
 		configParam(RESO_PARAM, 0.f, 1.f, 0.2f, "Resonance (self-oscillates at the top)");
 		configInput(TRIG_INPUT, "Trigger (rising edge fires the envelope)");
 		configInput(IN_INPUT, "Input waveform");
-		configInput(LEVEL_INPUT, "Level (BYO envelope; held open = direct filter)");
+		configInput(LEVEL_INPUT, "Level (BYO envelope; replaces the internal one when patched)");
 		configInput(FREQ_INPUT, "Frequency CV over the cutoff");
 		configInput(DECV_INPUT, "Decay CV over the envelope length");
 		configOutput(ENV_OUTPUT, "Envelope");
@@ -64,11 +66,21 @@ struct Perk : Module {
 		tau *= std::pow(2.f, std::min(std::max(inputs[DECV_INPUT].getVoltage(), -4.f), 4.f) * 0.33f);
 		env *= std::expf(-dt / std::max(tau, 1e-4f));
 
+		// the level jack is a BYO envelope: patched in it REPLACES the
+		// internal envelope for the whole voice (depth + VCA + LED), never
+		// adds to it - a held level opens the sound and stays open (Karl:
+		// max(env, level) kept re-triggering the internal EG over it).
+		// Scaled x1.5 (Karl: x2 was too hot): full open at 3.33 V, a held
+		// 5 V still runs into overdrive like the hardware.
+		bool byo = inputs[LEVEL_INPUT].isConnected();
+		float lvl = std::min(std::max(inputs[LEVEL_INPUT].getVoltage() * 1.5f, 0.f), 10.f);
+		float envUse = byo ? lvl : env;
+
 		float noise = ud(rng) * 3.f;
 
 		float fc = fcHz(params[CUTOFF_PARAM].getValue())
 			* std::pow(2.f, std::min(std::max(inputs[FREQ_INPUT].getVoltage(), -5.f), 5.f) * 0.25f)
-			* std::pow(2.f, (env / 5.f) * params[DEPTH_PARAM].getValue() * 2.f);
+			* std::pow(2.f, (envUse / 5.f) * params[DEPTH_PARAM].getValue() * 2.f);
 		fc = std::min(std::max(fc, 10.f), sr * 0.45f);
 		float g = std::tan(M_PI * fc / sr);
 		// q is the SVF damping (Q = 1/q), so the knob must LOWER it. The old
@@ -86,17 +98,17 @@ struct Perk : Module {
 		bp = std::min(std::max(bp, -10.f), 10.f);
 		lp = std::min(std::max(lp, -10.f), 10.f);
 
-		// VCA ctrl: the internal envelope, or the BYO level jack held open.
+		// VCA ctrl: the voice's envelope (internal, or the BYO level jack).
 		// Exponential law (Karl): 6 dB/V, 0 dB at 5 V; the 1/32 floor is
 		// subtracted so a closed VCA is silent instead of leaking ~3%.
-		float ctrl = std::max(env, std::min(std::max(inputs[LEVEL_INPUT].getVoltage(), 0.f), 5.f));
+		float ctrl = envUse;
 		float vca = std::max(0.f, std::pow(2.f, ctrl - 5.f) - 0.03125f) * 1.032258f;
 
 		outputs[ENV_OUTPUT].setVoltage(env);
 		outputs[NOISE_OUTPUT].setVoltage(noise);
 		outputs[OUT_OUTPUT].setVoltage(std::min(std::max(std::tanh(lp * 0.8f) * 5.f * vca, -6.f), 6.f));
 
-		lights[LED].setBrightness(env / 5.f);
+		lights[LED].setBrightness(std::min(envUse / 5.f, 1.f));
 	}
 };
 

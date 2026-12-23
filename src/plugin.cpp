@@ -9,7 +9,7 @@ void init(Plugin* p) {
 
 	// Add modules here
 	// p->addModel(modelMyModule);
-	p->addModel(modelModule1);
+	// p->addModel(modelModule1);
 	p->addModel(modelMult);
 	p->addModel(modelUvco);
 	p->addModel(modelAdar);

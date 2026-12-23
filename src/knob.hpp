@@ -1,16 +1,59 @@
-// Karl-style knob: black ribbed skirt, static colored wedge, rotating colored pointer.
-// Panel art carries title/labels/snail; knobs are widgets so they must rotate live.
-// Include after plugin.hpp (relies on its using-directives for rack names).
+// Karl-style knob library: the one place the knob look lives.
+// Shared stock (ribbed skirt, value angle) + three knobs: KarlKnob (black
+// ribbed skirt, static colored wedge, rotating colored pointer), MetalKnob
+// (polished silver dome, white pointer), DotKnob (mixer-style black dome,
+// white dot). Panel art carries titles/labels/snail; knobs are widgets so
+// they rotate live. Include after plugin.hpp (relies on its using-directives).
 #pragma once
 #include <app/Knob.hpp>
 #include <window/Svg.hpp>
 #include <math.h>
 
-struct KarlKnob : Knob {
-	float col[3] = {0.9f, 0.8f, 0.2f};
+// --- palette: edit the look once, here -----------------------------------
+struct KnobColor {
+	float r, g, b;
+};
+static const KnobColor KCOL_GREEN  = {0.30f, 0.78f, 0.35f}; // mixer master, uVCO coarse, AD/AR attack
+static const KnobColor KCOL_YELLOW = {0.95f, 0.80f, 0.20f}; // uVCO fine
+static const KnobColor KCOL_WHITE  = {0.95f, 0.95f, 0.92f}; // uVCO fm
+static const KnobColor KCOL_BLUE   = {0.25f, 0.55f, 0.95f}; // uVCO pw
+static const KnobColor KCOL_RED    = {0.86f, 0.16f, 0.16f}; // AD/AR decay
 
-	void setCol(float r, float g, float b) {
-		col[0] = r; col[1] = g; col[2] = b;
+// --- shared stock ---------------------------------------------------------
+// param value 0..1; 0.5 when there is no quantity yet (widget setup)
+inline float knobNorm(engine::ParamQuantity* pq) {
+	if (pq && pq->getMaxValue() > pq->getMinValue()) {
+		return (pq->getValue() - pq->getMinValue()) / (pq->getMaxValue() - pq->getMinValue());
+	}
+	return 0.5f;
+}
+// pointer angle for a normalized value: -135..+135 deg from top, radians
+inline float knobAngle(float norm) {
+	return M_PI * (-135.f + 270.f * norm) / 180.f;
+}
+// black ribbed skirt, shared by KarlKnob and MetalKnob
+inline void drawRibbedSkirt(const Widget::DrawArgs& args, Vec c, float R) {
+	nvgBeginPath(args.vg);
+	nvgCircle(args.vg, c.x, c.y, R - 0.6f);
+	nvgFillColor(args.vg, nvgRGBA(0x1b, 0x1b, 0x1b, 255));
+	nvgFill(args.vg);
+	nvgBeginPath(args.vg);
+	for (int i = 0; i < 36; i++) {
+		float a = 2.f * M_PI * i / 36.f;
+		nvgMoveTo(args.vg, c.x + cosf(a) * (R - 2.6f), c.y + sinf(a) * (R - 2.6f));
+		nvgLineTo(args.vg, c.x + cosf(a) * (R - 0.8f), c.y + sinf(a) * (R - 0.8f));
+	}
+	nvgStrokeColor(args.vg, nvgRGBA(0x55, 0x5d, 0x66, 255)); // slate ribs offset the black body
+	nvgStrokeWidth(args.vg, R * 0.12f); // Karl: gray lines need to be bigger to read
+	nvgStroke(args.vg);
+}
+
+// --- the knobs -----------------------------------------------------------
+struct KarlKnob : Knob {
+	float col[3] = {KCOL_YELLOW.r, KCOL_YELLOW.g, KCOL_YELLOW.b};
+
+	void setCol(const KnobColor& c) {
+		col[0] = c.r; col[1] = c.g; col[2] = c.b;
 	}
 
 	KarlKnob() {
@@ -24,35 +67,16 @@ struct KarlKnob : Knob {
 		Vec c = box.size.div(2.f);
 		int cr = (int)(col[0] * 255), cg = (int)(col[1] * 255), cb = (int)(col[2] * 255);
 
-		// ribbed skirt
-		nvgBeginPath(args.vg);
-		nvgCircle(args.vg, c.x, c.y, R - 0.6f);
-		nvgFillColor(args.vg, nvgRGBA(0x1b, 0x1b, 0x1b, 255));
-		nvgFill(args.vg);
-		nvgBeginPath(args.vg);
-		for (int i = 0; i < 36; i++) {
-			float a = 2.f * M_PI * i / 36.f;
-			nvgMoveTo(args.vg, c.x + cosf(a) * (R - 2.6f), c.y + sinf(a) * (R - 2.6f));
-			nvgLineTo(args.vg, c.x + cosf(a) * (R - 0.8f), c.y + sinf(a) * (R - 0.8f));
-		}
-		nvgStrokeColor(args.vg, nvgRGBA(0x55, 0x5d, 0x66, 255)); // slate ribs offset the black body
-		nvgStrokeWidth(args.vg, R * 0.12f); // Karl: gray lines need to be bigger to read
-		nvgStroke(args.vg);
+		drawRibbedSkirt(args, c, R);
 		// inner face
 		nvgBeginPath(args.vg);
 		nvgCircle(args.vg, c.x, c.y, R - 2.8f);
 		nvgFillColor(args.vg, nvgRGBA(0x14, 0x14, 0x14, 255));
 		nvgFill(args.vg);
-		// pointer at value angle (-135..+135 degrees from top), color = function color
-		float norm = 0.5f;
-		engine::ParamQuantity* pq = getParamQuantity();
-		if (pq && pq->getMaxValue() > pq->getMinValue()) {
-			norm = (pq->getValue() - pq->getMinValue()) / (pq->getMaxValue() - pq->getMinValue());
-		}
-		float ang = M_PI * (-135.f + 270.f * norm) / 180.f;
 		// colored wedge on the OPPOSITE side of the pointer (counterweight
 		// look, as on Karl's panels), rotating with the knob
 		// (nanovg angle 0 = +x, y down; pointer dir (sin a, -cos a) = a - 90 deg)
+		float ang = knobAngle(knobNorm(getParamQuantity()));
 		float th = ang + M_PI / 2.f;
 		nvgBeginPath(args.vg);
 		nvgMoveTo(args.vg, c.x, c.y);
@@ -81,20 +105,7 @@ struct MetalKnob : Knob {
 		if (layer != 1) return;
 		float R = box.size.x / 2.f;
 		Vec c = box.size.div(2.f);
-		// ribbed skirt (same stock as KarlKnob)
-		nvgBeginPath(args.vg);
-		nvgCircle(args.vg, c.x, c.y, R - 0.6f);
-		nvgFillColor(args.vg, nvgRGBA(0x1b, 0x1b, 0x1b, 255));
-		nvgFill(args.vg);
-		nvgBeginPath(args.vg);
-		for (int i = 0; i < 36; i++) {
-			float a = 2.f * M_PI * i / 36.f;
-			nvgMoveTo(args.vg, c.x + cosf(a) * (R - 2.6f), c.y + sinf(a) * (R - 2.6f));
-			nvgLineTo(args.vg, c.x + cosf(a) * (R - 0.8f), c.y + sinf(a) * (R - 0.8f));
-		}
-		nvgStrokeColor(args.vg, nvgRGBA(0x55, 0x5d, 0x66, 255));
-		nvgStrokeWidth(args.vg, R * 0.12f);
-		nvgStroke(args.vg);
+		drawRibbedSkirt(args, c, R);
 		// polished dome, highlight up-left like the render; kept smaller than
 		// the skirt so the black ribs stay visible (first pass looked like a
 		// pearl ball)
@@ -111,12 +122,7 @@ struct MetalKnob : Knob {
 		nvgStrokeWidth(args.vg, 0.8f);
 		nvgStroke(args.vg);
 		// white pointer line on the dome
-		float norm = 0.5f;
-		engine::ParamQuantity* pq = getParamQuantity();
-		if (pq && pq->getMaxValue() > pq->getMinValue()) {
-			norm = (pq->getValue() - pq->getMinValue()) / (pq->getMaxValue() - pq->getMinValue());
-		}
-		float ang = M_PI * (-135.f + 270.f * norm) / 180.f;
+		float ang = knobAngle(knobNorm(getParamQuantity()));
 		nvgBeginPath(args.vg);
 		nvgMoveTo(args.vg, c.x + sinf(ang) * r2 * 0.25f, c.y - cosf(ang) * r2 * 0.25f);
 		nvgLineTo(args.vg, c.x + sinf(ang) * (r2 - 0.6f), c.y - cosf(ang) * (r2 - 0.6f));
@@ -152,12 +158,7 @@ struct DotKnob : Knob {
 		nvgFillPaint(args.vg, d);
 		nvgFill(args.vg);
 		// white dot at value angle
-		float norm = 0.5f;
-		engine::ParamQuantity* pq = getParamQuantity();
-		if (pq && pq->getMaxValue() > pq->getMinValue()) {
-			norm = (pq->getValue() - pq->getMinValue()) / (pq->getMaxValue() - pq->getMinValue());
-		}
-		float ang = M_PI * (-135.f + 270.f * norm) / 180.f;
+		float ang = knobAngle(knobNorm(getParamQuantity()));
 		nvgBeginPath(args.vg);
 		nvgCircle(args.vg, c.x + sinf(ang) * (r2 - 1.4f), c.y - cosf(ang) * (r2 - 1.4f), r2 * 0.18f);
 		nvgFillColor(args.vg, nvgRGBA(0xf2, 0xf2, 0xf2, 255));

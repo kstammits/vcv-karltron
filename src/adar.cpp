@@ -128,10 +128,10 @@ struct ADARWidget : ModuleWidget {
 		// A (green) and D (red) knobs, per his panel photo
 		KarlKnob* a = createParamCentered<KarlKnob>(mm2px(Vec(10.16f, 57.f)), module, ADAR::A_PARAM);
 		addParam(a);
-		a->setCol(0.30f, 0.78f, 0.35f);
+		a->setCol(KCOL_GREEN);
 		KarlKnob* d = createParamCentered<KarlKnob>(mm2px(Vec(10.16f, 76.f)), module, ADAR::D_PARAM);
 		addParam(d);
-		d->setCol(0.86f, 0.16f, 0.16f);
+		d->setCol(KCOL_RED);
 
 		// envelope-length switch (normal / double caps); SDK Switch renders
 		// nothing visible here, so it gets the same lever widget, 2 positions

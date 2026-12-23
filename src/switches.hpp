@@ -39,16 +39,21 @@ struct TrigButton : ParamWidget {
 	}
 };
 
-// Tiny slide switch for the mult's norm jumpers: steel knob sliding left
-// (OFF) / right (NORM) inside the panel's drawn body. The SDK's Switch widget
-// draws nothing, which read as "broken" — this one shows its state.
+// Norm slide switch for the mult's jumpers. The OFF/NORM words were too small
+// to read at panel scale, so the state is carried by the black divider line
+// itself: connected when norm is on, broken when off, and the link animates
+// together/apart on click. The knob keeps its old size/shape/position inside
+// the panel's drawn body; the widget box spans the whole divider band so the
+// line and a generous click target share one widget.
 struct NormSwitch : ParamWidget {
-	float dispX = 0.f;  // animated position, -1..1
+	float dispX = 0.f;  // knob position, -1..1
 	float dispVel = 0.f;
+	float gap = 0.f;    // half-gap of the link line, mm (6.15 = broken)
+	float gapVel = 0.f;
 	double lastT = 0.f;
 
 	NormSwitch() {
-		box.size = mm2px(Vec(5.f, 3.f));
+		box.size = mm2px(Vec(17.1f, 3.f));
 	}
 
 	void onButton(const ButtonEvent& e) override {
@@ -61,31 +66,50 @@ struct NormSwitch : ParamWidget {
 	void drawLayer(const DrawArgs& args, int layer) override {
 		if (layer != 1) return;
 		ParamQuantity* pq = getParamQuantity();
-		float target = (pq && pq->getValue() > 0.5f) ? 1.f : -1.f;
+		bool on = pq && pq->getValue() > 0.5f;
+		float targetX = on ? 1.f : -1.f;
+		float targetGap = on ? 0.f : 6.15f;
 		double t = glfwGetTime();
-		if (lastT == 0.0) { dispX = target; lastT = t; }
+		if (lastT == 0.0) { dispX = targetX; gap = targetGap; lastT = t; }
 		float dt = (float)(t - lastT);
 		lastT = t;
 		if (dt > 0.25f) dt = 0.25f;
 		float rem = dt, h = 1.f / 240.f;
 		while (rem > 0.f) {
 			float s = rem < h ? rem : h;
-			dispVel += ((target - dispX) * 2200.f - dispVel * 55.f) * s;
+			dispVel += ((targetX - dispX) * 2200.f - dispVel * 55.f) * s;
 			dispX += dispVel * s;
+			gapVel += ((targetGap - gap) * 2200.f - gapVel * 55.f) * s;
+			gap += gapVel * s;
 			rem -= s;
 		}
-		if (!std::isfinite(dispX) || !std::isfinite(dispVel) || std::fabs(dispX) > 3.f) {
-			dispX = target;
-			dispVel = 0.f;
+		if (!std::isfinite(dispX) || !std::isfinite(gap) || !std::isfinite(dispVel) || !std::isfinite(gapVel) ||
+		    std::fabs(dispX) > 3.f || std::fabs(gap) > 9.f) {
+			dispX = targetX;
+			gap = targetGap;
+			dispVel = gapVel = 0.f;
 		}
 		float S = box.size.y / 3.f; // px per mm
-		float kx = box.size.x / 2.f + dispX * 1.3f * S;
+		float cx = box.size.x / 2.f;
+		float cy = box.size.y / 2.f;
+		// link line: stubs at the edges plus a span that closes to nothing on
+		// the same spring as the knob, so the connection visibly makes/breaks
+		nvgBeginPath(args.vg);
+		nvgMoveTo(args.vg, 0.f, cy);
+		nvgLineTo(args.vg, cx - gap * S, cy);
+		nvgMoveTo(args.vg, cx + gap * S, cy);
+		nvgLineTo(args.vg, box.size.x, cy);
+		nvgStrokeColor(args.vg, nvgRGBA(0x33, 0x33, 0x33, 255));
+		nvgStrokeWidth(args.vg, 0.35f * S);
+		nvgLineCap(args.vg, NVG_ROUND);
+		nvgStroke(args.vg);
+		float kx = cx + dispX * 1.3f * S;
 		nvgBeginPath(args.vg); // slide knob
-		nvgRoundedRect(args.vg, kx - 1.0f * S, box.size.y / 2.f - 1.2f * S, 2.0f * S, 2.4f * S, 0.5f * S);
+		nvgRoundedRect(args.vg, kx - 1.0f * S, cy - 1.2f * S, 2.0f * S, 2.4f * S, 0.5f * S);
 		nvgFillColor(args.vg, nvgRGBA(0x63, 0x66, 0x69, 255));
 		nvgFill(args.vg);
 		nvgBeginPath(args.vg); // steel face
-		nvgRoundedRect(args.vg, kx - 0.75f * S, box.size.y / 2.f - 0.95f * S, 1.5f * S, 1.9f * S, 0.4f * S);
+		nvgRoundedRect(args.vg, kx - 0.75f * S, cy - 0.95f * S, 1.5f * S, 1.9f * S, 0.4f * S);
 		nvgFillColor(args.vg, nvgRGBA(0xd2, 0xd5, 0xd8, 255));
 		nvgFill(args.vg);
 	}

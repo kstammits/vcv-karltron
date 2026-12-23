@@ -89,10 +89,10 @@ struct MultWidget : ModuleWidget {
 			addOutput(createOutputCentered<PJ301MPort>(mm2px(Vec(xs[1], ys[s * 2 + 1])), module, Mult::OUT0_OUTPUT + s * 3 + 2));
 		}
 
-		// normalization switches on the divider lines (visible slide state);
-		// box aligned so the knob rides centered in the panel's drawn body rect
-		addParam(createParam<NormSwitch>(mm2px(Vec(7.66f, 47.f)), module, Mult::NORM1_PARAM));
-		addParam(createParam<NormSwitch>(mm2px(Vec(7.66f, 81.f)), module, Mult::NORM2_PARAM));
+		// norm switches: box spans the divider band; knob rides centered in
+		// the panel's drawn body rect at its old position
+		addParam(createParam<NormSwitch>(mm2px(Vec(1.6f, 47.f)), module, Mult::NORM1_PARAM));
+		addParam(createParam<NormSwitch>(mm2px(Vec(1.6f, 81.f)), module, Mult::NORM2_PARAM));
 	}
 };
 

@@ -10,21 +10,21 @@
   <text x="30" y="12" font-family="Arial Rounded MT Bold" font-size="6" font-weight="bold" text-anchor="middle" fill="#111">uVCO</text>
 
   <!-- coarse knob: green -->
-  <text x="4.6" y="25" font-family="Helvetica" font-size="1.8" text-anchor="end" fill="#333">LFO</text>
-  <text x="21.4" y="25" font-family="Helvetica" font-size="1.8" text-anchor="start" fill="#333">UHF</text>
-  <text x="13" y="29.8" font-family="Helvetica" font-size="2.2" text-anchor="middle" fill="#333">coarse</text>
+  <text x="5.2" y="25" font-family="Helvetica" font-size="2.4" text-anchor="end" fill="#333">LFO</text>
+  <text x="21.2" y="25" font-family="Helvetica" font-size="2.4" text-anchor="start" fill="#333">UHF</text>
+  <text x="13" y="29.8" font-family="Helvetica" font-size="2.8" text-anchor="middle" fill="#333">coarse</text>
   <!-- fine knob: yellow -->
-  <text x="21.8" y="39.6" font-family="Helvetica" font-size="1.8" text-anchor="middle" fill="#333">&#8722;</text>
-  <text x="35.2" y="39.6" font-family="Helvetica" font-size="1.8" text-anchor="middle" fill="#333">+</text>
-  <text x="28.5" y="44.4" font-family="Helvetica" font-size="2.2" text-anchor="middle" fill="#333">fine</text>
+  <text x="21.8" y="39.6" font-family="Helvetica" font-size="2.4" text-anchor="middle" fill="#333">&#8722;</text>
+  <text x="35.2" y="39.6" font-family="Helvetica" font-size="2.4" text-anchor="middle" fill="#333">+</text>
+  <text x="28.5" y="44.4" font-family="Helvetica" font-size="2.8" text-anchor="middle" fill="#333">fine</text>
   <!-- fm knob: white -->
-  <text x="4.2" y="55.4" font-family="Helvetica" font-size="1.8" text-anchor="middle" fill="#333">0</text>
-  <text x="20.8" y="55.4" font-family="Helvetica" font-size="1.8" text-anchor="middle" fill="#333">+</text>
-  <text x="12.5" y="60.2" font-family="Helvetica" font-size="2.2" text-anchor="middle" fill="#333">FM</text>
+  <text x="4.2" y="55.4" font-family="Helvetica" font-size="2.4" text-anchor="middle" fill="#333">0</text>
+  <text x="20.8" y="55.4" font-family="Helvetica" font-size="2.4" text-anchor="middle" fill="#333">+</text>
+  <text x="12.5" y="60.2" font-family="Helvetica" font-size="2.8" text-anchor="middle" fill="#333">FM</text>
   <!-- pw knob: blue -->
-  <text x="20.2" y="70.4" font-family="Helvetica" font-size="1.8" text-anchor="middle" fill="#333">1</text>
-  <text x="35.8" y="70.4" font-family="Helvetica" font-size="1.8" text-anchor="middle" fill="#333">99</text>
-  <text x="28" y="75.2" font-family="Helvetica" font-size="2.2" text-anchor="middle" fill="#333">PW</text>
+  <text x="20.2" y="70.4" font-family="Helvetica" font-size="2.4" text-anchor="middle" fill="#333">1</text>
+  <text x="35.8" y="70.4" font-family="Helvetica" font-size="2.4" text-anchor="middle" fill="#333">99</text>
+  <text x="28" y="75.2" font-family="Helvetica" font-size="2.8" text-anchor="middle" fill="#333">PW</text>
 
   <!-- input row: v/o fm sync -->
   <text x="8.5" y="78.5" font-family="Helvetica" font-size="2.4" text-anchor="middle" fill="#111">v/o</text>

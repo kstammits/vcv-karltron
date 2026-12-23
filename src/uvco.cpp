@@ -107,7 +107,9 @@ struct UVCO : Module {
 		// LED at the trimmer position: smoothed output level tracker
 		float mag = std::fabs(saw) / 5.0f;
 		vu += (mag - vu) * (float)(dt * 12.0);
-		outputs[TRACK_LIGHT].setVoltage(vu);
+		// lights[], not outputs[]: TRACK_LIGHT is enum 0, so writing it to
+		// outputs[] clobbered SAW_OUTPUT with the meter level every block
+		lights[TRACK_LIGHT].setBrightness(vu);
 	}
 };
 
@@ -118,16 +120,16 @@ struct UVCOWidget : ModuleWidget {
 		// Karl-style knobs: green / yellow / white / blue, per his panel photos
 		KarlKnob* coarse = createParamCentered<KarlKnob>(mm2px(Vec(13.f, 20.f)), module, UVCO::COARSE_PARAM);
 		addParam(coarse);
-		coarse->setCol(0.30f, 0.78f, 0.35f);
+		coarse->setCol(KCOL_GREEN);
 		KarlKnob* fine = createParamCentered<KarlKnob>(mm2px(Vec(28.5f, 34.f)), module, UVCO::FINE_PARAM);
 		addParam(fine);
-		fine->setCol(0.95f, 0.80f, 0.20f);
+		fine->setCol(KCOL_YELLOW);
 		KarlKnob* fm = createParamCentered<KarlKnob>(mm2px(Vec(12.5f, 50.f)), module, UVCO::FM_PARAM);
 		addParam(fm);
-		fm->setCol(0.95f, 0.95f, 0.92f);
+		fm->setCol(KCOL_WHITE);
 		KarlKnob* pw = createParamCentered<KarlKnob>(mm2px(Vec(28.f, 65.f)), module, UVCO::PW_PARAM);
 		addParam(pw);
-		pw->setCol(0.25f, 0.55f, 0.95f);
+		pw->setCol(KCOL_BLUE);
 
 		addInput(createInputCentered<PJ301MPort>(mm2px(Vec(8.5f, 83.f)), module, UVCO::VO_INPUT));
 		addInput(createInputCentered<PJ301MPort>(mm2px(Vec(20.32f, 83.f)), module, UVCO::FM_INPUT));

@@ -60,7 +60,7 @@ struct MixerWidget : ModuleWidget {
 
 		KarlKnob* m = createParamCentered<KarlKnob>(mm2px(Vec(kx, 111.f)), module, Mixer::MASTER_PARAM);
 		addParam(m);
-		m->setCol(0.30f, 0.78f, 0.35f); // green, as on the render
+		m->setCol(KCOL_GREEN); // as on the render
 
 		// snail brand mark, bottom (texture widget; Rack SVG ignores <image>)
 		SnailWidget* sn = new SnailWidget();

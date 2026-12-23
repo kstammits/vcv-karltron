@@ -31,14 +31,15 @@
   <text x="12.9" y="60.9" font-family="Helvetica" font-size="2.8" text-anchor="middle" fill="#333">Depth</text>
   <text x="28.3" y="75.4" font-family="Helvetica" font-size="2.8" text-anchor="middle" fill="#333">Resonance</text>
   <!-- jack labels -->
-  <text x="8.5" y="92.9" font-family="Helvetica" font-size="2.2" text-anchor="middle" fill="#333">trig</text>
-  <text x="20.3" y="92.9" font-family="Helvetica" font-size="2.2" text-anchor="middle" fill="#333">input</text>
-  <text x="31.9" y="92.9" font-family="Helvetica" font-size="2.2" text-anchor="middle" fill="#333">level</text>
-  <text x="14.4" y="105.6" font-family="Helvetica" font-size="2.2" text-anchor="middle" fill="#333">freq</text>
-  <text x="26.1" y="105.6" font-family="Helvetica" font-size="2.2" text-anchor="middle" fill="#333">decay</text>
-  <text x="8.3" y="118.4" font-family="Helvetica" font-size="2.2" text-anchor="middle" fill="#333">Env</text>
-  <text x="20.0" y="118.4" font-family="Helvetica" font-size="2.2" text-anchor="middle" fill="#333">Noise</text>
-  <text x="31.6" y="118.4" font-family="Helvetica" font-size="2.2" text-anchor="middle" fill="#333">Out</text>
+  <text x="8.5" y="92.9" font-family="Helvetica" font-size="2.6" text-anchor="middle" fill="#333">trig</text>
+  <text x="20.3" y="92.9" font-family="Helvetica" font-size="2.6" text-anchor="middle" fill="#333">input</text>
+  <text x="31.9" y="92.9" font-family="Helvetica" font-size="2.6" text-anchor="middle" fill="#333">level</text>
+  <!-- freq/decay flank the mid jacks (left/right), per the MG render -->
+  <text x="8.0" y="101.8" font-family="Helvetica" font-size="2.6" text-anchor="middle" fill="#333">freq</text>
+  <text x="33.4" y="101.8" font-family="Helvetica" font-size="2.6" text-anchor="middle" fill="#333">decay</text>
+  <text x="8.3" y="118.4" font-family="Helvetica" font-size="2.6" text-anchor="middle" fill="#333">Env</text>
+  <text x="20.0" y="118.4" font-family="Helvetica" font-size="2.6" text-anchor="middle" fill="#333">Noise</text>
+  <text x="31.6" y="118.4" font-family="Helvetica" font-size="2.6" text-anchor="middle" fill="#333">Out</text>
   <!-- jack rings: inputs metal, outputs black ring (hardware photo) -->
   <circle cx="8.5" cy="85.9" r="2.6" fill="#c9c9c9"/><circle cx="8.5" cy="85.9" r="1.5" fill="#1c1c1c"/>
   <circle cx="20.3" cy="85.9" r="2.6" fill="#c9c9c9"/><circle cx="20.3" cy="85.9" r="1.5" fill="#1c1c1c"/>

@@ -14,11 +14,13 @@
 struct KnobColor {
 	float r, g, b;
 };
-static const KnobColor KCOL_GREEN  = {0.30f, 0.78f, 0.35f}; // mixer master, uVCO coarse, AD/AR attack
+static const KnobColor KCOL_GREEN  = {0.30f, 0.78f, 0.35f}; // mixer master, uVCO coarse, AD/AR attack, tune/cutoff knobs
 static const KnobColor KCOL_YELLOW = {0.95f, 0.80f, 0.20f}; // uVCO fine
 static const KnobColor KCOL_WHITE  = {0.95f, 0.95f, 0.92f}; // uVCO fm
-static const KnobColor KCOL_BLUE   = {0.25f, 0.55f, 0.95f}; // uVCO pw
+static const KnobColor KCOL_BLUE   = {0.25f, 0.55f, 0.95f}; // uVCO pw, Perk depth
 static const KnobColor KCOL_RED    = {0.86f, 0.16f, 0.16f}; // AD/AR decay
+static const KnobColor KCOL_ORANGE = {0.95f, 0.45f, 0.10f}; // Perk decay, spVCF drive
+static const KnobColor KCOL_PINK   = {0.95f, 0.30f, 0.50f}; // Perk resonance, spVCF res
 
 // --- shared stock ---------------------------------------------------------
 // param value 0..1; 0.5 when there is no quantity yet (widget setup)

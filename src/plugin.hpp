@@ -21,3 +21,4 @@ extern Model* modelPerk;
 extern Model* modelSpvcf;
 extern Model* modelShady;
 extern Model* modelCrimps;
+extern Model* modelVca;

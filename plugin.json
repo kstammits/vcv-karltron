@@ -111,6 +111,15 @@
     {
       "slug": "crimps",
       "name": "Crimps"
+    },
+    {
+      "slug": "vca",
+      "name": "VCA",
+      "description": "Basic dual VCA: per side, audio in, two summed CV ins, blue level knob, linear/exponential curve switch",
+      "tags": [
+        "VCA",
+        "Utility"
+      ]
     }
   ]
 }

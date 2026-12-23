@@ -1,0 +1,133 @@
+// karltron Perk — percussion voice, 8HP (karltron.com/perk)
+// Hardware: any input waveform -> resonant filter -> VCA completes the
+// voice. The envelope (CV over decay) feeds the filter through the Depth
+// attenuator; internal noise source; the level jack is a BYO envelope that
+// can be held open for a direct filter + overdrive; SSI2164 three VCAs for
+// the resonant filter, fourth for volume; round 5mm red LED tracks the
+// envelope (Karl): brightness = env/5, so it fires on trigger and decays
+// with the envelope, not a fixed flash.
+// Panel per the hardware photo (perk_pix_face.jpg).
+// Digital render: trigger charges the envelope, envelope decays exponential
+// (decay knob + CV); cutoff = base exp + freq CV + env*depth; resonant
+// 2-pole SVF; VCA ctrl = max(env, level jack).
+#include "plugin.hpp"
+#include "knob.hpp"
+#include "snail.hpp"
+#include <cmath>
+#include <random>
+#include <algorithm>
+
+struct Perk : Module {
+	enum ParamId { CUTOFF_PARAM, DECAY_PARAM, DEPTH_PARAM, RESO_PARAM, PARAMS_LEN };
+	enum InputId { TRIG_INPUT, IN_INPUT, LEVEL_INPUT, FREQ_INPUT, DECV_INPUT, INPUTS_LEN };
+	enum OutputId { ENV_OUTPUT, NOISE_OUTPUT, OUT_OUTPUT, OUTPUTS_LEN };
+	enum LightId { LED, LIGHTS_LEN };
+
+	float env = 0.f, bp = 0.f, lp = 0.f;
+	bool trigPrev = false;
+	std::mt19937 rng{std::random_device{}()};
+	std::uniform_real_distribution<float> ud{-1.f, 1.f};
+
+	Perk() {
+		config(PARAMS_LEN, INPUTS_LEN, OUTPUTS_LEN, LIGHTS_LEN);
+		configParam(CUTOFF_PARAM, 0.f, 1.f, 0.6f, "Filter cutoff (exponential)");
+		configParam(DECAY_PARAM, 0.f, 1.f, 0.5f, "Decay time (5 ms -> 3 s, CV scales it)");
+		configParam(DEPTH_PARAM, 0.f, 1.f, 0.5f, "Depth (envelope into the cutoff)");
+		configParam(RESO_PARAM, 0.f, 1.f, 0.2f, "Resonance (self-oscillates at the top)");
+		configInput(TRIG_INPUT, "Trigger (rising edge fires the envelope)");
+		configInput(IN_INPUT, "Input waveform");
+		configInput(LEVEL_INPUT, "Level (BYO envelope; held open = direct filter)");
+		configInput(FREQ_INPUT, "Frequency CV over the cutoff");
+		configInput(DECV_INPUT, "Decay CV over the envelope length");
+		configOutput(ENV_OUTPUT, "Envelope");
+		configOutput(NOISE_OUTPUT, "Noise");
+		configOutput(OUT_OUTPUT, "Out (filtered voice)");
+		configLight(LED);
+	}
+
+	// 60 Hz CCW -> 3.84 kHz CW
+	static float fcHz(float p) {
+		return 60.f * std::pow(64.f, p);
+	}
+
+	void process(const ProcessArgs& args) override {
+		float sr = args.sampleRate;
+		float dt = args.sampleTime;
+
+		bool trig = inputs[TRIG_INPUT].getVoltage() > 1.f;
+		if (trig && !trigPrev) {
+			env = 5.f;
+		}
+		trigPrev = trig;
+
+		float tau = 0.005f * std::pow(600.f, params[DECAY_PARAM].getValue());
+		tau *= std::pow(2.f, std::min(std::max(inputs[DECV_INPUT].getVoltage(), -4.f), 4.f) * 0.33f);
+		env *= std::expf(-dt / std::max(tau, 1e-4f));
+
+		float noise = ud(rng) * 3.f;
+
+		float fc = fcHz(params[CUTOFF_PARAM].getValue())
+			* std::pow(2.f, std::min(std::max(inputs[FREQ_INPUT].getVoltage(), -5.f), 5.f) * 0.25f)
+			* std::pow(2.f, (env / 5.f) * params[DEPTH_PARAM].getValue() * 2.f);
+		fc = std::min(std::max(fc, 10.f), sr * 0.45f);
+		float g = std::tan(M_PI * fc / sr);
+		float q = 0.4f + params[RESO_PARAM].getValue() * params[RESO_PARAM].getValue() * 3.6f;
+
+		float src = inputs[IN_INPUT].getVoltage() + noise * 0.25f;
+		float hp = src - lp - q * bp;
+		bp += g * hp;
+		lp += g * bp;
+		bp = std::min(std::max(bp, -10.f), 10.f);
+		lp = std::min(std::max(lp, -10.f), 10.f);
+
+		// VCA ctrl: the internal envelope, or the BYO level jack held open
+		float ctrl = std::max(env, std::min(std::max(inputs[LEVEL_INPUT].getVoltage(), 0.f), 5.f));
+
+		outputs[ENV_OUTPUT].setVoltage(env);
+		outputs[NOISE_OUTPUT].setVoltage(noise);
+		outputs[OUT_OUTPUT].setVoltage(std::min(std::max(std::tanh(lp * 0.8f) * 5.f * (ctrl / 5.f), -6.f), 6.f));
+
+		lights[LED].setBrightness(env / 5.f);
+	}
+};
+
+struct PerkWidget : ModuleWidget {
+	PerkWidget(Perk* module) : ModuleWidget(module) {
+		setPanel(createPanel(asset::plugin(pluginInstance, "res/perk.svg")));
+
+		// positions measured from mg_perk.jpg; KarlKnob colors per the
+		// photo markers: green cutoff, orange decay, blue depth, pink res
+		KarlKnob* cutoff = createParamCentered<KarlKnob>(mm2px(Vec(14.3f, 19.6f)), module, Perk::CUTOFF_PARAM);
+		addParam(cutoff);
+		cutoff->setCol(KCOL_GREEN);
+		KarlKnob* decay = createParamCentered<KarlKnob>(mm2px(Vec(28.6f, 32.4f)), module, Perk::DECAY_PARAM);
+		addParam(decay);
+		decay->setCol(KCOL_ORANGE);
+		KarlKnob* depth = createParamCentered<KarlKnob>(mm2px(Vec(12.9f, 49.1f)), module, Perk::DEPTH_PARAM);
+		addParam(depth);
+		depth->setCol(KCOL_BLUE);
+		KarlKnob* reso = createParamCentered<KarlKnob>(mm2px(Vec(28.3f, 63.9f)), module, Perk::RESO_PARAM);
+		addParam(reso);
+		reso->setCol(KCOL_PINK);
+
+		// 5mm round red dome per hardware photo (LargeLight is the 5mm LED svg)
+		addChild(createLightCentered<LargeLight<RedLight>>(mm2px(Vec(29.f, 16.3f)), module, Perk::LED));
+
+		addInput(createInputCentered<PJ301MPort>(mm2px(Vec(8.5f, 85.9f)), module, Perk::TRIG_INPUT));
+		addInput(createInputCentered<PJ301MPort>(mm2px(Vec(20.3f, 85.9f)), module, Perk::IN_INPUT));
+		addInput(createInputCentered<PJ301MPort>(mm2px(Vec(31.9f, 85.9f)), module, Perk::LEVEL_INPUT));
+		addInput(createInputCentered<PJ301MPort>(mm2px(Vec(14.4f, 98.6f)), module, Perk::FREQ_INPUT));
+		addInput(createInputCentered<PJ301MPort>(mm2px(Vec(26.1f, 98.6f)), module, Perk::DECV_INPUT));
+
+		addOutput(createOutputCentered<PJ301MPort>(mm2px(Vec(8.3f, 111.f)), module, Perk::ENV_OUTPUT));
+		addOutput(createOutputCentered<PJ301MPort>(mm2px(Vec(20.f, 111.f)), module, Perk::NOISE_OUTPUT));
+		addOutput(createOutputCentered<PJ301MPort>(mm2px(Vec(31.6f, 111.f)), module, Perk::OUT_OUTPUT));
+
+		SnailWidget* sn = new SnailWidget();
+		sn->box.pos = mm2px(Vec(10.f, 118.f));
+		sn->box.size = mm2px(Vec(19.f, 9.5f));
+		addChild(sn);
+	}
+};
+
+Model* modelPerk = createModel<Perk, PerkWidget>("perk");

@@ -121,6 +121,7 @@ struct NormSwitch : ParamWidget {
 // spring settle (slight overshoot) instead of teleporting.
 struct LeverSwitch : ParamWidget {
 	int positions = 3;
+	bool flip = false;   // 2-position vertical bat: up = pos 1, down = pos 0
 	float dispAng = 0.f;  // animated bat angle (radians)
 	float dispVel = 0.f;
 	double lastT = 0.f;
@@ -141,9 +142,13 @@ struct LeverSwitch : ParamWidget {
 		// pq can be null while a preview widget is still being set up
 		ParamQuantity* pq = getParamQuantity();
 		float v = pq ? pq->getValue() : 0.0f;
-		// bat travel: 2-position toggles +/-20 deg, 3-position +-20 deg too
+		// bat travel: 2-position toggles +/-20 deg, 3-position +-20 deg too;
+		// flip mode (vertical sep/mux style) swings the bat fully over:
+		// up = position 1, down = position 0
 		float stepAng = 0.7f / (float)(positions > 1 ? positions - 1 : 1);
-		float target = (v - (positions - 1) * 0.5f) * stepAng;
+		float target = flip
+			? (v > 0.5f ? 0.f : (float)M_PI)
+			: (v - (positions - 1) * 0.5f) * stepAng;
 
 		// spring the bat toward the detent: snappy travel, one soft bounce,
 		// wiggle dead in ~0.1 s (stiff 2200 / damp 55) — anything slower reads
@@ -166,7 +171,7 @@ struct LeverSwitch : ParamWidget {
 			dispAng += dispVel * s;
 			rem -= s;
 		}
-		if (!std::isfinite(dispAng) || !std::isfinite(dispVel) || std::fabs(dispAng) > 3.f) {
+		if (!std::isfinite(dispAng) || !std::isfinite(dispVel) || std::fabs(dispAng) > 3.5f) {
 			dispAng = target; // last-resort snap, never draw a broken bat
 			dispVel = 0.f;
 		}

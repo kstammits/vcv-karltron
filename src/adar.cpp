@@ -125,17 +125,22 @@ struct ADARWidget : ModuleWidget {
 		// gate / mute / trig switch, top row
 		addParam(createParamCentered<LeverSwitch>(mm2px(Vec(10.16f, 41.f)), module, ADAR::GATE_PARAM));
 
-		// A (green) and D (red) knobs, per his panel photo
-		KarlKnob* a = createParamCentered<KarlKnob>(mm2px(Vec(10.16f, 57.f)), module, ADAR::A_PARAM);
+		// A (green) and D (red) knobs, per his panel photo.
+		// Centers 62/81 (not 57/76): panel art puts the 0/+ scales at
+		// y 70.5/89.5 just below each knob and the A/D letters at 58/77
+		// upper-left, clear of the knob rim — at 57/76 the knobs ate both.
+		KarlKnob* a = createParamCentered<KarlKnob>(mm2px(Vec(10.16f, 62.f)), module, ADAR::A_PARAM);
 		addParam(a);
 		a->setCol(KCOL_GREEN);
-		KarlKnob* d = createParamCentered<KarlKnob>(mm2px(Vec(10.16f, 76.f)), module, ADAR::D_PARAM);
+		KarlKnob* d = createParamCentered<KarlKnob>(mm2px(Vec(10.16f, 81.f)), module, ADAR::D_PARAM);
 		addParam(d);
 		d->setCol(KCOL_RED);
 
 		// envelope-length switch (normal / double caps); SDK Switch renders
-		// nothing visible here, so it gets the same lever widget, 2 positions
-		LeverSwitch* len = createParamCentered<LeverSwitch>(mm2px(Vec(10.16f, 89.f)), module, ADAR::LEN_PARAM);
+		// nothing visible here, so it gets the same lever widget, 2 positions.
+		// y 93.5 (below the baked envelope symbols at 89.6-91.6): at 89 the
+		// nut+bat overlapped the D knob's rim once the knobs moved to 62/81.
+		LeverSwitch* len = createParamCentered<LeverSwitch>(mm2px(Vec(10.16f, 93.5f)), module, ADAR::LEN_PARAM);
 		addParam(len);
 		len->positions = 2;
 

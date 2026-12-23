@@ -3,11 +3,13 @@
 // A-B pan; LEDs per delay clip the runaway feedback (self-oscillation at high
 // sustain is part of the character). Time law measured by Karl: ~40 ms CCW,
 // ~440 ms noon, ~1200 ms CW.
-// Panel per ModularGrid render: 2x3 knob grid (time/bright/sustain per ch) +
-// dry-wet and A-B crossfader knobs on the right; in / sep-switch / in-B jacks;
-// A, B, mix, out jacks; snail bottom.
-// Assumption stated to Karl: "sep" switch m = inputs summed into both delays,
-// x = each input feeds its own delay; mix jack = the wet A-B pan sum.
+// Panel per the hardware photo (IMG_4849): 2x3 knob grid (time/bright/sustain
+// per ch) + dry-wet and A-B crossfader knobs on the right; in / sep-switch /
+// in-B jacks on one row, out A / out B on the row below, mix at the right.
+// Hardware has five jacks; the dry/wet knob blends per channel onto the A and
+// B output jacks (no separate sum jack, matching the panel).
+// sep switch: vertical bat, sep up / mux down (value 0 = mux, inputs summed;
+// 1 = sep, each input feeds its own delay).
 #include "plugin.hpp"
 #include "knob.hpp"
 #include "snail.hpp"
@@ -49,7 +51,7 @@ struct DualDelay : Module {
 		PARAMS_LEN
 	};
 	enum InputId { IN_INPUT, INB_INPUT, INPUTS_LEN };
-	enum OutputId { OUT_OUTPUT, A_OUTPUT, B_OUTPUT, MIX_OUTPUT, OUTPUTS_LEN };
+	enum OutputId { A_OUTPUT, B_OUTPUT, MIX_OUTPUT, OUTPUTS_LEN };
 	enum LightId { LED_A, LED_B, LIGHTS_LEN };
 
 	DelayLine dA, dB;
@@ -69,7 +71,6 @@ struct DualDelay : Module {
 		configSwitch(SEP_SWITCH, 0.f, 1.f, 0.f, "Input switch (m mix / x separate)");
 		configInput(IN_INPUT, "In");
 		configInput(INB_INPUT, "In B");
-		configOutput(OUT_OUTPUT, "Out");
 		configOutput(A_OUTPUT, "A");
 		configOutput(B_OUTPUT, "B");
 		configOutput(MIX_OUTPUT, "Mix (wet sum)");
@@ -94,7 +95,6 @@ struct DualDelay : Module {
 		bool sep = params[SEP_SWITCH].getValue() > 0.5f;
 		float feedA = sep ? in : in + inb;
 		float feedB = sep ? inb : in + inb;
-		float dry = in + inb;
 
 		// channel A
 		float outA = dA.readMs(timeMs(params[TIME_A].getValue()), sr);
@@ -112,10 +112,11 @@ struct DualDelay : Module {
 		float wet = outA * (1.f - pan) + outB * pan;
 		float dw = params[DWET].getValue();
 
-		outputs[A_OUTPUT].setVoltage(outA);
-		outputs[B_OUTPUT].setVoltage(outB);
+		// hardware has no sum jack: the dry/wet knob blends each channel's dry
+		// feed onto that channel's output jack
+		outputs[A_OUTPUT].setVoltage(feedA * (1.f - dw) + outA * dw);
+		outputs[B_OUTPUT].setVoltage(feedB * (1.f - dw) + outB * dw);
 		outputs[MIX_OUTPUT].setVoltage(wet);
-		outputs[OUT_OUTPUT].setVoltage(dry * (1.f - dw) + wet * dw);
 
 		lights[LED_A].setSmoothBrightness(std::min(1.f, std::fabs(outA) * 0.5f + std::fabs(feedA) * 0.3f), args.sampleTime);
 		lights[LED_B].setSmoothBrightness(std::min(1.f, std::fabs(outB) * 0.5f + std::fabs(feedB) * 0.3f), args.sampleTime);
@@ -139,16 +140,20 @@ struct DualDelayWidget : ModuleWidget {
 		addChild(createLightCentered<MediumLight<YellowLight>>(mm2px(Vec(13.f, 68.f)), module, DualDelay::LED_A));
 		addChild(createLightCentered<MediumLight<YellowLight>>(mm2px(Vec(31.f, 68.f)), module, DualDelay::LED_B));
 
-		addInput(createInputCentered<PJ301MPort>(mm2px(Vec(8.f, 99.f)), module, DualDelay::IN_INPUT));
-		LeverSwitch* sep = createParamCentered<LeverSwitch>(mm2px(Vec(28.f, 99.f)), module, DualDelay::SEP_SWITCH);
+		// jack zone per the hardware photo: jacks sit in the knob columns
+		// (in under time/bright/sustain A, inB under the B column), vertical
+		// sep/mux bat between the inputs, out row below, mix under the right
+		// column (dry wet / A-B knobs)
+		addInput(createInputCentered<PJ301MPort>(mm2px(Vec(13.f, 94.f)), module, DualDelay::IN_INPUT));
+		LeverSwitch* sep = createParamCentered<LeverSwitch>(mm2px(Vec(22.f, 97.5f)), module, DualDelay::SEP_SWITCH);
 		addParam(sep);
 		sep->positions = 2;
-		addInput(createInputCentered<PJ301MPort>(mm2px(Vec(46.f, 99.f)), module, DualDelay::INB_INPUT));
+		sep->flip = true; // sep up / mux down, like the panel labels
+		addInput(createInputCentered<PJ301MPort>(mm2px(Vec(31.f, 94.f)), module, DualDelay::INB_INPUT));
 
-		addOutput(createOutputCentered<PJ301MPort>(mm2px(Vec(8.f, 121.f)), module, DualDelay::OUT_OUTPUT));
-		addOutput(createOutputCentered<PJ301MPort>(mm2px(Vec(17.f, 113.f)), module, DualDelay::A_OUTPUT));
-		addOutput(createOutputCentered<PJ301MPort>(mm2px(Vec(37.f, 113.f)), module, DualDelay::B_OUTPUT));
-		addOutput(createOutputCentered<PJ301MPort>(mm2px(Vec(52.f, 108.f)), module, DualDelay::MIX_OUTPUT));
+		addOutput(createOutputCentered<PJ301MPort>(mm2px(Vec(13.f, 107.f)), module, DualDelay::A_OUTPUT));
+		addOutput(createOutputCentered<PJ301MPort>(mm2px(Vec(31.f, 107.f)), module, DualDelay::B_OUTPUT));
+		addOutput(createOutputCentered<PJ301MPort>(mm2px(Vec(50.f, 100.5f)), module, DualDelay::MIX_OUTPUT));
 
 		SnailWidget* sn = new SnailWidget();
 		sn->box.pos = mm2px(Vec(19.1f, 115.7f));

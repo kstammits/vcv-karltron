@@ -14,13 +14,13 @@
    <path d="M 16.4 40.8 l 1.1 1.3 l 2.3 -2.7" fill="none" stroke="#111" stroke-width="0.5"/>
 
    <!-- A knob: green -->
-   <text x="1.6" y="58" font-family="Helvetica" font-size="2.6" text-anchor="start" fill="#111">A</text>
-   <text x="4.2" y="70.5" font-family="Helvetica" font-size="1.8" text-anchor="middle" fill="#333">0</text>
-   <text x="16.6" y="70.5" font-family="Helvetica" font-size="1.8" text-anchor="middle" fill="#333">+</text>
+   <text x="1.6" y="58" font-family="Helvetica" font-size="2.8" text-anchor="start" fill="#111">A</text>
+   <text x="4.2" y="70.5" font-family="Helvetica" font-size="2.4" text-anchor="middle" fill="#333">0</text>
+   <text x="16.6" y="70.5" font-family="Helvetica" font-size="2.4" text-anchor="middle" fill="#333">+</text>
    <!-- D knob: red -->
-   <text x="1.6" y="77" font-family="Helvetica" font-size="2.6" text-anchor="start" fill="#111">D</text>
-   <text x="4.2" y="89.5" font-family="Helvetica" font-size="1.8" text-anchor="middle" fill="#333">0</text>
-   <text x="16.6" y="89.5" font-family="Helvetica" font-size="1.8" text-anchor="middle" fill="#333">+</text>
+   <text x="1.6" y="77" font-family="Helvetica" font-size="2.8" text-anchor="start" fill="#111">D</text>
+   <text x="4.2" y="89.5" font-family="Helvetica" font-size="2.4" text-anchor="middle" fill="#333">0</text>
+   <text x="16.6" y="89.5" font-family="Helvetica" font-size="2.4" text-anchor="middle" fill="#333">+</text>
 
    <!-- envelope-length switch symbols: thin envelope, left = normal,
         right = double length (stretched) -->

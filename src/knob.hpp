@@ -108,8 +108,8 @@ struct MetalKnob : Knob {
 		drawRibbedSkirt(args, c, R);
 		// polished dome, highlight up-left like the render; kept smaller than
 		// the skirt so the black ribs stay visible (first pass looked like a
-		// pearl ball)
-		float r2 = R - 4.2f;
+		// pearl ball; Karl: silver a touch smaller, more black ring)
+		float r2 = R - 4.9f;
 		nvgBeginPath(args.vg);
 		nvgCircle(args.vg, c.x, c.y, r2);
 		NVGpaint g = nvgRadialGradient(args.vg, c.x - r2 * 0.35f, c.y - r2 * 0.35f, r2 * 0.15f, r2,

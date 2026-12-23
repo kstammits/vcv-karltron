@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="30.48mm"
+   height="128.5mm"
+   viewBox="0 0 30.48 128.5"
+   version="1.1"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:xlink="http://www.w3.org/1999/xlink">
+<!-- MOUNT-HOLES:BEGIN (house style, stamped by make-holes.py) -->
+HOLE-COLS: 7.74
+  <path fill="#f2f0ea" d="M0 0 H30.48 V128.5 H0 ZM8.94 1.4 L6.54 1.4 A1.6 1.6 0 0 0 6.54 4.6 L8.94 4.6 A1.6 1.6 0 0 0 8.94 1.4 ZM8.94 123.9 L6.54 123.9 A1.6 1.6 0 0 0 6.54 127.1 L8.94 127.1 A1.6 1.6 0 0 0 8.94 123.9 Z"/>
+  <path fill="#c9c9c9" d="M6.44 0.8 L9.04 0.8 A2.2 2.2 0 0 1 9.04 5.2 L6.44 5.2 A2.2 2.2 0 0 1 6.44 0.8 ZM8.94 1.4 L6.54 1.4 A1.6 1.6 0 0 0 6.54 4.6 L8.94 4.6 A1.6 1.6 0 0 0 8.94 1.4 ZM6.44 123.3 L9.04 123.3 A2.2 2.2 0 0 1 9.04 127.7 L6.44 127.7 A2.2 2.2 0 0 1 6.44 123.3 ZM8.94 123.9 L6.54 123.9 A1.6 1.6 0 0 0 6.54 127.1 L8.94 127.1 A1.6 1.6 0 0 0 8.94 123.9 Z"/>
+  <path fill="#1c1c1c" fill-opacity="0.55" d="M8.94 1.4 L6.54 1.4 A1.6 1.6 0 0 0 6.54 4.6 L8.94 4.6 A1.6 1.6 0 0 0 8.94 1.4 ZM8.94 123.9 L6.54 123.9 A1.6 1.6 0 0 0 6.54 127.1 L8.94 127.1 A1.6 1.6 0 0 0 8.94 123.9 Z"/>
+  <!-- MOUNT-HOLES:END -->
+
+  <!-- dual comparator, 6HP, laid out per the karltron.com hardware panel
+       (cmp_comp): diagonal 16 mm KarlKnobs (green), then per channel an
+       aligned column of A jacks, B jacks, green 5 mm LED, C jacks; the
+       row symbols A / B / = / C centered in the middle column; snail
+       bottom right, hole bottom left, title top right -->
+  <text x="20.09" y="6.2" font-family="Arial Rounded MT Bold" font-size="5.5" font-weight="bold" text-anchor="middle" fill="#111">CMP</text>
+  <!-- row symbols, centered between the two jacks of each row -->
+  <text x="15.24" y="53" font-family="Helvetica" font-size="2.8" text-anchor="middle" fill="#333">A</text>
+  <text x="15.24" y="69" font-family="Helvetica" font-size="2.8" text-anchor="middle" fill="#333">B</text>
+  <text x="15.24" y="85" font-family="Helvetica" font-size="2.8" text-anchor="middle" fill="#333">=</text>
+  <text x="15.24" y="101" font-family="Helvetica" font-size="2.8" text-anchor="middle" fill="#333">C</text>
+  <!-- jack rings: A/B inputs metal, C output black ring (house style) -->
+  <circle cx="7.62" cy="52" r="2.6" fill="#c9c9c9"/><circle cx="7.62" cy="52" r="1.5" fill="#1c1c1c"/>
+  <circle cx="7.62" cy="68" r="2.6" fill="#c9c9c9"/><circle cx="7.62" cy="68" r="1.5" fill="#1c1c1c"/>
+  <circle cx="7.62" cy="100" r="3.3" fill="#1c1c1c"/><circle cx="7.62" cy="100" r="2.6" fill="#c9c9c9"/><circle cx="7.62" cy="100" r="1.5" fill="#1c1c1c"/>
+  <circle cx="22.86" cy="52" r="2.6" fill="#c9c9c9"/><circle cx="22.86" cy="52" r="1.5" fill="#1c1c1c"/>
+  <circle cx="22.86" cy="68" r="2.6" fill="#c9c9c9"/><circle cx="22.86" cy="68" r="1.5" fill="#1c1c1c"/>
+  <circle cx="22.86" cy="100" r="3.3" fill="#1c1c1c"/><circle cx="22.86" cy="100" r="2.6" fill="#c9c9c9"/><circle cx="22.86" cy="100" r="1.5" fill="#1c1c1c"/>
+  <!-- snail: drawn by SnailWidget at (10.2, 116.3), 18.6 x 10 mm -->
+</svg>

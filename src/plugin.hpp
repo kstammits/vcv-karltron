@@ -22,3 +22,5 @@ extern Model* modelSpvcf;
 extern Model* modelShady;
 extern Model* modelCrimps;
 extern Model* modelVca;
+extern Model* modelCmp;
+extern Model* modelNoise;

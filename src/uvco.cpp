@@ -47,8 +47,8 @@ struct UVCO : Module {
 		config(PARAMS_LEN, INPUTS_LEN, OUTPUTS_LEN, LIGHTS_LEN);
 		configParam(COARSE_PARAM, 0.f, 1.f, 0.5f, "Coarse tune (0.1 Hz .. >15 kHz, up = 440 Hz)");
 		configParam(FINE_PARAM, -1.f, 1.f, 0.f, "Fine tune (+/- 1 octave)");
-		configParam(FM_PARAM, 0.f, 1.f, 0.f, "FM amount for fm input");
-		configParam(PW_PARAM, 0.f, 1.f, 0.f, "Pulse width");
+		configParam(FM_PARAM, 0.f, 1.f, 0.4f, "FM amount for fm input");
+		configParam(PW_PARAM, 0.f, 1.f, 0.6f, "Pulse width");
 		configParam<TrimQuantity>(TRIM_PARAM, 0.9f, 1.1f, 1.0f, "V/oct cal trim (scales the whole octave range)");
 		configInput(VO_INPUT, "1 V/oct");
 		configInput(FM_INPUT, "FM CV (amount by FM knob)");

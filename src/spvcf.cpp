@@ -5,9 +5,13 @@
 // trimpot for the v/oct tracking cal. "Resonance goes back into the
 // bandpass lane", so it self-resonates Steiner-style.
 // Panel per the hardware photo (spVCF-front.jpeg).
-// Digital render: trapezoid state-variable core; each input jack injects at
-// its own integrator stage; drive = the input VCAs; taps get a makeup for
-// the integrator rolloff.
+// Digital render: three matched state-variable cores share the cutoff,
+// resonance and drive -- one per input jack -- so each jack's signal comes
+// out of Med as its own filter type (Low in = lowpass, Med in = bandpass,
+// High in = highpass), the way the hardware's single output serves all
+// three injection inputs. The Lo/Hi jacks are two-pole lowpass/highpass
+// taps of that Med path, corner at the cutoff knob (hardware: three 4K7
+// output networks, R30/R31/R35 in the BOM).
 #include "plugin.hpp"
 #include "knob.hpp"
 #include "snail.hpp"
@@ -25,24 +29,25 @@ struct SpVcf : Module {
 	};
 	enum OutputId { LO_OUTPUT, MED_OUTPUT, HI_OUTPUT, OUTPUTS_LEN };
 
-	float bp = 0.f, lp = 0.f;
+	float bp1 = 0.f, lp1 = 0.f, bp2 = 0.f, lp2 = 0.f, bp3 = 0.f, lp3 = 0.f;
+	float loA = 0.f, loB = 0.f;
 
 	SpVcf() {
 		config(PARAMS_LEN, INPUTS_LEN, OUTPUTS_LEN);
 		configParam<TrimQuantity>(CUTOFF_PARAM, 0.f, 1.f, 0.5f, "Cutoff (exponential; V/oct tracked by the trimpot)");
-		configParam(FM_PARAM, -1.f, 1.f, 0.f, "FM attenuverter for the FM jack (bipolar)");
+		configParam(FM_PARAM, -1.f, 1.f, 0.2f, "FM attenuverter for the FM jack (bipolar)");
 		configParam(RES_PARAM, 0.f, 1.f, 0.f, "Resonance (back into the bandpass lane; self-oscillates at the top)");
 		configParam(DRIVE_PARAM, 0.f, 1.f, 0.5f, "Drive (the input VCAs into the three lanes)");
 		configParam<TrimQuantity>(TRIM_PARAM, 0.9f, 1.1f, 1.0f, "V/oct tracking cal trim");
-		configInput(IN_LO_INPUT, "Low in (inject at the lowpass stage)");
-		configInput(IN_MED_INPUT, "Med in (inject at the bandpass stage)");
-		configInput(IN_HI_INPUT, "High in (inject at the highpass stage)");
+		configInput(IN_LO_INPUT, "Low in (lowpass mode)");
+		configInput(IN_MED_INPUT, "Med in (bandpass mode)");
+		configInput(IN_HI_INPUT, "High in (highpass mode)");
 		configInput(VO_INPUT, "V/oct");
 		configInput(FM_INPUT, "FM (through the attenuverter)");
 		configInput(RES_INPUT, "Resonance CV");
-		configOutput(LO_OUTPUT, "Low out (lowpass tap)");
-		configOutput(MED_OUTPUT, "Med out (bandpass tap)");
-		configOutput(HI_OUTPUT, "High out (highpass tap)");
+		configOutput(LO_OUTPUT, "Low out (simple lowpass of Med, corner at cutoff)");
+		configOutput(MED_OUTPUT, "Med out (clean audio path; Low in = lowpass, Med in = bandpass, High in = highpass)");
+		configOutput(HI_OUTPUT, "High out (simple highpass of Med, corner at cutoff)");
 	}
 
 	// exponential cutoff law: 25 Hz CCW -> 6.4 kHz CW
@@ -58,26 +63,60 @@ struct SpVcf : Module {
 			* std::pow(2.f, vo + fm + (params[TRIM_PARAM].getValue() - 1.f) * 2.f);
 		fc = std::min(std::max(fc, 5.f), sr * 0.45f);
 		float g = std::tan(M_PI * fc / sr);
-		float q = params[RES_PARAM].getValue() * params[RES_PARAM].getValue() * 3.5f
-			+ std::min(std::max(inputs[RES_INPUT].getVoltage(), -2.f), 2.f) * 0.5f;
+		// resonance knob up = more resonance: q is the damping term in the
+		// HP summer, so map it (1-res)^2 (res=1 -> q=0 -> self-oscillates at
+		// the top); the Res CV jack reduces damping (positive = more res)
+		float q = (1.f - params[RES_PARAM].getValue()) * (1.f - params[RES_PARAM].getValue()) * 3.5f
+			- std::min(std::max(inputs[RES_INPUT].getVoltage(), -2.f), 2.f) * 0.5f;
 		q = std::min(std::max(q, 0.f), 4.f);
-		float d = 0.1f + params[DRIVE_PARAM].getValue() * 2.9f;
+		// drive runs the three input VCAs like the hardware's SSI2164s:
+		// exponential in the knob (dB-linear control), fully closed at 0 so
+		// the input disappears, up to 2x at the top for the "drive" push
+		float u = params[DRIVE_PARAM].getValue();
+		float d = 2.f * (std::exp(u) - 1.f) / (std::exp(1.f) - 1.f);
 		float inLo = inputs[IN_LO_INPUT].getVoltage() * d;
 		float inMed = inputs[IN_MED_INPUT].getVoltage() * d;
 		float inHi = inputs[IN_HI_INPUT].getVoltage() * d;
 
-		// Steiner: resonance feeds back into the bandpass lane; each input
-		// jack injects at its own integrator stage.
-		float hp = inHi - lp - q * bp;
-		bp += g * (hp + inMed);
-		lp += g * (bp + inLo);
-		bp = std::min(std::max(bp, -10.f), 10.f);
-		lp = std::min(std::max(lp, -10.f), 10.f);
+		// Three matched cores, one per input jack, so each jack's signal
+		// comes out of Med as its own filter type (karltron.com/spvcf:
+		// "one output for three inputs"). Resonance feeds back into each
+		// core's bandpass lane, Steiner-style; self-oscillates at the top.
+		// (The old single-core lane sum was hp + bp + lp, which for a Low
+		// in reduced to (1-q)*bp -- a full null at q=1, mid-res-knob.)
+		float hp1 = inLo - lp1 - q * bp1;
+		bp1 += g * hp1;
+		lp1 += g * bp1;
+		bp1 = std::min(std::max(bp1, -10.f), 10.f);
+		lp1 = std::min(std::max(lp1, -10.f), 10.f);
 
-		// passive taps with makeup for the integrator rolloff
-		outputs[LO_OUTPUT].setVoltage(std::tanh(lp * 2.f) * 4.5f);
-		outputs[MED_OUTPUT].setVoltage(std::tanh(bp * 2.f) * 4.5f);
-		outputs[HI_OUTPUT].setVoltage(std::tanh(hp * 2.f) * 4.5f);
+		float hp2 = inMed - lp2 - q * bp2;
+		bp2 += g * hp2;
+		lp2 += g * bp2;
+		bp2 = std::min(std::max(bp2, -10.f), 10.f);
+		lp2 = std::min(std::max(lp2, -10.f), 10.f);
+
+		float hp3 = inHi - lp3 - q * bp3;
+		bp3 += g * hp3;
+		lp3 += g * bp3;
+		bp3 = std::min(std::max(bp3, -10.f), 10.f);
+		lp3 = std::min(std::max(lp3, -10.f), 10.f);
+
+		// Med = the clean audio path: the matched lane of each jack summed
+		// (lp of Low in, bp of Med in, hp of High in), soft-clipped at
+		// unity gain so it stays clean until the drive knob pushes it
+		float med = std::tanh((lp1 + bp2 + hp3) / 4.5f) * 4.5f;
+		outputs[MED_OUTPUT].setVoltage(med);
+		// Lo/Hi are simple two-pole filters of Med, corner at the cutoff
+		// knob: Lo keeps the low end, Hi keeps the high end, 12 dB/oct.
+		// Hi uses the exact 2-pole highpass (med - 2*stage1 + stage2);
+		// subtracting only the lowpass would leak ~-6 dB below the corner
+		// because of the phase shift
+		float a = 1.f - std::exp(-2.f * M_PI * fc / sr);
+		loA += a * (med - loA);
+		loB += a * (loA - loB);
+		outputs[LO_OUTPUT].setVoltage(loB);
+		outputs[HI_OUTPUT].setVoltage(med - 2.f * loA + loB);
 	}
 };
 

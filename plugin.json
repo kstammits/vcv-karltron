@@ -1,13 +1,13 @@
 {
   "slug": "karltron",
   "name": "karltron",
-  "version": "2.7.0",
+  "version": "2.1.22",
   "license": "proprietary",
   "brand": "karltron",
   "author": "",
   "authorEmail": "",
   "authorUrl": "",
-  "pluginUrl": "",
+  "pluginUrl": "https://karltron.com/",
   "manualUrl": "",
   "sourceUrl": "",
   "donateUrl": "",
@@ -111,6 +111,26 @@
     {
       "slug": "crimps",
       "name": "Crimps"
+    },
+    {
+      "slug": "noise",
+      "name": "Noise",
+      "description": "White-noise generator: red/blue 159 Hz taps, color crossfade knob, threshold knob for a random trig chain with amber LED",
+      "tags": [
+        "Noise",
+        "Utility",
+        "Random"
+      ]
+    },
+    {
+      "slug": "cmp",
+      "name": "CMP",
+      "description": "Dual comparator: per channel A > B, unipolar 0-10 V out; the knob attenuates B (normed to +12 V or patched); green LED per channel",
+      "tags": [
+        "Comparator",
+        "Logic",
+        "Utility"
+      ]
     },
     {
       "slug": "vca",

@@ -71,7 +71,12 @@ struct Perk : Module {
 			* std::pow(2.f, (env / 5.f) * params[DEPTH_PARAM].getValue() * 2.f);
 		fc = std::min(std::max(fc, 10.f), sr * 0.45f);
 		float g = std::tan(M_PI * fc / sr);
-		float q = 0.4f + params[RESO_PARAM].getValue() * params[RESO_PARAM].getValue() * 3.6f;
+		// q is the SVF damping (Q = 1/q), so the knob must LOWER it. The old
+		// mapping raised it with the knob - resonance went backwards (Karl:
+		// low clean, high muddled). Now q falls with the knob: Q ~ 0.7 at
+		// zero (clean, near-Butterworth) to ~20 at full (self-oscillates).
+		float reso = params[RESO_PARAM].getValue();
+		float q = 1.5f / (1.f + reso * reso * 30.f);
 
 		float src = inputs[IN_INPUT].getVoltage() + noise * 0.25f;
 		float hp = src - lp - q * bp;

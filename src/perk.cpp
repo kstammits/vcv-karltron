@@ -74,9 +74,10 @@ struct Perk : Module {
 		// q is the SVF damping (Q = 1/q), so the knob must LOWER it. The old
 		// mapping raised it with the knob - resonance went backwards (Karl:
 		// low clean, high muddled). Now q falls with the knob: Q ~ 0.7 at
-		// zero (clean, near-Butterworth) to ~20 at full (self-oscillates).
+		// zero (clean, near-Butterworth). Cubic term so the top end keeps
+		// falling past Q~20: full = Q ~ 40, real self-oscillation (Karl).
 		float reso = params[RESO_PARAM].getValue();
-		float q = 1.5f / (1.f + reso * reso * 30.f);
+		float q = 1.5f / (1.f + reso * reso * reso * 60.f);
 
 		float src = inputs[IN_INPUT].getVoltage() + noise * 0.25f;
 		float hp = src - lp - q * bp;

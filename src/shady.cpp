@@ -66,7 +66,8 @@ struct ShadyWidget : ModuleWidget {
 				Shady::ParamId(Shady::GAIN1_PARAM + c));
 			addParam(g);
 			g->setCol(KCOL_WHITE);
-			addParam(createParamCentered<LeverSwitch>(mm2px(Vec(5.f, ky + 1.f)), module,
+			// saws-style vertical slide switch (Karl), 2-position
+			addParam(createParamCentered<SlideSwitch>(mm2px(Vec(5.f, ky + 1.f)), module,
 				Shady::ParamId(Shady::MODE1_PARAM + c)));
 			addInput(createInputCentered<PJ301MPort>(mm2px(Vec(5.2f, 79.5f + c * 14.f)), module,
 				Shady::InputId(Shady::IN1_INPUT + c)));

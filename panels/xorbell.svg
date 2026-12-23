@@ -14,7 +14,7 @@
   <!-- mount holes top/bottom left, stadium per the 2.6.17 pass -->
   <circle cx="6.44" cy="3.00" r="2.20" fill="#c9c9c9"/><circle cx="9.04" cy="3.00" r="2.20" fill="#c9c9c9"/><rect x="6.44" y="0.80" width="2.60" height="4.40" fill="#c9c9c9"/><circle cx="6.54" cy="3.00" r="1.60" fill="#1c1c1c"/><circle cx="8.94" cy="3.00" r="1.60" fill="#1c1c1c"/><rect x="6.54" y="1.40" width="2.40" height="3.20" fill="#1c1c1c"/>
   <circle cx="6.44" cy="125.50" r="2.20" fill="#c9c9c9"/><circle cx="9.04" cy="125.50" r="2.20" fill="#c9c9c9"/><rect x="6.44" y="123.30" width="2.60" height="4.40" fill="#c9c9c9"/><circle cx="6.54" cy="125.50" r="1.60" fill="#1c1c1c"/><circle cx="8.94" cy="125.50" r="1.60" fill="#1c1c1c"/><rect x="6.54" y="123.90" width="2.40" height="3.20" fill="#1c1c1c"/>
-  <text x="26.3" y="8.3" font-family="Arial Rounded MT Bold" font-size="5.5" font-weight="bold" text-anchor="middle" fill="#111">XORBell</text>
+  <text x="26.3" y="7.3" font-family="Arial Rounded MT Bold" font-size="6.2" font-weight="bold" text-anchor="middle" fill="#111">XORBell</text>
   <!-- knob range ticks (silkscreen, per hardware photo) -->
   <line x1="5.3" y1="9.8" x2="2.9" y2="7.4" stroke="#333" stroke-width="0.35"/><line x1="19.7" y1="9.8" x2="22.1" y2="7.4" stroke="#333" stroke-width="0.35"/>
   <line x1="21.0" y1="24.4" x2="18.6" y2="22.0" stroke="#333" stroke-width="0.35"/><line x1="35.4" y1="24.4" x2="37.8" y2="22.0" stroke="#333" stroke-width="0.35"/>

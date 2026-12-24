@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="30.48mm"
+   height="128.5mm"
+   viewBox="0 0 30.48 128.5"
+   version="1.1"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:xlink="http://www.w3.org/1999/xlink">
+<!-- MOUNT-HOLES:BEGIN (house style, stamped by make-holes.py) -->
+HOLE-COLS: 7.74
+  <path fill="#f2f0ea" d="M0 0 H30.48 V128.5 H0 ZM8.94 1.4 L6.54 1.4 A1.6 1.6 0 0 0 6.54 4.6 L8.94 4.6 A1.6 1.6 0 0 0 8.94 1.4 ZM8.94 123.9 L6.54 123.9 A1.6 1.6 0 0 0 6.54 127.1 L8.94 127.1 A1.6 1.6 0 0 0 8.94 123.9 Z"/>
+  <path fill="#c9c9c9" d="M6.44 0.8 L9.04 0.8 A2.2 2.2 0 0 1 9.04 5.2 L6.44 5.2 A2.2 2.2 0 0 1 6.44 0.8 ZM8.94 1.4 L6.54 1.4 A1.6 1.6 0 0 0 6.54 4.6 L8.94 4.6 A1.6 1.6 0 0 0 8.94 1.4 ZM6.44 123.3 L9.04 123.3 A2.2 2.2 0 0 1 9.04 127.7 L6.44 127.7 A2.2 2.2 0 0 1 6.44 123.3 ZM8.94 123.9 L6.54 123.9 A1.6 1.6 0 0 0 6.54 127.1 L8.94 127.1 A1.6 1.6 0 0 0 8.94 123.9 Z"/>
+  <path fill="#1c1c1c" fill-opacity="0.55" d="M8.94 1.4 L6.54 1.4 A1.6 1.6 0 0 0 6.54 4.6 L8.94 4.6 A1.6 1.6 0 0 0 8.94 1.4 ZM8.94 123.9 L6.54 123.9 A1.6 1.6 0 0 0 6.54 127.1 L8.94 127.1 A1.6 1.6 0 0 0 8.94 123.9 Z"/>
+  <!-- MOUNT-HOLES:END -->
+
+  <!-- Tube, 6HP, laid out per the karltron.com/tube hardware headshot and
+       the night-mode photo: title + "waveshaping vca" subtitle across the
+       top; vertical tube window centered with the five panel LEDs
+       shining through it (widgets in code); feed switch left of the
+       window; in cv / wave / out cv jacks left with the micro DotKnobs
+       (Mixer's) right; in + out across the bottom; snail bottom, hole
+       bottom left. All jacks metal-nut per the headshot. -->
+  <text x="19.5" y="9.5" font-family="Arial Rounded MT Bold" font-size="7.5" font-weight="bold" text-anchor="middle" fill="#111">Tube</text>
+  <text x="15.24" y="14.6" font-family="Helvetica" font-size="2.6" text-anchor="middle" fill="#333">waveshaping vca</text>
+
+  <!-- tube window: dark glass slot + Jan6418 filament silhouette; the
+       five LEDs (code widgets) glow through it like the night-mode photo -->
+  <rect x="11.44" y="16" width="7.6" height="36" rx="3.8" fill="#191512"/>
+  <path d="M15.24 19.5 V48.5" stroke="#4a3d2a" stroke-width="0.6" fill="none"/>
+  <path d="M14.54 22.5 H15.94 M14.54 45.5 H15.94" stroke="#3a3226" stroke-width="0.4" fill="none"/>
+  <rect x="12.04" y="16.8" width="2.2" height="34.4" rx="1.1" fill="#ffffff" fill-opacity="0.07"/>
+
+  <!-- Karl: a transparent disc over the tube cheaply simulates it lit up
+       (flat warm wash, no gradient; the LED widgets glow on top) -->
+  <ellipse cx="15.24" cy="34" rx="4.4" ry="17.5" fill="#ffcf8a" fill-opacity="0.10"/>
+  <ellipse cx="15.24" cy="34" rx="2.6" ry="13" fill="#ffd9a0" fill-opacity="0.14"/>
+
+  <text x="6.2" y="38" font-family="Helvetica" font-size="2.8" text-anchor="middle" fill="#333">feed</text>
+  <text x="7" y="55.4" font-family="Helvetica" font-size="2.8" text-anchor="middle" fill="#333">in cv</text>
+  <text x="7" y="69.4" font-family="Helvetica" font-size="2.8" text-anchor="middle" fill="#333">wave</text>
+  <text x="7" y="83.4" font-family="Helvetica" font-size="2.8" text-anchor="middle" fill="#333">out cv</text>
+  <text x="7" y="95.4" font-family="Helvetica" font-size="2.8" text-anchor="middle" fill="#333">in</text>
+  <text x="22.4" y="95.4" font-family="Helvetica" font-size="2.8" text-anchor="middle" fill="#333">out</text>
+
+  <!-- jack rings: metal nut per the headshot -->
+  <circle cx="7" cy="60" r="2.6" fill="#c9c9c9"/><circle cx="7" cy="60" r="1.5" fill="#1c1c1c"/>
+  <circle cx="7" cy="74" r="2.6" fill="#c9c9c9"/><circle cx="7" cy="74" r="1.5" fill="#1c1c1c"/>
+  <circle cx="7" cy="88" r="2.6" fill="#c9c9c9"/><circle cx="7" cy="88" r="1.5" fill="#1c1c1c"/>
+  <circle cx="7" cy="100" r="2.6" fill="#c9c9c9"/><circle cx="7" cy="100" r="1.5" fill="#1c1c1c"/>
+  <circle cx="22.4" cy="100" r="2.6" fill="#c9c9c9"/><circle cx="22.4" cy="100" r="1.5" fill="#1c1c1c"/>
+</svg>

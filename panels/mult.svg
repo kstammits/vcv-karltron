@@ -18,12 +18,12 @@ HOLE-COLS: 7.5
 
   <!-- set 1 jacks -->
   <g>
-    <circle cx="6.4" cy="23" r="2.3" fill="#c9c9c9"/><circle cx="6.4" cy="23" r="1.5" fill="#1c1c1c"/>
-    <circle cx="13.92" cy="23" r="2.3" fill="#c9c9c9"/><circle cx="13.92" cy="23" r="1.5" fill="#1c1c1c"/>
-    <circle cx="6.4" cy="40" r="2.3" fill="#c9c9c9"/><circle cx="6.4" cy="40" r="1.5" fill="#1c1c1c"/>
-    <circle cx="13.92" cy="40" r="2.3" fill="#c9c9c9"/><circle cx="13.92" cy="40" r="1.5" fill="#1c1c1c"/>
+    <circle cx="5.7" cy="23" r="2.3" fill="#c9c9c9"/><circle cx="5.7" cy="23" r="1.5" fill="#1c1c1c"/>
+    <circle cx="14.6" cy="23" r="2.3" fill="#c9c9c9"/><circle cx="14.6" cy="23" r="1.5" fill="#1c1c1c"/>
+    <circle cx="5.7" cy="40" r="2.3" fill="#c9c9c9"/><circle cx="5.7" cy="40" r="1.5" fill="#1c1c1c"/>
+    <circle cx="14.6" cy="40" r="2.3" fill="#c9c9c9"/><circle cx="14.6" cy="40" r="1.5" fill="#1c1c1c"/>
   </g>
-  <text x="6.4" y="28.6" font-family="Helvetica" font-size="1.6" text-anchor="middle" fill="#333">in</text>
+  <text x="5.7" y="28.6" font-family="Helvetica" font-size="1.6" text-anchor="middle" fill="#333">in</text>
 
   <!-- divider + norm switch 1 -->
   <line x1="1.6" y1="48.5" x2="4.0" y2="48.5" stroke="#333" stroke-width="0.35"/>
@@ -32,12 +32,12 @@ HOLE-COLS: 7.5
 
   <!-- set 2 jacks -->
   <g>
-    <circle cx="6.4" cy="57" r="2.3" fill="#c9c9c9"/><circle cx="6.4" cy="57" r="1.5" fill="#1c1c1c"/>
-    <circle cx="13.92" cy="57" r="2.3" fill="#c9c9c9"/><circle cx="13.92" cy="57" r="1.5" fill="#1c1c1c"/>
-    <circle cx="6.4" cy="74" r="2.3" fill="#c9c9c9"/><circle cx="6.4" cy="74" r="1.5" fill="#1c1c1c"/>
-    <circle cx="13.92" cy="74" r="2.3" fill="#c9c9c9"/><circle cx="13.92" cy="74" r="1.5" fill="#1c1c1c"/>
+    <circle cx="5.7" cy="57" r="2.3" fill="#c9c9c9"/><circle cx="5.7" cy="57" r="1.5" fill="#1c1c1c"/>
+    <circle cx="14.6" cy="57" r="2.3" fill="#c9c9c9"/><circle cx="14.6" cy="57" r="1.5" fill="#1c1c1c"/>
+    <circle cx="5.7" cy="74" r="2.3" fill="#c9c9c9"/><circle cx="5.7" cy="74" r="1.5" fill="#1c1c1c"/>
+    <circle cx="14.6" cy="74" r="2.3" fill="#c9c9c9"/><circle cx="14.6" cy="74" r="1.5" fill="#1c1c1c"/>
   </g>
-  <text x="6.4" y="62.6" font-family="Helvetica" font-size="1.6" text-anchor="middle" fill="#333">in</text>
+  <text x="5.7" y="62.6" font-family="Helvetica" font-size="1.6" text-anchor="middle" fill="#333">in</text>
 
   <!-- divider + norm switch 2 -->
   <line x1="1.6" y1="82.5" x2="4.0" y2="82.5" stroke="#333" stroke-width="0.35"/>
@@ -46,12 +46,12 @@ HOLE-COLS: 7.5
 
   <!-- set 3 jacks -->
   <g>
-    <circle cx="6.4" cy="91" r="2.3" fill="#c9c9c9"/><circle cx="6.4" cy="91" r="1.5" fill="#1c1c1c"/>
-    <circle cx="13.92" cy="91" r="2.3" fill="#c9c9c9"/><circle cx="13.92" cy="91" r="1.5" fill="#1c1c1c"/>
-    <circle cx="6.4" cy="108" r="2.3" fill="#c9c9c9"/><circle cx="6.4" cy="108" r="1.5" fill="#1c1c1c"/>
-    <circle cx="13.92" cy="108" r="2.3" fill="#c9c9c9"/><circle cx="13.92" cy="108" r="1.5" fill="#1c1c1c"/>
+    <circle cx="5.7" cy="91" r="2.3" fill="#c9c9c9"/><circle cx="5.7" cy="91" r="1.5" fill="#1c1c1c"/>
+    <circle cx="14.6" cy="91" r="2.3" fill="#c9c9c9"/><circle cx="14.6" cy="91" r="1.5" fill="#1c1c1c"/>
+    <circle cx="5.7" cy="108" r="2.3" fill="#c9c9c9"/><circle cx="5.7" cy="108" r="1.5" fill="#1c1c1c"/>
+    <circle cx="14.6" cy="108" r="2.3" fill="#c9c9c9"/><circle cx="14.6" cy="108" r="1.5" fill="#1c1c1c"/>
   </g>
-  <text x="6.4" y="96.6" font-family="Helvetica" font-size="1.6" text-anchor="middle" fill="#333">in</text>
+  <text x="5.7" y="96.6" font-family="Helvetica" font-size="1.6" text-anchor="middle" fill="#333">in</text>
 
   <!-- snail brand mark -->
   <!-- snail brand mark: drawn by SnailWidget at (5, 104), 10.32 x 5.68 mm -->

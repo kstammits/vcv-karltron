@@ -57,6 +57,7 @@ struct TM2 : Module {
 	enum ParamId {
 		PROB_A, LEN_A, ATT_A, MODE_A,
 		PROB_B, LEN_B, ATT_B, MODE_B,
+		DISP, // sneaky bottom slide switch: lights the memory screen
 		PARAMS_LEN
 	};
 	enum InputId { TRIG_A_INPUT, TRIG_B_INPUT, INPUTS_LEN };
@@ -75,6 +76,7 @@ struct TM2 : Module {
 		configParam<LenQuantity>(LEN_B, 0.f, 1.f, 0.25f, "Sequence length", " steps");
 		configParam(ATT_B, 0.f, 1.f, 1.f, "Output attenuation");
 		configSwitch(MODE_B, 0.f, 1.f, 0.f, "Mode (turing / pattern)");
+		configSwitch(DISP, 0.f, 1.f, 0.f, "Memory screen (sneaky toggle)");
 		configInput(TRIG_A_INPUT, "Trig A");
 		configInput(TRIG_B_INPUT, "Trig B (normalled from A)");
 		configOutput(OUT_A_OUTPUT, "Out A (0 .. 5 V)");
@@ -131,6 +133,81 @@ struct TM2 : Module {
 	}
 };
 
+// scalar mm -> px (mm2px only takes a Vec)
+static float MM(float v) { return mm2px(Vec(v, v)).x; }
+
+// Sneaky memory screen (Karl): a tiny pixel display in the empty band under
+// the Length knobs, lit by the unlabeled horizontal slide switch on the
+// bottom screw-hole line. Both channels get a band
+// of 32 bar-graph pixels (one per step): the value the step latches - turing:
+// the channel's own mem cell, pattern: the script note at (base + step).
+// Phosphor green, current step lit white. Draw-only: no onButton, clicks fall
+// through to whatever is underneath.
+struct Tm2Screen : TransparentWidget {
+	TM2* m = nullptr;
+
+	void drawLayer(const DrawArgs& args, int layer) override {
+		if (layer != 1) return;
+		// null m = library/browser preview (no module): never draw there
+		bool on = m && m->params[TM2::DISP].getValue() > 0.5f;
+		if (!on) return;
+		float W = box.size.x, H = box.size.y;
+		// bezel + dark glass
+		nvgBeginPath(args.vg);
+		nvgRoundedRect(args.vg, 0, 0, W, H, MM(0.8f));
+		nvgFillColor(args.vg, nvgRGBA(0x0d, 0x12, 0x0e, 255));
+		nvgFill(args.vg);
+		nvgBeginPath(args.vg);
+		nvgRoundedRect(args.vg, MM(0.3f), MM(0.3f),
+			W - MM(0.6f), H - MM(0.6f), MM(0.6f));
+		nvgStrokeColor(args.vg, nvgRGBA(0x3c, 0x46, 0x3e, 255));
+		nvgStrokeWidth(args.vg, MM(0.25f));
+		nvgStroke(args.vg);
+
+		const float CP = MM(1.1f), PR = MM(0.7f), PX = MM(0.6f); // column/row pitch, pixel size
+		const float x0 = (W - 31.f * CP - PX) / 2.f;
+		for (int ch = 0; ch < 2; ch++) {
+			TMChannel& c = ch ? m->chB : m->chA;
+			float prob = m->params[TM2::PROB_A + ch * 4].getValue();
+			float lenP = m->params[TM2::LEN_A + ch * 4].getValue();
+			bool pattern = m->params[TM2::MODE_A + ch * 4].getValue() > 0.5f;
+			int patLen = (int)(lenP * 1023.f / 32.f) + 1;
+			int base = (int)(prob * 1023.f) / 4;
+			const int* script = ch ? SEQMEM2 : SEQMEM1;
+			// left channel (A) on top by Karl's convention
+			float yBot = MM(ch ? 6.0f : 2.6f); // bottom of this channel's band
+			for (int i = 0; i < 32; i++) {
+				float x = x0 + i * CP;
+				bool live = i < patLen;
+				int val = pattern ? script[(base + i) % 256] : c.mem[i];
+				int h = live ? 1 + (int)((val / 4095.f) * 3.f) : 0;
+				if (h > 4) h = 4;
+				bool cur = live && i == c.step;
+				// dim base pixel so the grid reads even at zero
+				nvgBeginPath(args.vg);
+				nvgRect(args.vg, x, yBot, PX, PX);
+				nvgFillColor(args.vg,
+					nvgRGBA(cur ? 0x3e : 0x16, cur ? 0x5a : 0x22, cur ? 0x42 : 0x1a, 255));
+				nvgFill(args.vg);
+				for (int p = 0; p < h; p++) {
+					nvgBeginPath(args.vg);
+					nvgRect(args.vg, x, yBot - p * PR, PX, PX);
+					if (cur) {
+						nvgFillColor(args.vg, nvgRGBA(0xe8, 0xff, 0xec, 255));
+					}
+					else {
+						// brighter toward the top of the bar
+						int g = 150 + (int)(p * 16.f);
+						if (g > 214) g = 214;
+						nvgFillColor(args.vg, nvgRGBA(0x56, (unsigned char)g, 0x79, 255));
+					}
+					nvgFill(args.vg);
+				}
+			}
+		}
+	}
+};
+
 struct TM2Widget : ModuleWidget {
 	TM2Widget(TM2* module) : ModuleWidget(module) {
 		setPanel(createPanel(asset::plugin(pluginInstance, "res/tm2.svg")));
@@ -156,6 +233,22 @@ struct TM2Widget : ModuleWidget {
 		sn->box.pos = mm2px(Vec(11.7f, 116.0f));
 		sn->box.size = mm2px(Vec(20.7f, 11.4f));
 		addChild(sn);
+
+		// sneaky feature toggle: unlabeled slide switch laid horizontal on the
+		// bottom screw-hole line; on = the memory screen lights the band under
+		// the Length knobs
+		SlideSwitch* sw = createParam<SlideSwitch>(mm2px(Vec(20.32f, 125.5f)), module, TM2::DISP);
+		sw->horizontal = true;
+		sw->box.size = mm2px(Vec(9.f, 6.f));
+		sw->box.pos = sw->box.pos - sw->box.size.div(2.f);
+		addParam(sw);
+		Tm2Screen* scr = new Tm2Screen();
+		// taller band, up to 52.7: overwrites the "Length" print (Karl okays
+		// it) for room; stays clear of the Atten knob tops at 60
+		scr->box.pos = mm2px(Vec(1.5f, 52.7f));
+		scr->box.size = mm2px(Vec(37.6f, 7.2f));
+		scr->m = module;
+		addChild(scr);
 	}
 };
 

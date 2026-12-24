@@ -54,6 +54,9 @@ struct Clock : Module {
 	bool p4 = false;
 	float sch = 0.f;     // Schmitt output on the in jack
 	bool schPrev = false;
+	bool p3Prev = false; // last x3 pulse level, for x5 alternation (per
+	                     // instance: a function-local static used to be
+	                     // shared by every Clock in the patch)
 
 	Clock() {
 		config(PARAMS_LEN, INPUTS_LEN, OUTPUTS_LEN, LIGHTS_LEN);
@@ -116,7 +119,6 @@ struct Clock : Module {
 		}
 		srcPrev = srcHigh;
 		// x5 = half of x3: fires on alternate x3 pulses, same width
-		static bool p3Prev = false;
 		if (p3 && !p3Prev) c4++;
 		p3Prev = p3;
 		p4 = p3 && (c4 % 2 == 1);

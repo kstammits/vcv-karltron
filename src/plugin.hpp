@@ -25,3 +25,4 @@ extern Model* modelVca;
 extern Model* modelCmp;
 extern Model* modelNoise;
 extern Model* modelClock;
+extern Model* modelTube;

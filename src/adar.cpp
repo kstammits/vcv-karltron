@@ -6,7 +6,9 @@
 // In (gate) jack; Out + and Out - jacks; snail bottom.
 // Karl's switch spec (Dec 22):
 //   - gate:   trigger completes the cycle, holds at full while In is high
-//             (keyboard sustain); In low mid-rise releases from there
+//             (keyboard sustain); In low mid-rise releases from there.
+//             The manual button latches the envelope open: each click toggles
+//             a held gate so it sustains with no gate cable (Karl, Dec 23)
 //   - mute:   disconnects the In trigger AND the button; LED stays dark
 //   - trig:   rises only while In is high, then immediately falls — a pluck
 //             regardless of gate length (button fires the same pluck)
@@ -35,6 +37,8 @@ struct ADAR : Module {
 	int stage = 0; // 0 idle, 1 rise, 2 fall, 3 hold (gate position)
 	bool trigBtn = false; // button-fired cycle finishes on its own, no gate
 	bool gatePrev = false;
+	bool latch = false;   // gate mode: button latches the envelope open
+	bool btnPrev = false; // button edge detection
 
 	ADAR() {
 		config(PARAMS_LEN, INPUTS_LEN, OUTPUTS_LEN, LIGHTS_LEN);
@@ -55,10 +59,23 @@ struct ADAR : Module {
 		bool edge = gateHigh && !gatePrev;
 		bool btn = params[TRIG_PARAM].getValue() > 0.5f;
 		if (btn) params[TRIG_PARAM].setValue(0.f); // consume the press
+		bool btnEdge = btn && !btnPrev;
+		btnPrev = btn;
 		gatePrev = gateHigh;
 
 		int gsw = (int)std::round(params[GATE_PARAM].getValue());
 		float lenMul = params[LEN_PARAM].getValue() > 0.5f ? 2.0f : 1.0f;
+
+		// gate position: the manual button latches the envelope open - each
+		// click toggles a held gate (Karl: "hold open when I click it in"), so
+		// the envelope sustains at full until the button is clicked again. trig
+		// keeps the button a one-shot pluck; mute disconnects it entirely.
+		if (gsw == 0) {
+			if (btnEdge) latch = !latch;
+		} else {
+			latch = false;
+		}
+		bool held = gateHigh || latch; // In gate OR the latched button
 
 		if (gsw == 1) {
 			// mute: In trigger and button disconnected; envelope and LED dead
@@ -68,10 +85,10 @@ struct ADAR : Module {
 		} else {
 			if (edge || btn) {
 				stage = 1;
-				trigBtn = btn; // button cycle completes without a gate
+				trigBtn = gsw != 0 && btn; // trig button pluck rises to full
 			}
-			if (gsw == 0 && (stage == 0 || stage == 2) && gateHigh) {
-				stage = 1; // gate position is level-sensitive: high gate rises
+			if (gsw == 0 && (stage == 0 || stage == 2) && held) {
+				stage = 1; // gate position is level-sensitive: held rises
 				trigBtn = false;
 			}
 
@@ -84,17 +101,17 @@ struct ADAR : Module {
 				env += dt / ta;
 				if (env >= 1.0f) {
 					env = 1.0f;
-					if (gsw == 0 && gateHigh) {
-						stage = 3; // gate: hold at full while In stays high
+					if (gsw == 0 && held) {
+						stage = 3; // gate: hold at full while In or latch held
 						trigBtn = false;
 					} else {
 						stage = 2; // trig + button cycles fall right away
 					}
-				} else if (!gateHigh && !trigBtn) {
-					stage = 2; // In released mid-rise: fall from here
+				} else if (!held && !trigBtn) {
+					stage = 2; // released mid-rise: fall from here
 				}
 			} else if (stage == 3) {
-				if (!gateHigh) stage = 2;
+				if (!held) stage = 2; // In low AND latch off: release
 			} else if (stage == 2) {
 				env -= dt / td;
 				if (env <= 0.0f) {

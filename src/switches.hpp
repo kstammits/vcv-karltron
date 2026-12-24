@@ -121,9 +121,10 @@ struct NormSwitch : ParamWidget {
 // near-black was hard to read on the cream panel. Up = engaged, matching the
 // panel's "+" mark; click toggles and the thumb springs between detents.
 struct SlideSwitch : ParamWidget {
-	float dispPos = 0.f; // -1 (off, down) .. +1 (on, up)
+	float dispPos = 0.f; // -1 (off, down) .. +1 (on, up) or (off, left)
 	float dispVel = 0.f;
 	double lastT = 0.f;
+	bool horizontal = false; // laid on its side: on = right
 
 	SlideSwitch() {
 		box.size = mm2px(Vec(6.f, 9.f));
@@ -159,38 +160,71 @@ struct SlideSwitch : ParamWidget {
 			dispPos = target;
 			dispVel = 0.f;
 		}
-		float S = box.size.y / 9.f; // px per mm
+		float S = horizontal ? box.size.x / 9.f : box.size.y / 9.f; // px per mm
 		float cx = box.size.x / 2.f;
 		float cy = box.size.y / 2.f;
-		nvgBeginPath(args.vg); // track body
-		nvgRoundedRect(args.vg, cx - 2.1f * S, cy - 3.55f * S, 4.2f * S, 7.1f * S, 1.0f * S);
-		nvgFillColor(args.vg, nvgRGBA(0x7d, 0x82, 0x86, 255));
-		nvgFill(args.vg);
-		nvgBeginPath(args.vg); // slot
-		nvgRoundedRect(args.vg, cx - 0.9f * S, cy - 2.8f * S, 1.8f * S, 5.6f * S, 0.9f * S);
-		nvgFillColor(args.vg, nvgRGBA(0x3f, 0x42, 0x45, 255));
-		nvgFill(args.vg);
-		// squarish ribbed thumb, silver like the house metal
-		float ty = cy - dispPos * 1.75f * S;
-		nvgBeginPath(args.vg);
-		nvgRoundedRect(args.vg, cx - 1.8f * S, ty - 1.8f * S, 3.6f * S, 3.6f * S, 0.8f * S);
-		nvgFillColor(args.vg, nvgRGBA(0xd2, 0xd5, 0xd8, 255));
-		nvgFill(args.vg);
-		nvgBeginPath(args.vg); // ribs
-		for (int i = 0; i < 3; i++) {
-			float ry = ty - 1.0f * S + i * 1.0f * S;
-			nvgMoveTo(args.vg, cx - 1.3f * S, ry);
-			nvgLineTo(args.vg, cx + 1.3f * S, ry);
+		if (!horizontal) {
+			nvgBeginPath(args.vg); // track body
+			nvgRoundedRect(args.vg, cx - 2.1f * S, cy - 3.55f * S, 4.2f * S, 7.1f * S, 1.0f * S);
+			nvgFillColor(args.vg, nvgRGBA(0x7d, 0x82, 0x86, 255));
+			nvgFill(args.vg);
+			nvgBeginPath(args.vg); // slot
+			nvgRoundedRect(args.vg, cx - 0.9f * S, cy - 2.8f * S, 1.8f * S, 5.6f * S, 0.9f * S);
+			nvgFillColor(args.vg, nvgRGBA(0x3f, 0x42, 0x45, 255));
+			nvgFill(args.vg);
+			// squarish ribbed thumb, silver like the house metal
+			float ty = cy - dispPos * 1.75f * S;
+			nvgBeginPath(args.vg);
+			nvgRoundedRect(args.vg, cx - 1.8f * S, ty - 1.8f * S, 3.6f * S, 3.6f * S, 0.8f * S);
+			nvgFillColor(args.vg, nvgRGBA(0xd2, 0xd5, 0xd8, 255));
+			nvgFill(args.vg);
+			nvgBeginPath(args.vg); // ribs
+			for (int i = 0; i < 3; i++) {
+				float ry = ty - 1.0f * S + i * 1.0f * S;
+				nvgMoveTo(args.vg, cx - 1.3f * S, ry);
+				nvgLineTo(args.vg, cx + 1.3f * S, ry);
+			}
+			nvgStrokeColor(args.vg, nvgRGBA(0x63, 0x66, 0x69, 255));
+			nvgStrokeWidth(args.vg, 0.3f * S);
+			nvgStroke(args.vg);
+			nvgBeginPath(args.vg); // top highlight
+			nvgMoveTo(args.vg, cx - 1.2f * S, ty - 1.45f * S);
+			nvgLineTo(args.vg, cx + 1.2f * S, ty - 1.45f * S);
+			nvgStrokeColor(args.vg, nvgRGBA(0xf2, 0xf4, 0xf6, 255));
+			nvgStrokeWidth(args.vg, 0.25f * S);
+			nvgStroke(args.vg);
 		}
-		nvgStrokeColor(args.vg, nvgRGBA(0x63, 0x66, 0x69, 255));
-		nvgStrokeWidth(args.vg, 0.3f * S);
-		nvgStroke(args.vg);
-		nvgBeginPath(args.vg); // top highlight
-		nvgMoveTo(args.vg, cx - 1.2f * S, ty - 1.45f * S);
-		nvgLineTo(args.vg, cx + 1.2f * S, ty - 1.45f * S);
-		nvgStrokeColor(args.vg, nvgRGBA(0xf2, 0xf4, 0xf6, 255));
-		nvgStrokeWidth(args.vg, 0.25f * S);
-		nvgStroke(args.vg);
+		else {
+			// laid on its side: long axis horizontal, on = thumb right
+			nvgBeginPath(args.vg); // track body
+			nvgRoundedRect(args.vg, cx - 3.55f * S, cy - 2.1f * S, 7.1f * S, 4.2f * S, 1.0f * S);
+			nvgFillColor(args.vg, nvgRGBA(0x7d, 0x82, 0x86, 255));
+			nvgFill(args.vg);
+			nvgBeginPath(args.vg); // slot
+			nvgRoundedRect(args.vg, cx - 2.8f * S, cy - 0.9f * S, 5.6f * S, 1.8f * S, 0.9f * S);
+			nvgFillColor(args.vg, nvgRGBA(0x3f, 0x42, 0x45, 255));
+			nvgFill(args.vg);
+			float tx = cx + dispPos * 1.75f * S;
+			nvgBeginPath(args.vg);
+			nvgRoundedRect(args.vg, tx - 1.8f * S, cy - 1.8f * S, 3.6f * S, 3.6f * S, 0.8f * S);
+			nvgFillColor(args.vg, nvgRGBA(0xd2, 0xd5, 0xd8, 255));
+			nvgFill(args.vg);
+			nvgBeginPath(args.vg); // ribs, vertical now
+			for (int i = 0; i < 3; i++) {
+				float rx = tx - 1.0f * S + i * 1.0f * S;
+				nvgMoveTo(args.vg, rx, cy - 1.3f * S);
+				nvgLineTo(args.vg, rx, cy + 1.3f * S);
+			}
+			nvgStrokeColor(args.vg, nvgRGBA(0x63, 0x66, 0x69, 255));
+			nvgStrokeWidth(args.vg, 0.3f * S);
+			nvgStroke(args.vg);
+			nvgBeginPath(args.vg); // right-edge highlight
+			nvgMoveTo(args.vg, tx + 1.45f * S, cy - 1.2f * S);
+			nvgLineTo(args.vg, tx + 1.45f * S, cy + 1.2f * S);
+			nvgStrokeColor(args.vg, nvgRGBA(0xf2, 0xf4, 0xf6, 255));
+			nvgStrokeWidth(args.vg, 0.25f * S);
+			nvgStroke(args.vg);
+		}
 	}
 };
 

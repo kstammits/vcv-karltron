@@ -77,7 +77,9 @@ struct MultWidget : ModuleWidget {
 
 		// jack layout: 3 sets of 2x2, cols at x=6.4 / x=13.92, rows y=23..108
 		// (spread wider after title/snail removal left the bottom third empty)
-		float xs[2] = {6.4f, 13.92f};
+		// 8.9 mm apart (was 7.52): Rack's jack nuts are ~8.2 mm wide, so
+		// they touch until ~8.9 - Karl wants a smidge of cream between
+		float xs[2] = {5.7f, 14.6f};
 		float ys[6] = {23.f, 40.f, 57.f, 74.f, 91.f, 108.f};
 		int inIdx[3] = {Mult::IN0_INPUT, Mult::IN1_INPUT, Mult::IN2_INPUT};
 		for (int s = 0; s < 3; s++) {

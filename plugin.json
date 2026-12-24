@@ -1,7 +1,7 @@
 {
   "slug": "karltron",
   "name": "karltron",
-  "version": "2.1.24",
+  "version": "2.1.25",
   "license": "proprietary",
   "brand": "karltron",
   "author": "",
@@ -148,6 +148,16 @@
       "tags": [
         "VCA",
         "Utility"
+      ]
+    },
+    {
+      "slug": "tube",
+      "name": "Tube",
+      "description": "Characterful waveshaping VCA: Jan6418 tube stage, pre + post exponential VCAs with ±12 V offset pots, wave cv bends the wave, diode feedback switch, five LEDs through the tube window, 20 Vpp out",
+      "tags": [
+        "VCA",
+        "Distortion",
+        "Waveshaper"
       ]
     }
   ]

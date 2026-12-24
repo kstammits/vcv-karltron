@@ -72,7 +72,8 @@ struct Xorbell : Module {
 		float s[5];
 		for (int i = 0; i < 5; i++) {
 			ph[i] += f[i] * trim[i] / sr;
-			if (ph[i] >= 1.f) ph[i] -= 1.f;
+			ph[i] -= std::floor(ph[i]); // floor-wrap like uVCO/Saws: a
+			                           // single -=1 leaks if f/sr >= 1
 			s[i] = ph[i] < 0.5f ? 1.f : -1.f;
 		}
 

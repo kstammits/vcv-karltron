@@ -39,7 +39,7 @@ make dist        # builds plugin.dylib + tarball in dist/
 rm -rf "$HOME/Library/Application Support/Rack2/plugins-mac-arm64/karltron"
 make install
 cd "$HOME/Library/Application Support/Rack2/plugins-mac-arm64"
-tar --zstd -xf karltron-2.1.34-mac-arm64.vcvplugin
+tar --zstd -xf karltron-2.1.35-mac-arm64.vcvplugin
 ```
 
 After editing any header: `touch src/*.cpp` before rebuilding.
@@ -56,5 +56,5 @@ Smoke test: `Rack -t 1` (append `END` to `~/Library/Application Support/Rack2/lo
 ## Repo notes
 
 - `plugin.json` needs a module entry or Rack refuses the whole plugin; the Makefile globs `src/*.cpp`.
-- Plugin version is 2.1.34 (2.x tracks Rack 2, per Karl); bump the patch digit during development (2.1.35, ...).
+- Plugin version is 2.1.35 (2.x tracks Rack 2, per Karl); bump the patch digit during development (2.1.36, ...).
 - Build artifacts (`build/`, `dist/`, `plugin.dylib`) are gitignored.

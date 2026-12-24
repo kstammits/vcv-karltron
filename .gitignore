@@ -9,4 +9,6 @@
 *.dll
 /build
 /dep
-/dist
+# keep build output out, but the published .vcvplugin is tracked for download
+/dist/*
+!/dist/*.vcvplugin

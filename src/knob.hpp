@@ -1,7 +1,7 @@
 // Karl-style knob library: the one place the knob look lives.
 // Shared stock (ribbed skirt, value angle) + three knobs: KarlKnob (black
 // ribbed skirt, static colored wedge, rotating colored pointer), MetalKnob
-// (polished silver dome, white pointer), DotKnob (mixer-style black dome,
+// (Boss-style scalloped skirt, brushed cap), DotKnob (mixer-style black dome,
 // white dot). Panel art carries titles/labels/snail; knobs are widgets so
 // they rotate live. Include after plugin.hpp (relies on its using-directives).
 #pragma once
@@ -214,8 +214,10 @@ struct GoldTrimpot : ParamWidget {
 	}
 };
 
-// Karl's metal-top knob (Dual Delay / TM2 panels): same black ribbed skirt,
-// polished silver dome, white pointer line on the dome.
+// Karl's Boss-style knob (Dual Delay / TM2 / Clock panels): black scalloped
+// skirt (rounded lobes, not straight ribs), brushed concentric metal cap,
+// white pointer on the black skirt at the value angle - all three read off
+// the DD hardware photo (IMG_4849); Karl: "they're Boss style".
 struct MetalKnob : Knob {
 	MetalKnob() {
 		box.size = mm2px(Vec(16.f, 16.f));
@@ -225,27 +227,43 @@ struct MetalKnob : Knob {
 		if (layer != 1) return;
 		float R = box.size.x / 2.f;
 		Vec c = box.size.div(2.f);
-		drawRibbedSkirt(args, c, R);
-		// polished dome, highlight up-left like the render; kept smaller than
-		// the skirt so the black ribs stay visible (first pass looked like a
-		// pearl ball; Karl: silver a touch smaller, more black ring)
-		float r2 = R - 4.9f;
+		// scalloped skirt: main disc plus ten lobe circles flush with the edge
+		float rl = R * 0.24f;
 		nvgBeginPath(args.vg);
-		nvgCircle(args.vg, c.x, c.y, r2);
-		NVGpaint g = nvgRadialGradient(args.vg, c.x - r2 * 0.35f, c.y - r2 * 0.35f, r2 * 0.15f, r2,
-			nvgRGBA(0xdf, 0xe3, 0xe6, 255), nvgRGBA(0x84, 0x89, 0x8f, 255));
+		nvgCircle(args.vg, c.x, c.y, R - rl);
+		for (int i = 0; i < 10; i++) {
+			float a = 2.f * M_PI * i / 10.f;
+			nvgCircle(args.vg, c.x + cosf(a) * (R - rl), c.y + sinf(a) * (R - rl), rl);
+		}
+		nvgFillColor(args.vg, nvgRGBA(0x1b, 0x1b, 0x1b, 255));
+		nvgFill(args.vg);
+		// brushed cap: ~70% of the skirt (hardware cap ~11 mm on a 16 mm knob)
+		float rc = R * 0.70f;
+		nvgBeginPath(args.vg);
+		nvgCircle(args.vg, c.x, c.y, rc);
+		NVGpaint g = nvgRadialGradient(args.vg, c.x - rc * 0.35f, c.y - rc * 0.35f, rc * 0.15f, rc,
+			nvgRGBA(0xe2, 0xe6, 0xe9, 255), nvgRGBA(0x8b, 0x90, 0x96, 255));
 		nvgFillPaint(args.vg, g);
 		nvgFill(args.vg);
+		// concentric brush grooves, alternating light/dark
+		for (int k = 1; k < 8; k++) {
+			nvgBeginPath(args.vg);
+			nvgCircle(args.vg, c.x, c.y, rc * (float)k / 8.f);
+			nvgStrokeColor(args.vg, (k % 2) ? nvgRGBA(0xa9, 0xae, 0xb3, 150)
+			                                : nvgRGBA(0xf4, 0xf6, 0xf7, 150));
+			nvgStrokeWidth(args.vg, 0.5f);
+			nvgStroke(args.vg);
+		}
 		nvgBeginPath(args.vg);
-		nvgCircle(args.vg, c.x, c.y, r2);
-		nvgStrokeColor(args.vg, nvgRGBA(0x66, 0x6c, 0x72, 255));
+		nvgCircle(args.vg, c.x, c.y, rc);
+		nvgStrokeColor(args.vg, nvgRGBA(0x60, 0x66, 0x6c, 255));
 		nvgStrokeWidth(args.vg, 0.8f);
 		nvgStroke(args.vg);
-		// white pointer line on the dome
+		// white pointer on the black skirt (hardware puts it there, not on cap)
 		float ang = knobAngle(knobNorm(getParamQuantity()));
 		nvgBeginPath(args.vg);
-		nvgMoveTo(args.vg, c.x + sinf(ang) * r2 * 0.25f, c.y - cosf(ang) * r2 * 0.25f);
-		nvgLineTo(args.vg, c.x + sinf(ang) * (r2 - 0.6f), c.y - cosf(ang) * (r2 - 0.6f));
+		nvgMoveTo(args.vg, c.x + sinf(ang) * (rc + 0.6f), c.y - cosf(ang) * (rc + 0.6f));
+		nvgLineTo(args.vg, c.x + sinf(ang) * (R - 1.0f), c.y - cosf(ang) * (R - 1.0f));
 		nvgStrokeColor(args.vg, nvgRGBA(0xf0, 0xf0, 0xf0, 255));
 		nvgStrokeWidth(args.vg, R * 0.10f);
 		nvgLineCap(args.vg, NVG_ROUND);

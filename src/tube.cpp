@@ -62,11 +62,14 @@ struct Tube : Module {
 	}
 
 	// Strong exponential VCA law (3906 + LM13700), Karl: "the in and out
-	// knobs run 'strong' vcas so the level is widely controlled". 2^(v/2):
-	// unity at 0 V, ~32x at 10 V, ~1/64 at -12 V = completely muted.
+	// knobs run 'strong' vcas so the level is widely controlled". Positive
+	// side 2^(v/2): unity at 0 V, ~32x at 10 V. Negative side 2^v (1 V/oct,
+	// the classic rate): full CCW (-12 V) lands at ~1/4096 = -72 dB, truly
+	// closed - Karl: at 2^(v/2) the -36 dB floor still leaked through.
 	// "Set low a clean VCA, set high smash it" (karltron.com/tube).
 	static float vcaG(float v) {
-		return std::pow(2.f, std::min(std::max(v, -12.f), 10.f) / 2.f);
+		v = std::min(std::max(v, -12.f), 10.f);
+		return std::pow(2.f, v < 0.f ? v : 0.5f * v);
 	}
 
 	void process(const ProcessArgs& args) override {
@@ -198,7 +201,8 @@ struct TubeGlow : ModuleLightWidget {
 };
 
 struct TubeWidget : ModuleWidget {
-	TubeWidget(Tube* module) : ModuleWidget(module) {
+	TubeWidget(Tube* module) : ModuleWidget() {
+		setModule(module);
 		setPanel(createPanel(asset::plugin(pluginInstance, "res/tube.svg")));
 
 		// micro DotKnobs (the Mixer's), per the headshot: the panel is a

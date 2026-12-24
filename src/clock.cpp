@@ -137,7 +137,8 @@ struct Clock : Module {
 };
 
 struct ClockWidget : ModuleWidget {
-	ClockWidget(Clock* module) : ModuleWidget(module) {
+	ClockWidget(Clock* module) : ModuleWidget() {
+		setModule(module);
 		setPanel(createPanel(asset::plugin(pluginInstance, "res/clock.svg")));
 
 		// staggered metal-top knobs, the hardware's silver-capped pair

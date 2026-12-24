@@ -29,7 +29,7 @@ HOLE-COLS: 7.74
   <line x1="20.9" y1="55.3" x2="18.5" y2="52.9" stroke="#333" stroke-width="0.35"/><line x1="35.3" y1="55.3" x2="37.7" y2="52.9" stroke="#333" stroke-width="0.35"/>
   <!-- attenuverter marks -->
   <text x="4.5" y="54.2" font-family="Helvetica" font-size="2.8" text-anchor="middle" fill="#333">&#8722;</text>
-  <text x="20.1" y="54.1" font-family="Helvetica" font-size="2.8" text-anchor="middle" fill="#333">+</text>
+  <text x="21.0" y="53.3" font-family="Helvetica" font-size="2.8" text-anchor="middle" fill="#333">+</text>
   <text x="19.6" y="69.6" font-family="Helvetica" font-size="2.8" text-anchor="middle" fill="#333">&#8722;</text>
   <text x="35.2" y="69.5" font-family="Helvetica" font-size="2.8" text-anchor="middle" fill="#333">+</text>
   <!-- jack labels -->
@@ -50,5 +50,6 @@ HOLE-COLS: 7.74
   <circle cx="32.9" cy="97.6" r="2.6" fill="#c9c9c9"/><circle cx="32.9" cy="97.6" r="1.5" fill="#1c1c1c"/>
   <circle cx="7.5" cy="108.7" r="3.3" fill="#1c1c1c"/><circle cx="7.5" cy="108.7" r="2.6" fill="#c9c9c9"/><circle cx="7.5" cy="108.7" r="1.5" fill="#1c1c1c"/>
   <circle cx="32.7" cy="108.2" r="3.3" fill="#1c1c1c"/><circle cx="32.7" cy="108.2" r="2.6" fill="#c9c9c9"/><circle cx="32.7" cy="108.2" r="1.5" fill="#1c1c1c"/>
-  <!-- snail: drawn by SnailWidget at (10.3, 118), 18.6 x 10 mm -->
+  <!-- snail: drawn by SnailWidget at (9.8, 116), 22.2 x 12.8 mm box
+        (ink 20.0 x 11.3 at (11.0, 116.5), per the hardware panel photo) -->
 </svg>

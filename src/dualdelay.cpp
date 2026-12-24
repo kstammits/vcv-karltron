@@ -177,36 +177,38 @@ struct DualDelay : Module {
 };
 
 struct DualDelayWidget : ModuleWidget {
-	DualDelayWidget(DualDelay* module) : ModuleWidget(module) {
+	DualDelayWidget(DualDelay* module) : ModuleWidget() {
+		setModule(module);
 		setPanel(createPanel(asset::plugin(pluginInstance, "res/dualdelay.svg")));
 
-		// knob grid: left = A, middle = B, right column = the two crossfaders
-		addParam(createParamCentered<MetalKnob>(mm2px(Vec(13.f, 24.f)), module, DualDelay::TIME_A));
-		addParam(createParamCentered<MetalKnob>(mm2px(Vec(31.f, 24.f)), module, DualDelay::TIME_B));
-		addParam(createParamCentered<MetalKnob>(mm2px(Vec(50.f, 34.f)), module, DualDelay::DWET));
-		addParam(createParamCentered<MetalKnob>(mm2px(Vec(13.f, 52.f)), module, DualDelay::BRIGHT_A));
-		addParam(createParamCentered<MetalKnob>(mm2px(Vec(31.f, 52.f)), module, DualDelay::BRIGHT_B));
-		addParam(createParamCentered<MetalKnob>(mm2px(Vec(50.f, 64.f)), module, DualDelay::ABPAN));
-		addParam(createParamCentered<MetalKnob>(mm2px(Vec(13.f, 77.f)), module, DualDelay::SUST_A));
-		addParam(createParamCentered<MetalKnob>(mm2px(Vec(31.f, 77.f)), module, DualDelay::SUST_B));
+		// knob grid per the hardware photo (IMG_4849): left = A col 9.2,
+		// middle = B col 33.1, rows 14 / 40 / 68; right column 50.2 carries
+		// the two crossfaders at 27.5 / 51.8
+		addParam(createParamCentered<MetalKnob>(mm2px(Vec(9.2f, 14.f)), module, DualDelay::TIME_A));
+		addParam(createParamCentered<MetalKnob>(mm2px(Vec(33.1f, 14.f)), module, DualDelay::TIME_B));
+		addParam(createParamCentered<MetalKnob>(mm2px(Vec(50.2f, 27.5f)), module, DualDelay::DWET));
+		addParam(createParamCentered<MetalKnob>(mm2px(Vec(9.2f, 40.f)), module, DualDelay::BRIGHT_A));
+		addParam(createParamCentered<MetalKnob>(mm2px(Vec(33.1f, 40.f)), module, DualDelay::BRIGHT_B));
+		addParam(createParamCentered<MetalKnob>(mm2px(Vec(50.2f, 51.8f)), module, DualDelay::ABPAN));
+		addParam(createParamCentered<MetalKnob>(mm2px(Vec(9.2f, 68.f)), module, DualDelay::SUST_A));
+		addParam(createParamCentered<MetalKnob>(mm2px(Vec(33.1f, 68.f)), module, DualDelay::SUST_B));
 
-		addChild(createLightCentered<MediumLight<YellowLight>>(mm2px(Vec(13.f, 65.5f)), module, DualDelay::LED_A));
-		addChild(createLightCentered<MediumLight<YellowLight>>(mm2px(Vec(31.f, 65.5f)), module, DualDelay::LED_B));
+		addChild(createLightCentered<MediumLight<YellowLight>>(mm2px(Vec(11.3f, 52.8f)), module, DualDelay::LED_A));
+		addChild(createLightCentered<MediumLight<YellowLight>>(mm2px(Vec(33.4f, 52.7f)), module, DualDelay::LED_B));
 
-		// jack zone per the hardware photo: jacks sit in the knob columns
-		// (in under time/bright/sustain A, inB under the B column), vertical
-		// sep/mux bat between the inputs, out row below, mix under the right
-		// column (dry wet / A-B knobs)
-		addInput(createInputCentered<PJ301MPort>(mm2px(Vec(13.f, 94.f)), module, DualDelay::IN_INPUT));
-		LeverSwitch* sep = createParamCentered<LeverSwitch>(mm2px(Vec(22.f, 97.5f)), module, DualDelay::SEP_SWITCH);
+		// jack zone per the hardware photo: in row 1 at 88.7 (in / sep-mux bat
+		// in the middle / in-B), out row 109.4 below, mix at 49.6/99.8 under
+		// the right column (dry wet / A-B knobs)
+		addInput(createInputCentered<PJ301MPort>(mm2px(Vec(11.2f, 88.7f)), module, DualDelay::IN_INPUT));
+		LeverSwitch* sep = createParamCentered<LeverSwitch>(mm2px(Vec(22.5f, 88.8f)), module, DualDelay::SEP_SWITCH);
 		addParam(sep);
 		sep->positions = 2;
 		sep->flip = true; // sep up / mux down, like the panel labels
-		addInput(createInputCentered<PJ301MPort>(mm2px(Vec(31.f, 94.f)), module, DualDelay::INB_INPUT));
+		addInput(createInputCentered<PJ301MPort>(mm2px(Vec(33.4f, 88.7f)), module, DualDelay::INB_INPUT));
 
-		addOutput(createOutputCentered<PJ301MPort>(mm2px(Vec(13.f, 110.5f)), module, DualDelay::A_OUTPUT));
-		addOutput(createOutputCentered<PJ301MPort>(mm2px(Vec(31.f, 110.5f)), module, DualDelay::B_OUTPUT));
-		addOutput(createOutputCentered<PJ301MPort>(mm2px(Vec(50.f, 100.5f)), module, DualDelay::MIX_OUTPUT));
+		addOutput(createOutputCentered<PJ301MPort>(mm2px(Vec(11.2f, 109.4f)), module, DualDelay::A_OUTPUT));
+		addOutput(createOutputCentered<PJ301MPort>(mm2px(Vec(33.4f, 109.4f)), module, DualDelay::B_OUTPUT));
+		addOutput(createOutputCentered<PJ301MPort>(mm2px(Vec(49.6f, 99.8f)), module, DualDelay::MIX_OUTPUT));
 
 		SnailWidget* sn = new SnailWidget();
 		sn->box.pos = mm2px(Vec(19.1f, 115.7f));

@@ -61,7 +61,8 @@ struct Crimps : Module {
 };
 
 struct CrimpsWidget : ModuleWidget {
-	CrimpsWidget(Crimps* module) : ModuleWidget(module) {
+	CrimpsWidget(Crimps* module) : ModuleWidget() {
+		setModule(module);
 		setPanel(createPanel(asset::plugin(pluginInstance, "res/crimps.svg")));
 
 		// two jack columns (x 4.95 / 14.9, measured from the mgm_crimps mm

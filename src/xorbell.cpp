@@ -93,7 +93,8 @@ struct Xorbell : Module {
 };
 
 struct XorbellWidget : ModuleWidget {
-	XorbellWidget(Xorbell* module) : ModuleWidget(module) {
+	XorbellWidget(Xorbell* module) : ModuleWidget() {
+		setModule(module);
 		setPanel(createPanel(asset::plugin(pluginInstance, "res/xorbell.svg")));
 
 		// positions measured from mg_xorbell.jpg; KarlKnob colors per the
@@ -126,9 +127,11 @@ struct XorbellWidget : ModuleWidget {
 		addOutput(createOutputCentered<PJ301MPort>(mm2px(Vec(7.5f, 108.7f)), module, Xorbell::OUT_A));
 		addOutput(createOutputCentered<PJ301MPort>(mm2px(Vec(32.7f, 108.2f)), module, Xorbell::OUT_B));
 
+		// snail per the hardware panel photo: ink 20.0 x 11.3 at (11.0,
+		// 116.5); snail.png ink is 90% x 88% of its box, hence 22.2 x 12.8
 		SnailWidget* sn = new SnailWidget();
-		sn->box.pos = mm2px(Vec(10.3f, 118.f));
-		sn->box.size = mm2px(Vec(18.6f, 10.f));
+		sn->box.pos = mm2px(Vec(9.8f, 116.f));
+		sn->box.size = mm2px(Vec(22.2f, 12.8f));
 		addChild(sn);
 	}
 };

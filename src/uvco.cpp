@@ -110,7 +110,8 @@ struct UVCO : Module {
 };
 
 struct UVCOWidget : ModuleWidget {
-	UVCOWidget(UVCO* module) : ModuleWidget(module) {
+	UVCOWidget(UVCO* module) : ModuleWidget() {
+		setModule(module);
 		setPanel(createPanel(asset::plugin(pluginInstance, "res/uvco.svg")));
 
 		// Karl-style knobs: green / yellow / white / blue, per his panel photos

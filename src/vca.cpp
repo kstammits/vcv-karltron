@@ -77,24 +77,27 @@ struct Vca : Module {
 };
 
 struct VcaWidget : ModuleWidget {
-	VcaWidget(Vca* module) : ModuleWidget(module) {
+	VcaWidget(Vca* module) : ModuleWidget() {
+		setModule(module);
 		setPanel(createPanel(asset::plugin(pluginInstance, "res/vca.svg")));
 
-		// blue 16 mm KarlKnobs staggered diagonally per the hardware panel;
-		// the curve toggles and jack rows sit in aligned rows below them
-		KarlKnob* ka = createParamCentered<KarlKnob>(mm2px(Vec(9.94f, 16.f)), module, Vca::LVL_A_PARAM);
+		// blue 16 mm KarlKnobs staggered diagonally per the hardware panel
+		// (hw_vca.jpeg: centers 9.7/18 and 20.3/38); the curve toggles and
+		// jack rows sit in aligned rows below them
+		KarlKnob* ka = createParamCentered<KarlKnob>(mm2px(Vec(9.7f, 18.f)), module, Vca::LVL_A_PARAM);
 		addParam(ka);
 		ka->setCol(KCOL_BLUE);
-		KarlKnob* kb = createParamCentered<KarlKnob>(mm2px(Vec(20.54f, 30.f)), module, Vca::LVL_B_PARAM);
+		KarlKnob* kb = createParamCentered<KarlKnob>(mm2px(Vec(20.3f, 38.f)), module, Vca::LVL_B_PARAM);
 		addParam(kb);
 		kb->setCol(KCOL_BLUE);
-		// curve toggles in one aligned row under the knobs, per hardware
-		addParam(createParamCentered<SlideSwitch>(mm2px(Vec(7.62f, 47.f)), module, Vca::CRV_A_PARAM));
-		addParam(createParamCentered<SlideSwitch>(mm2px(Vec(22.86f, 47.f)), module, Vca::CRV_B_PARAM));
+		// curve toggles in one aligned row under the knobs, per hardware (62)
+		addParam(createParamCentered<SlideSwitch>(mm2px(Vec(7.62f, 62.f)), module, Vca::CRV_A_PARAM));
+		addParam(createParamCentered<SlideSwitch>(mm2px(Vec(22.86f, 62.f)), module, Vca::CRV_B_PARAM));
 
-		// jacks: four aligned rows per side, top to bottom cv / cv / in / out
+		// jacks: four aligned rows per side, top to bottom cv / cv / in / out;
+		// row spacing ~11.5 mm per the hardware photo, not 16
 		const float xs[2] = {7.62f, 22.86f};
-		const float ys[4] = {58.f, 74.f, 90.f, 106.f};
+		const float ys[4] = {76.2f, 87.6f, 99.4f, 110.6f};
 		const int ins[2][3] = {
 			{Vca::CV1_A_INPUT, Vca::CV2_A_INPUT, Vca::IN_A_INPUT},
 			{Vca::CV1_B_INPUT, Vca::CV2_B_INPUT, Vca::IN_B_INPUT}

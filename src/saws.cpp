@@ -126,7 +126,8 @@ struct Saws : Module {
 };
 
 struct SawsWidget : ModuleWidget {
-	SawsWidget(Saws* module) : ModuleWidget(module) {
+	SawsWidget(Saws* module) : ModuleWidget() {
+		setModule(module);
 		setPanel(createPanel(asset::plugin(pluginInstance, "res/saws.svg")));
 
 		// knob colors per the hardware photo, but wiring per Karl's correction:

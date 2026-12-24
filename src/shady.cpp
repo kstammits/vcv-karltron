@@ -29,7 +29,9 @@ struct Shady : Module {
 	Shady() {
 		config(PARAMS_LEN, INPUTS_LEN, OUTPUTS_LEN, LIGHTS_LEN);
 		for (int c = 0; c < 3; c++) {
-			configParam(GAIN1_PARAM + c, 0.f, 1.f, 0.5f, "Channel gain (attenuation / balance)");
+			// range suffix ("-1 to 1" / "0 to 1") is appended in the widget's
+			// step() from the mode switch; "balance" dropped (Karl, Dec 23)
+			configParam(GAIN1_PARAM + c, 0.f, 1.f, 0.5f, "Channel gain");
 			configSwitch(MODE1_PARAM + c, 0.f, 1.f, 1.f, "Channel mode (attenuator / attenuverter)");
 			configInput(IN1_INPUT + c, "Channel input (normal +5 V)");
 			configOutput(OUT1_OUTPUT + c, "Channel output (daisy-chained mix)");
@@ -75,7 +77,9 @@ struct PolarityLed : Widget {
 	int negId = 0;
 
 	PolarityLed() {
-		box.size = mm2px(Vec(5.f, 5.f));
+		// 6mm box so the hardware-size lens (5.4mm disk, per the panel photo)
+		// and its lit halo fit
+		box.size = mm2px(Vec(6.f, 6.f));
 	}
 
 	void drawLayer(const DrawArgs& args, int layer) override {
@@ -92,7 +96,7 @@ struct PolarityLed : Widget {
 		float r = box.size.x / 2.f;
 		// unlit: dark disk on the light panel
 		nvgBeginPath(args.vg);
-		nvgCircle(args.vg, cx, cy, r * 0.8f);
+		nvgCircle(args.vg, cx, cy, r * 0.9f);
 		nvgFillColor(args.vg, nvgRGBA(0x2a, 0x2a, 0x2a, 0xff));
 		nvgFill(args.vg);
 		float b = std::max(bpos, bneg);
@@ -110,7 +114,7 @@ struct PolarityLed : Widget {
 		nvgFill(args.vg);
 		// lens
 		nvgBeginPath(args.vg);
-		nvgCircle(args.vg, cx, cy, r * 0.8f);
+		nvgCircle(args.vg, cx, cy, r * 0.9f);
 		nvgFillColor(args.vg, nvgRGBA(cr, cg, cb,
 			(unsigned char)(60.f + b * 195.f)));
 		nvgFill(args.vg);
@@ -118,7 +122,8 @@ struct PolarityLed : Widget {
 };
 
 struct ShadyWidget : ModuleWidget {
-	ShadyWidget(Shady* module) : ModuleWidget(module) {
+	ShadyWidget(Shady* module) : ModuleWidget() {
+		setModule(module);
 		setPanel(createPanel(asset::plugin(pluginInstance, "res/shady.svg")));
 
 		// positions from the mgm_shady mm grid: knobs (19,17.5)/(19,37)/(19,56.5),
@@ -141,7 +146,7 @@ struct ShadyWidget : ModuleWidget {
 			led->module = module;
 			led->posId = Shady::LED1_POS + 2 * c;
 			led->negId = Shady::LED1_NEG + 2 * c;
-			led->box.size = mm2px(Vec(5.f, 5.f));
+			led->box.size = mm2px(Vec(6.f, 6.f));
 			led->box.pos = mm2px(Vec(15.f, 79.5f + c * 14.f)).minus(led->box.size.div(2));
 			addChild(led);
 		}
@@ -152,6 +157,22 @@ struct ShadyWidget : ModuleWidget {
 		sn->box.pos = mm2px(Vec(10.2f, 116.3f));
 		sn->box.size = mm2px(Vec(19.8f, 10.89f));
 		addChild(sn);
+	}
+
+	// gain tooltip reports the range the knob actually sweeps in the current
+	// mode: attenuverter -1..1, attenuator 0..1 (Karl, Dec 23)
+	float lastMode[3] = { -1.f, -1.f, -1.f };
+
+	void step() override {
+		// -t capture and browser previews build widgets with a null module
+		if (!module) return;
+		for (int c = 0; c < 3; c++) {
+			float m = module->params[Shady::MODE1_PARAM + c].getValue();
+			if (m == lastMode[c]) continue;
+			lastMode[c] = m;
+			module->getParamQuantity(Shady::GAIN1_PARAM + c)->name =
+				m ? "Channel gain (-1 to 1)" : "Channel gain (0 to 1)";
+		}
 	}
 };
 

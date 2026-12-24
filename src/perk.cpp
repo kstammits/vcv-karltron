@@ -113,7 +113,8 @@ struct Perk : Module {
 };
 
 struct PerkWidget : ModuleWidget {
-	PerkWidget(Perk* module) : ModuleWidget(module) {
+	PerkWidget(Perk* module) : ModuleWidget() {
+		setModule(module);
 		setPanel(createPanel(asset::plugin(pluginInstance, "res/perk.svg")));
 
 		// positions measured from mg_perk.jpg; KarlKnob colors per the

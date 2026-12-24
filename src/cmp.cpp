@@ -61,7 +61,8 @@ struct Cmp : Module {
 };
 
 struct CmpWidget : ModuleWidget {
-	CmpWidget(Cmp* module) : ModuleWidget(module) {
+	CmpWidget(Cmp* module) : ModuleWidget() {
+		setModule(module);
 		setPanel(createPanel(asset::plugin(pluginInstance, "res/cmp.svg")));
 
 		// green 16 mm KarlKnobs staggered diagonally like the VCA

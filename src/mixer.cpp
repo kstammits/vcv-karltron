@@ -46,7 +46,8 @@ struct Mixer : Module {
 };
 
 struct MixerWidget : ModuleWidget {
-	MixerWidget(Mixer* module) : ModuleWidget(module) {
+	MixerWidget(Mixer* module) : ModuleWidget() {
+		setModule(module);
 		setPanel(createPanel(asset::plugin(pluginInstance, "res/mixer.svg")));
 
 		const float jx = 7.5f, kx = 20.f;

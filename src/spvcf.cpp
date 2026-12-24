@@ -121,7 +121,8 @@ struct SpVcf : Module {
 };
 
 struct SpVcfWidget : ModuleWidget {
-	SpVcfWidget(SpVcf* module) : ModuleWidget(module) {
+	SpVcfWidget(SpVcf* module) : ModuleWidget() {
+		setModule(module);
 		setPanel(createPanel(asset::plugin(pluginInstance, "res/spvcf.svg")));
 
 		// positions measured from mg_spvcf.jpg; KarlKnob colors per the

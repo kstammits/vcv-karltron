@@ -131,7 +131,8 @@ struct ADAR : Module {
 };
 
 struct ADARWidget : ModuleWidget {
-	ADARWidget(ADAR* module) : ModuleWidget(module) {
+	ADARWidget(ADAR* module) : ModuleWidget() {
+		setModule(module);
 		setPanel(createPanel(asset::plugin(pluginInstance, "res/adar.svg")));
 
 		// manual gate/trig button, top

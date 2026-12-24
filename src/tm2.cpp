@@ -209,7 +209,8 @@ struct Tm2Screen : TransparentWidget {
 };
 
 struct TM2Widget : ModuleWidget {
-	TM2Widget(TM2* module) : ModuleWidget(module) {
+	TM2Widget(TM2* module) : ModuleWidget() {
+		setModule(module);
 		setPanel(createPanel(asset::plugin(pluginInstance, "res/tm2.svg")));
 
 		const float xs[2] = {11.f, 29.f};

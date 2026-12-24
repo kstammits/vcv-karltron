@@ -70,7 +70,8 @@ struct Noise : Module {
 };
 
 struct NoiseWidget : ModuleWidget {
-	NoiseWidget(Noise* module) : ModuleWidget(module) {
+	NoiseWidget(Noise* module) : ModuleWidget() {
+		setModule(module);
 		setPanel(createPanel(asset::plugin(pluginInstance, "res/noise.svg")));
 
 		// one column per the hardware panel: color knob (yellow cap in the

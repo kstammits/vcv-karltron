@@ -163,13 +163,13 @@ struct ClockWidget : ModuleWidget {
 		src->flip = true; // up = x1 output feeds the counter, down = x2
 		LeverSwitch* x3 = createParamCentered<LeverSwitch>(mm2px(Vec(22.5f, 107.f)), module, Clock::X3_PARAM);
 		addParam(x3);
+		SnailWidget* sn = new SnailWidget();
+		sn->box.pos = mm2px(Vec(9.6f, 117.3f));
+		sn->box.size = mm2px(Vec(18.6f, 10.2f));
+		addChild(sn);
 		x3->positions = 2;
 		x3->flip = true; // up = 3rd, down = 5th
 
-		SnailWidget* sn = new SnailWidget();
-		sn->box.pos = mm2px(Vec(10.2f, 117.5f));
-		sn->box.size = mm2px(Vec(18.6f, 10.f));
-		addChild(sn);
 	}
 };
 

@@ -80,12 +80,12 @@ struct CrimpsWidget : ModuleWidget {
 		addInput(createInputCentered<PJ301MPort>(mm2px(Vec(14.9f, 96.3f)), module, Crimps::TRIG_INPUT));
 		addOutput(createOutputCentered<PJ301MPort>(mm2px(Vec(4.95f, 110.3f)), module, Crimps::NOISE_OUTPUT));
 		addOutput(createOutputCentered<PJ301MPort>(mm2px(Vec(14.9f, 110.3f)), module, Crimps::SH_OUTPUT));
+		SnailWidget* sn = new SnailWidget();
+		sn->box.pos = mm2px(Vec(0.86f, 117.3f));
+		sn->box.size = mm2px(Vec(18.6f, 10.2f));
+		addChild(sn);
 
 		// small snail bottom-center-right, per the render; PNG aspect 200:110
-		SnailWidget* sn = new SnailWidget();
-		sn->box.pos = mm2px(Vec(10.2f, 122.9f));
-		sn->box.size = mm2px(Vec(9.2f, 5.06f));
-		addChild(sn);
 	}
 };
 

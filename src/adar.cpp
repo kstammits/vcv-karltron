@@ -134,6 +134,10 @@ struct ADARWidget : ModuleWidget {
 	ADARWidget(ADAR* module) : ModuleWidget() {
 		setModule(module);
 		setPanel(createPanel(asset::plugin(pluginInstance, "res/adar.svg")));
+		SnailWidget* sn = new SnailWidget();
+		sn->box.pos = mm2px(Vec(0.86f, 117.3f));
+		sn->box.size = mm2px(Vec(18.6f, 10.2f));
+		addChild(sn);
 
 		// manual gate/trig button, top
 		addParam(createParamCentered<TrigButton>(mm2px(Vec(10.16f, 18.f)), module, ADAR::TRIG_PARAM));
@@ -144,33 +148,33 @@ struct ADARWidget : ModuleWidget {
 		addParam(createParamCentered<LeverSwitch>(mm2px(Vec(10.16f, 41.f)), module, ADAR::GATE_PARAM));
 
 		// A (green) and D (red) knobs, per his panel photo.
-		// Centers 62/81 (not 57/76): panel art puts the 0/+ scales at
-		// y 70.5/89.5 just below each knob and the A/D letters at 58/77
-		// upper-left, clear of the knob rim — at 57/76 the knobs ate both.
-		KarlKnob* a = createParamCentered<KarlKnob>(mm2px(Vec(10.16f, 62.f)), module, ADAR::A_PARAM);
+		// Centers 59.5/78.5: lower half lifted 2.5mm as a block (Dec 23
+		// reflow so the - jack clears the snail like the hw photo); art
+		// keeps the approved offsets — 0/+ scales at 68/87 below each
+		// knob, A/D letters at 55.5/74.5 upper-left, clear of the rim.
+		KarlKnob* a = createParamCentered<KarlKnob>(mm2px(Vec(10.16f, 59.5f)), module, ADAR::A_PARAM);
 		addParam(a);
 		a->setCol(KCOL_GREEN);
-		KarlKnob* d = createParamCentered<KarlKnob>(mm2px(Vec(10.16f, 81.f)), module, ADAR::D_PARAM);
+		KarlKnob* d = createParamCentered<KarlKnob>(mm2px(Vec(10.16f, 78.5f)), module, ADAR::D_PARAM);
 		addParam(d);
 		d->setCol(KCOL_RED);
 
 		// envelope-length switch (normal / double caps); SDK Switch renders
 		// nothing visible here, so it gets the same lever widget, 2 positions.
-		// y 93.5 (below the baked envelope symbols at 89.6-91.6): at 89 the
-		// nut+bat overlapped the D knob's rim once the knobs moved to 62/81.
-		LeverSwitch* len = createParamCentered<LeverSwitch>(mm2px(Vec(10.16f, 93.5f)), module, ADAR::LEN_PARAM);
+		// y 91 (below the baked envelope symbols at 87.1-89.1); the bat
+		// points up, so the knob lift keeps tip clear of the D rim.
+		LeverSwitch* len = createParamCentered<LeverSwitch>(mm2px(Vec(10.16f, 91.f)), module, ADAR::LEN_PARAM);
 		addParam(len);
 		len->positions = 2;
 
-		addInput(createInputCentered<PJ301MPort>(mm2px(Vec(10.16f, 100.5f)), module, ADAR::GATE_INPUT));
-		addOutput(createOutputCentered<PJ301MPort>(mm2px(Vec(10.16f, 109.5f)), module, ADAR::POS_OUTPUT));
-		addOutput(createOutputCentered<PJ301MPort>(mm2px(Vec(10.16f, 118.5f)), module, ADAR::NEG_OUTPUT));
+		// jack column per hw photo (- jack clear of the snail with a gap):
+		// 97 / 105 / 113, 8mm apart; whole lower half lifted 2.5mm as a
+		// block so knobs keep their approved scale/letter offsets
+		addInput(createInputCentered<PJ301MPort>(mm2px(Vec(10.16f, 97.f)), module, ADAR::GATE_INPUT));
+		addOutput(createOutputCentered<PJ301MPort>(mm2px(Vec(10.16f, 105.f)), module, ADAR::POS_OUTPUT));
+		addOutput(createOutputCentered<PJ301MPort>(mm2px(Vec(10.16f, 113.f)), module, ADAR::NEG_OUTPUT));
 
 		// snail brand mark, bottom (texture widget; Rack SVG ignores <image>)
-		SnailWidget* sn = new SnailWidget();
-		sn->box.pos = mm2px(Vec(2.8f, 118.6f));
-		sn->box.size = mm2px(Vec(17.5f, 9.6f));
-		addChild(sn);
 	}
 };
 

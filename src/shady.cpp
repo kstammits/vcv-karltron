@@ -150,13 +150,13 @@ struct ShadyWidget : ModuleWidget {
 			led->box.pos = mm2px(Vec(15.f, 79.5f + c * 14.f)).minus(led->box.size.div(2));
 			addChild(led);
 		}
+		SnailWidget* sn = new SnailWidget();
+		sn->box.pos = mm2px(Vec(9.6f, 117.3f));
+		sn->box.size = mm2px(Vec(18.6f, 10.2f));
+		addChild(sn);
 
 		// big snail bottom-right, per the hardware render (~11-30 x 116-128);
 		// light panel -> house black ink
-		SnailWidget* sn = new SnailWidget();
-		sn->box.pos = mm2px(Vec(10.2f, 116.3f));
-		sn->box.size = mm2px(Vec(19.8f, 10.89f));
-		addChild(sn);
 	}
 
 	// gain tooltip reports the range the knob actually sweeps in the current

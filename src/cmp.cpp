@@ -85,12 +85,12 @@ struct CmpWidget : ModuleWidget {
 			addChild(createLightCentered<MediumLight<GreenLight>>(mm2px(Vec(xs[s], 84.f)), module, Cmp::LED_A + s));
 			addOutput(createOutputCentered<PJ301MPort>(mm2px(Vec(xs[s], ys[2])), module, Cmp::OUT_C_A_OUTPUT + s));
 		}
+		SnailWidget* sn = new SnailWidget();
+		sn->box.pos = mm2px(Vec(9.6f, 117.3f));
+		sn->box.size = mm2px(Vec(18.6f, 10.2f));
+		addChild(sn);
 
 		// snail brand mark as texture (Rack's SVG renderer ignores <image>)
-		SnailWidget* sn = new SnailWidget();
-		sn->box.pos = mm2px(Vec(10.2f, 116.3f));
-		sn->box.size = mm2px(Vec(18.6f, 10.f));
-		addChild(sn);
 	}
 };
 

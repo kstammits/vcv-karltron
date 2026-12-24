@@ -54,7 +54,7 @@ HOLE-COLS: 7.5
   <text x="5.7" y="96.6" font-family="Helvetica" font-size="1.6" text-anchor="middle" fill="#333">in</text>
 
   <!-- snail brand mark -->
-  <!-- snail brand mark: drawn by SnailWidget at (5, 104), 10.32 x 5.68 mm -->
+  <!-- no snail widget (removed earlier; bottom stays empty) -->
 
   <!-- mount holes -->
   

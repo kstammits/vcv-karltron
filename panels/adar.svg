@@ -21,29 +21,29 @@ HOLE-COLS: 7.5
    <path d="M 15.0 40.8 l 1.1 1.3 l 2.3 -2.7" fill="none" stroke="#111" stroke-width="0.5"/>
 
    <!-- A knob: green -->
-   <text x="1.6" y="58" font-family="Helvetica" font-size="2.8" text-anchor="start" fill="#111">A</text>
-   <text x="4.2" y="70.5" font-family="Helvetica" font-size="2.8" text-anchor="middle" fill="#333">0</text>
-   <text x="16.6" y="70.5" font-family="Helvetica" font-size="2.8" text-anchor="middle" fill="#333">+</text>
+   <text x="1.6" y="55.5" font-family="Helvetica" font-size="2.8" text-anchor="start" fill="#111">A</text>
+   <text x="4.2" y="68" font-family="Helvetica" font-size="2.8" text-anchor="middle" fill="#333">0</text>
+   <text x="16.6" y="68" font-family="Helvetica" font-size="2.8" text-anchor="middle" fill="#333">+</text>
    <!-- D knob: red -->
-   <text x="1.6" y="77" font-family="Helvetica" font-size="2.8" text-anchor="start" fill="#111">D</text>
-   <text x="4.2" y="89.5" font-family="Helvetica" font-size="2.8" text-anchor="middle" fill="#333">0</text>
-   <text x="16.6" y="89.5" font-family="Helvetica" font-size="2.8" text-anchor="middle" fill="#333">+</text>
+   <text x="1.6" y="74.5" font-family="Helvetica" font-size="2.8" text-anchor="start" fill="#111">D</text>
+   <text x="4.2" y="87" font-family="Helvetica" font-size="2.8" text-anchor="middle" fill="#333">0</text>
+   <text x="16.6" y="87" font-family="Helvetica" font-size="2.8" text-anchor="middle" fill="#333">+</text>
 
    <!-- envelope-length switch symbols: thin envelope, left = normal,
         right = double length (stretched) -->
-   <path d="M 2.8 91.6 h 0.8 l 1.0 -2.0 l 1.0 2.0 h 0.8" fill="none" stroke="#111" stroke-width="0.35"/>
-   <path d="M 14.2 91.6 h 1.0 l 1.3 -2.0 l 1.3 2.0 h 1.0" fill="none" stroke="#111" stroke-width="0.35"/>
+   <path d="M 2.8 89.1 h 0.8 l 1.0 -2.0 l 1.0 2.0 h 0.8" fill="none" stroke="#111" stroke-width="0.35"/>
+   <path d="M 14.2 89.1 h 1.0 l 1.3 -2.0 l 1.3 2.0 h 1.0" fill="none" stroke="#111" stroke-width="0.35"/>
 
    <!-- jacks: In, Out +, Out - -->
-   <text x="2.2" y="101.3" font-family="Helvetica" font-size="2.2" text-anchor="start" fill="#111">In</text>
-   <circle cx="10.16" cy="100.5" r="2.3" fill="#c9c9c9"/><circle cx="10.16" cy="100.5" r="1.5" fill="#1c1c1c"/>
-   <text x="1.8" y="110.3" font-family="Helvetica" font-size="2.2" text-anchor="start" fill="#111">Out</text>
-   <text x="17.8" y="110.3" font-family="Helvetica" font-size="2.8" text-anchor="middle" fill="#111">+</text>
-   <circle cx="10.16" cy="109.5" r="2.3" fill="#c9c9c9"/><circle cx="10.16" cy="109.5" r="1.5" fill="#1c1c1c"/>
-   <text x="17.8" y="119.3" font-family="Helvetica" font-size="2.8" text-anchor="middle" fill="#111">&#8722;</text>
-   <circle cx="10.16" cy="118.5" r="2.3" fill="#c9c9c9"/><circle cx="10.16" cy="118.5" r="1.5" fill="#1c1c1c"/>
+   <text x="2.2" y="97.8" font-family="Helvetica" font-size="2.2" text-anchor="start" fill="#111">In</text>
+   <circle cx="10.16" cy="97" r="2.3" fill="#c9c9c9"/><circle cx="10.16" cy="97" r="1.5" fill="#1c1c1c"/>
+   <text x="1.8" y="105.8" font-family="Helvetica" font-size="2.2" text-anchor="start" fill="#111">Out</text>
+   <text x="17.8" y="105.8" font-family="Helvetica" font-size="2.8" text-anchor="middle" fill="#111">+</text>
+   <circle cx="10.16" cy="105" r="2.3" fill="#c9c9c9"/><circle cx="10.16" cy="105" r="1.5" fill="#1c1c1c"/>
+   <text x="17.8" y="113.8" font-family="Helvetica" font-size="2.8" text-anchor="middle" fill="#111">&#8722;</text>
+   <circle cx="10.16" cy="113" r="2.3" fill="#c9c9c9"/><circle cx="10.16" cy="113" r="1.5" fill="#1c1c1c"/>
 
-   <!-- snail brand mark: drawn by SnailWidget at (5.16, 122.8), 10 x 5.4 mm -->
+   <!-- snail brand mark: drawn by SnailWidget at (0.86, 117.3), 18.6 x 10.2 mm -->
 
    <!-- mount holes -->
    

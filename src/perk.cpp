@@ -144,11 +144,11 @@ struct PerkWidget : ModuleWidget {
 		addOutput(createOutputCentered<PJ301MPort>(mm2px(Vec(8.3f, 111.f)), module, Perk::ENV_OUTPUT));
 		addOutput(createOutputCentered<PJ301MPort>(mm2px(Vec(20.f, 111.f)), module, Perk::NOISE_OUTPUT));
 		addOutput(createOutputCentered<PJ301MPort>(mm2px(Vec(31.6f, 111.f)), module, Perk::OUT_OUTPUT));
-
 		SnailWidget* sn = new SnailWidget();
-		sn->box.pos = mm2px(Vec(10.f, 118.f));
-		sn->box.size = mm2px(Vec(19.f, 9.5f));
+		sn->box.pos = mm2px(Vec(12.5f, 117.3f));
+		sn->box.size = mm2px(Vec(18.6f, 10.2f));
 		addChild(sn);
+
 	}
 };
 

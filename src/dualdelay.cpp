@@ -84,12 +84,12 @@ struct DualDelay : Module {
 
 	DualDelay() {
 		config(PARAMS_LEN, INPUTS_LEN, OUTPUTS_LEN, LIGHTS_LEN);
-		configParam(TIME_A, 0.f, 1.f, 0.5f, "Delay A time (40 .. 1200 ms)");
-		configParam(TIME_B, 0.f, 1.f, 0.5f, "Delay B time (40 .. 1200 ms)");
-		configParam(BRIGHT_A, 0.f, 1.f, 0.5f, "Delay A brightness");
-		configParam(BRIGHT_B, 0.f, 1.f, 0.5f, "Delay B brightness");
-		configParam(SUST_A, 0.f, 1.f, 0.f, "Delay A sustain / feedback");
-		configParam(SUST_B, 0.f, 1.f, 0.f, "Delay B sustain / feedback");
+		configParam(TIME_A, 0.f, 1.f, 0.333f, "Delay A time (40 .. 1200 ms)");
+		configParam(TIME_B, 0.f, 1.f, 0.333f, "Delay B time (40 .. 1200 ms)");
+		configParam(BRIGHT_A, 0.f, 1.f, 0.7f, "Delay A brightness");
+		configParam(BRIGHT_B, 0.f, 1.f, 0.7f, "Delay B brightness");
+		configParam(SUST_A, 0.f, 1.f, 0.65f, "Delay A sustain / feedback");
+		configParam(SUST_B, 0.f, 1.f, 0.75f, "Delay B sustain / feedback");
 		configParam(DWET, 0.f, 1.f, 0.5f, "Mix out: dry (A) to wet mix");
 		configParam(ABPAN, 0.f, 1.f, 0.5f, "Wet A - B on mix out");
 		configSwitch(SEP_SWITCH, 0.f, 1.f, 0.f, "Input switch (m mix / x separate)");
@@ -182,19 +182,19 @@ struct DualDelayWidget : ModuleWidget {
 		setPanel(createPanel(asset::plugin(pluginInstance, "res/dualdelay.svg")));
 
 		// knob grid per the hardware photo (IMG_4849): left = A col 9.2,
-		// middle = B col 33.1, rows 14 / 40 / 68; right column 50.2 carries
-		// the two crossfaders at 27.5 / 51.8
-		addParam(createParamCentered<MetalKnob>(mm2px(Vec(9.2f, 14.f)), module, DualDelay::TIME_A));
-		addParam(createParamCentered<MetalKnob>(mm2px(Vec(33.1f, 14.f)), module, DualDelay::TIME_B));
-		addParam(createParamCentered<MetalKnob>(mm2px(Vec(50.2f, 27.5f)), module, DualDelay::DWET));
-		addParam(createParamCentered<MetalKnob>(mm2px(Vec(9.2f, 40.f)), module, DualDelay::BRIGHT_A));
-		addParam(createParamCentered<MetalKnob>(mm2px(Vec(33.1f, 40.f)), module, DualDelay::BRIGHT_B));
-		addParam(createParamCentered<MetalKnob>(mm2px(Vec(50.2f, 51.8f)), module, DualDelay::ABPAN));
-		addParam(createParamCentered<MetalKnob>(mm2px(Vec(9.2f, 68.f)), module, DualDelay::SUST_A));
-		addParam(createParamCentered<MetalKnob>(mm2px(Vec(33.1f, 68.f)), module, DualDelay::SUST_B));
+		// middle = B col 33.1, rows 17 / 42.5 / 67.5; right column 50.2 carries
+		// the two crossfaders at 30 / 54.5
+		addParam(createParamCentered<MetalKnob>(mm2px(Vec(9.2f, 17.f)), module, DualDelay::TIME_A));
+		addParam(createParamCentered<MetalKnob>(mm2px(Vec(33.1f, 17.f)), module, DualDelay::TIME_B));
+		addParam(createParamCentered<MetalKnob>(mm2px(Vec(50.2f, 30.f)), module, DualDelay::DWET));
+		addParam(createParamCentered<MetalKnob>(mm2px(Vec(9.2f, 42.5f)), module, DualDelay::BRIGHT_A));
+		addParam(createParamCentered<MetalKnob>(mm2px(Vec(33.1f, 42.5f)), module, DualDelay::BRIGHT_B));
+		addParam(createParamCentered<MetalKnob>(mm2px(Vec(50.2f, 54.5f)), module, DualDelay::ABPAN));
+		addParam(createParamCentered<MetalKnob>(mm2px(Vec(9.2f, 67.5f)), module, DualDelay::SUST_A));
+		addParam(createParamCentered<MetalKnob>(mm2px(Vec(33.1f, 67.5f)), module, DualDelay::SUST_B));
 
-		addChild(createLightCentered<MediumLight<YellowLight>>(mm2px(Vec(11.3f, 52.8f)), module, DualDelay::LED_A));
-		addChild(createLightCentered<MediumLight<YellowLight>>(mm2px(Vec(33.4f, 52.7f)), module, DualDelay::LED_B));
+		addChild(createLightCentered<MediumLight<YellowLight>>(mm2px(Vec(11.3f, 55.3f)), module, DualDelay::LED_A));
+		addChild(createLightCentered<MediumLight<YellowLight>>(mm2px(Vec(33.4f, 55.2f)), module, DualDelay::LED_B));
 
 		// jack zone per the hardware photo: in row 1 at 88.7 (in / sep-mux bat
 		// in the middle / in-B), out row 109.4 below, mix at 49.6/99.8 under
@@ -209,11 +209,11 @@ struct DualDelayWidget : ModuleWidget {
 		addOutput(createOutputCentered<PJ301MPort>(mm2px(Vec(11.2f, 109.4f)), module, DualDelay::A_OUTPUT));
 		addOutput(createOutputCentered<PJ301MPort>(mm2px(Vec(33.4f, 109.4f)), module, DualDelay::B_OUTPUT));
 		addOutput(createOutputCentered<PJ301MPort>(mm2px(Vec(49.6f, 99.8f)), module, DualDelay::MIX_OUTPUT));
-
 		SnailWidget* sn = new SnailWidget();
-		sn->box.pos = mm2px(Vec(19.1f, 115.7f));
-		sn->box.size = mm2px(Vec(22.2f, 12.2f));
+		sn->box.pos = mm2px(Vec(21.18f, 117.3f));
+		sn->box.size = mm2px(Vec(18.6f, 10.2f));
 		addChild(sn);
+
 	}
 };
 

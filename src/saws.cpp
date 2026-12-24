@@ -165,12 +165,12 @@ struct SawsWidget : ModuleWidget {
 		addInput(createInputCentered<PJ301MPort>(mm2px(Vec(7.0f, 96.f)), module, Saws::FM_INPUT));
 		addInput(createInputCentered<PJ301MPort>(mm2px(Vec(7.0f, 110.7f)), module, Saws::VO_INPUT));
 		addOutput(createOutputCentered<PJ301MPort>(mm2px(Vec(22.4f, 110.3f)), module, Saws::OUT_OUTPUT));
+		SnailWidget* sn = new SnailWidget();
+		sn->box.pos = mm2px(Vec(9.6f, 117.3f));
+		sn->box.size = mm2px(Vec(18.6f, 10.2f));
+		addChild(sn);
 
 		// snail brand mark as texture (Rack's SVG renderer ignores <image>)
-		SnailWidget* sn = new SnailWidget();
-		sn->box.pos = mm2px(Vec(8.64f, 116.55f));
-		sn->box.size = mm2px(Vec(21.6f, 11.9f));
-		addChild(sn);
 	}
 };
 

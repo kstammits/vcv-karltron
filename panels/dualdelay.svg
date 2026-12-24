@@ -19,11 +19,11 @@ HOLE-COLS: 7.4, 53.3
        (in / sep-mux bat / in-B), out row 109.4, mix 49.6/99.8; old drawn
        holes dropped, house stamp carries the 7.4/53.3 columns -->
   <text x="30.8" y="6.9" font-family="Arial Rounded MT Bold" font-size="7" font-weight="bold" text-anchor="middle" fill="#111">Dual Delay</text>
-  <text x="22.7" y="28.3" font-family="Helvetica" font-size="2.8" text-anchor="middle" fill="#333">time</text>
-  <text x="49.7" y="40.6" font-family="Helvetica" font-size="2.6" text-anchor="middle" fill="#333">dry wet</text>
-  <text x="22.5" y="52.6" font-family="Helvetica" font-size="2.9" text-anchor="middle" fill="#333">bright</text>
-  <text x="49.3" y="64.5" font-family="Helvetica" font-size="2.8" text-anchor="middle" fill="#333">A &#8722; B</text>
-  <text x="22.3" y="76.7" font-family="Helvetica" font-size="2.9" text-anchor="middle" fill="#333">sustain</text>
+  <text x="22.7" y="31.3" font-family="Helvetica" font-size="2.8" text-anchor="middle" fill="#333">time</text>
+  <text x="49.7" y="43.1" font-family="Helvetica" font-size="2.6" text-anchor="middle" fill="#333">dry wet</text>
+  <text x="22.5" y="55.1" font-family="Helvetica" font-size="2.9" text-anchor="middle" fill="#333">bright</text>
+  <text x="49.3" y="67.2" font-family="Helvetica" font-size="2.8" text-anchor="middle" fill="#333">A &#8722; B</text>
+  <text x="22.3" y="76.2" font-family="Helvetica" font-size="2.9" text-anchor="middle" fill="#333">sustain</text>
   <text x="22.2" y="82.5" font-family="Helvetica" font-size="2.2" text-anchor="middle" fill="#333">sep</text>
   <text x="22.2" y="96.3" font-family="Helvetica" font-size="2.2" text-anchor="middle" fill="#333">mux</text>
   <text x="2.9" y="88.6" font-family="Helvetica" font-size="2.2" text-anchor="middle" fill="#333" transform="rotate(-90 2.9 88.6)">in</text>

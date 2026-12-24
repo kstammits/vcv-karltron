@@ -207,9 +207,9 @@ struct TubeWidget : ModuleWidget {
 
 		// micro DotKnobs (the Mixer's), per the headshot: the panel is a
 		// tight squeeze - 35 mm tube + three knobs
-		addParam(createParamCentered<DotKnob>(mm2px(Vec(22.4f, 60.f)), module, Tube::OFF_IN_PARAM));
-		addParam(createParamCentered<DotKnob>(mm2px(Vec(22.4f, 74.f)), module, Tube::OFF_WAVE_PARAM));
-		addParam(createParamCentered<DotKnob>(mm2px(Vec(22.4f, 88.f)), module, Tube::OFF_OUT_PARAM));
+		addParam(createParamCentered<DotKnob>(mm2px(Vec(22.4f, 62.f)), module, Tube::OFF_IN_PARAM));
+		addParam(createParamCentered<DotKnob>(mm2px(Vec(22.4f, 79.f)), module, Tube::OFF_WAVE_PARAM));
+		addParam(createParamCentered<DotKnob>(mm2px(Vec(22.4f, 96.f)), module, Tube::OFF_OUT_PARAM));
 
 		// the feed switch: SW1 ON-ON, up = feedback on
 		LeverSwitch* feed = createParamCentered<LeverSwitch>(mm2px(Vec(6.2f, 27.5f)), module, Tube::FEED_PARAM);
@@ -235,17 +235,17 @@ struct TubeWidget : ModuleWidget {
 		mkGlow(17.9f, 47.5f, 0x4f8cff, Tube::LED_WAVE);
 		mkGlow(15.24f, 34.f, 0x53e07c, Tube::LED_FEED);
 
-		addInput(createInputCentered<PJ301MPort>(mm2px(Vec(7.f, 60.f)), module, Tube::CVIN_INPUT));
-		addInput(createInputCentered<PJ301MPort>(mm2px(Vec(7.f, 74.f)), module, Tube::CVWAVE_INPUT));
-		addInput(createInputCentered<PJ301MPort>(mm2px(Vec(7.f, 88.f)), module, Tube::CVOUT_INPUT));
+		addInput(createInputCentered<PJ301MPort>(mm2px(Vec(7.f, 62.f)), module, Tube::CVIN_INPUT));
+		addInput(createInputCentered<PJ301MPort>(mm2px(Vec(7.f, 79.f)), module, Tube::CVWAVE_INPUT));
+		addInput(createInputCentered<PJ301MPort>(mm2px(Vec(7.f, 96.f)), module, Tube::CVOUT_INPUT));
 
-		addInput(createInputCentered<PJ301MPort>(mm2px(Vec(7.f, 100.f)), module, Tube::IN_INPUT));
-		addOutput(createOutputCentered<PJ301MPort>(mm2px(Vec(22.4f, 100.f)), module, Tube::OUT_OUTPUT));
-
+		addInput(createInputCentered<PJ301MPort>(mm2px(Vec(7.f, 108.f)), module, Tube::IN_INPUT));
+		addOutput(createOutputCentered<PJ301MPort>(mm2px(Vec(22.4f, 108.f)), module, Tube::OUT_OUTPUT));
 		SnailWidget* sn = new SnailWidget();
-		sn->box.pos = mm2px(Vec(9.5f, 117.f));
-		sn->box.size = mm2px(Vec(19.f, 9.5f));
+		sn->box.pos = mm2px(Vec(9.6f, 117.3f));
+		sn->box.size = mm2px(Vec(18.6f, 10.2f));
 		addChild(sn);
+
 	}
 };
 

@@ -15,7 +15,7 @@ HOLE-COLS: 7.5
 
   
   
-  <text x="20.3" y="10" font-family="Arial Rounded MT Bold" font-size="5.5" font-weight="bold" text-anchor="middle" fill="#111">TM2/Seq</text>
+  <text x="20.3" y="10" font-family="Arial Rounded MT Bold" font-size="7" font-weight="bold" text-anchor="middle" fill="#111">TM2/Seq</text>
   <text x="20.3" y="31.5" font-family="Helvetica" font-size="2.4" text-anchor="middle" fill="#333">Prob</text>
   <text x="20.3" y="54.5" font-family="Helvetica" font-size="2.4" text-anchor="middle" fill="#333">Length</text>
   <text x="20.3" y="77.5" font-family="Helvetica" font-size="2.4" text-anchor="middle" fill="#333">Atten</text>

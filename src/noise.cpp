@@ -88,12 +88,12 @@ struct NoiseWidget : ModuleWidget {
 		}
 		// amber LED pulses with the trig, left of the Trig jack per photo
 		addChild(createLightCentered<MediumLight<YellowLight>>(mm2px(Vec(2.9f, 110.f)), module, Noise::LED_TRIG));
+		SnailWidget* sn = new SnailWidget();
+		sn->box.pos = mm2px(Vec(0.86f, 117.3f));
+		sn->box.size = mm2px(Vec(18.6f, 10.2f));
+		addChild(sn);
 
 		// snail brand mark as texture (Rack's SVG renderer ignores <image>)
-		SnailWidget* sn = new SnailWidget();
-		sn->box.pos = mm2px(Vec(0.86f, 116.3f));
-		sn->box.size = mm2px(Vec(18.6f, 10.f));
-		addChild(sn);
 	}
 };
 

@@ -151,11 +151,11 @@ struct SpVcfWidget : ModuleWidget {
 		addOutput(createOutputCentered<PJ301MPort>(mm2px(Vec(9.f, 109.9f)), module, SpVcf::LO_OUTPUT));
 		addOutput(createOutputCentered<PJ301MPort>(mm2px(Vec(20.1f, 109.9f)), module, SpVcf::MED_OUTPUT));
 		addOutput(createOutputCentered<PJ301MPort>(mm2px(Vec(31.3f, 110.f)), module, SpVcf::HI_OUTPUT));
-
 		SnailWidget* sn = new SnailWidget();
-		sn->box.pos = mm2px(Vec(11.f, 117.5f));
-		sn->box.size = mm2px(Vec(18.f, 10.f));
+		sn->box.pos = mm2px(Vec(11.02f, 117.3f));
+		sn->box.size = mm2px(Vec(18.6f, 10.2f));
 		addChild(sn);
+
 	}
 };
 

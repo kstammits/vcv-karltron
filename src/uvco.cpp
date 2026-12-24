@@ -141,12 +141,12 @@ struct UVCOWidget : ModuleWidget {
 		// gold cal trimpot at the board's RV4 hole, left of PW (same widget
 		// and cal mapping as Saws: drag/wheel scales v/oct, dbl-click resets)
 		addParam(createParamCentered<GoldTrimpot>(mm2px(Vec(13.7f, 69.5f)), module, UVCO::TRIM_PARAM));
+		SnailWidget* sn = new SnailWidget();
+		sn->box.pos = mm2px(Vec(11.02f, 117.3f));
+		sn->box.size = mm2px(Vec(18.6f, 10.2f));
+		addChild(sn);
 
 		// snail brand mark as texture (Rack's SVG renderer ignores <image>)
-		SnailWidget* sn = new SnailWidget();
-		sn->box.pos = mm2px(Vec(9.4f, 116.0f));
-		sn->box.size = mm2px(Vec(21.6f, 11.9f));
-		addChild(sn);
 	}
 };
 

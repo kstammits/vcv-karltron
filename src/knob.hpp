@@ -214,10 +214,10 @@ struct GoldTrimpot : ParamWidget {
 	}
 };
 
-// Karl's Boss-style knob (Dual Delay / TM2 / Clock panels): black scalloped
-// skirt (rounded lobes, not straight ribs), brushed concentric metal cap,
-// white pointer on the black skirt at the value angle - all three read off
-// the DD hardware photo (IMG_4849); Karl: "they're Boss style".
+// Karl's Boss-style knob (Dual Delay / TM2 / Clock panels): glossy black
+// scalloped skirt (seven molded lobes, the silhouette itself), spun-metal
+// cap with dense concentric rings, white pointer on the skirt - lobes and
+// pointer turn together as one unit, red off the hardware dd_4849.jpg.
 struct MetalKnob : Knob {
 	MetalKnob() {
 		box.size = mm2px(Vec(16.f, 16.f));
@@ -227,43 +227,73 @@ struct MetalKnob : Knob {
 		if (layer != 1) return;
 		float R = box.size.x / 2.f;
 		Vec c = box.size.div(2.f);
-		// scalloped skirt: main disc plus ten lobe circles flush with the edge
-		float rl = R * 0.24f;
-		nvgBeginPath(args.vg);
-		nvgCircle(args.vg, c.x, c.y, R - rl);
-		for (int i = 0; i < 10; i++) {
-			float a = 2.f * M_PI * i / 10.f;
-			nvgCircle(args.vg, c.x + cosf(a) * (R - rl), c.y + sinf(a) * (R - rl), rl);
-		}
-		nvgFillColor(args.vg, nvgRGBA(0x1b, 0x1b, 0x1b, 255));
+		// one angle for everything: scalloped skirt and pointer turn together
+		float ang = knobAngle(knobNorm(getParamQuantity()));
+		// glossy black scalloped skirt: a shallow polar wave (7 lobes, depth
+		// ~0.12R) read off dd_4849.jpg; union-of-circles lobes read as a
+		// flower, this undulates like the molded hardware (Karl Dec 23)
+		float A = R * 0.08f; // shallower undulation, Karl Dec 23
+		float R0 = R - A;   // lobe tips still touch R
+		auto skirtPath = [&]() {
+			nvgBeginPath(args.vg);
+			for (int i = 0; i < 224; i++) {
+				float phi = 2.f * M_PI * i / 224.f;
+				// pure cosine: the roundest wave; the 0.65 power left
+				// petal-flat tips, Karl wants it rounded off
+				float w = 0.5f + 0.5f * cosf(7.f * (phi - ang + M_PI / 2.f));
+				float r = R0 - A + 2.f * A * w;
+				float px = c.x + cosf(phi) * r;
+				float py = c.y + sinf(phi) * r;
+				if (i == 0) nvgMoveTo(args.vg, px, py);
+				else nvgLineTo(args.vg, px, py);
+			}
+			nvgClosePath(args.vg);
+		};
+		skirtPath();
+		nvgFillColor(args.vg, nvgRGBA(0x10, 0x10, 0x10, 255));
 		nvgFill(args.vg);
-		// brushed cap: ~70% of the skirt (hardware cap ~11 mm on a 16 mm knob)
-		float rc = R * 0.70f;
+		// specular sheen up-left, refilled over the same silhouette path so
+		// it never tints the panel around the lobes
+		skirtPath();
+		// sheen stays screen-fixed on one side: a highlight riding the
+		// rotation is the most unphysical thing there is, looks painted on
+		// (Karl Dec 23)
+		NVGpaint hg = nvgRadialGradient(args.vg, c.x - R * 0.45f, c.y - R * 0.5f, R * 0.1f, R,
+			nvgRGBA(0xff, 0xff, 0xff, 100), nvgRGBA(0xff, 0xff, 0xff, 0));
+		nvgFillPaint(args.vg, hg);
+		nvgFill(args.vg);
+		// edge light around the whole silhouette: glossy plastic catchlight
+		skirtPath();
+		nvgStrokeColor(args.vg, nvgRGBA(0xff, 0xff, 0xff, 55));
+		nvgStrokeWidth(args.vg, 1.2f);
+		nvgStroke(args.vg);
+		// spun-metal cap: dense fine concentric rings (hardware shows ~20+
+		// grooves, not the sparse 8 of the old waxy dome)
+		float rc = R * 0.66f;
 		nvgBeginPath(args.vg);
 		nvgCircle(args.vg, c.x, c.y, rc);
-		NVGpaint g = nvgRadialGradient(args.vg, c.x - rc * 0.35f, c.y - rc * 0.35f, rc * 0.15f, rc,
-			nvgRGBA(0xe2, 0xe6, 0xe9, 255), nvgRGBA(0x8b, 0x90, 0x96, 255));
+		NVGpaint g = nvgRadialGradient(args.vg, c.x - rc * 0.3f, c.y - rc * 0.3f, rc * 0.1f, rc,
+			nvgRGBA(0xec, 0xee, 0xf0, 255), nvgRGBA(0x8f, 0x95, 0x9b, 255));
 		nvgFillPaint(args.vg, g);
 		nvgFill(args.vg);
-		// concentric brush grooves, alternating light/dark
-		for (int k = 1; k < 8; k++) {
+		for (int k = 1; k < 22; k++) {
 			nvgBeginPath(args.vg);
-			nvgCircle(args.vg, c.x, c.y, rc * (float)k / 8.f);
-			nvgStrokeColor(args.vg, (k % 2) ? nvgRGBA(0xa9, 0xae, 0xb3, 150)
-			                                : nvgRGBA(0xf4, 0xf6, 0xf7, 150));
-			nvgStrokeWidth(args.vg, 0.5f);
+			nvgCircle(args.vg, c.x, c.y, rc * (float)k / 22.f);
+			nvgStrokeColor(args.vg, (k % 2) ? nvgRGBA(0x9a, 0xa0, 0xa6, 110)
+			                                : nvgRGBA(0xf6, 0xf8, 0xf9, 110));
+			nvgStrokeWidth(args.vg, 0.4f);
 			nvgStroke(args.vg);
 		}
 		nvgBeginPath(args.vg);
 		nvgCircle(args.vg, c.x, c.y, rc);
-		nvgStrokeColor(args.vg, nvgRGBA(0x60, 0x66, 0x6c, 255));
+		nvgStrokeColor(args.vg, nvgRGBA(0x2a, 0x2a, 0x2a, 255));
 		nvgStrokeWidth(args.vg, 0.8f);
 		nvgStroke(args.vg);
-		// white pointer on the black skirt (hardware puts it there, not on cap)
-		float ang = knobAngle(knobNorm(getParamQuantity()));
+		// white pointer on the black skirt, aligned to a lobe so it never
+		// crosses a valley into the panel
 		nvgBeginPath(args.vg);
-		nvgMoveTo(args.vg, c.x + sinf(ang) * (rc + 0.6f), c.y - cosf(ang) * (rc + 0.6f));
-		nvgLineTo(args.vg, c.x + sinf(ang) * (R - 1.0f), c.y - cosf(ang) * (R - 1.0f));
+		nvgMoveTo(args.vg, c.x + sinf(ang) * (rc + 0.5f), c.y - cosf(ang) * (rc + 0.5f));
+		nvgLineTo(args.vg, c.x + sinf(ang) * (R - 0.8f), c.y - cosf(ang) * (R - 0.8f));
 		nvgStrokeColor(args.vg, nvgRGBA(0xf0, 0xf0, 0xf0, 255));
 		nvgStrokeWidth(args.vg, R * 0.10f);
 		nvgLineCap(args.vg, NVG_ROUND);

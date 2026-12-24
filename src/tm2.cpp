@@ -212,6 +212,10 @@ struct TM2Widget : ModuleWidget {
 	TM2Widget(TM2* module) : ModuleWidget() {
 		setModule(module);
 		setPanel(createPanel(asset::plugin(pluginInstance, "res/tm2.svg")));
+		SnailWidget* sn = new SnailWidget();
+		sn->box.pos = mm2px(Vec(11.02f, 117.3f));
+		sn->box.size = mm2px(Vec(18.6f, 10.2f));
+		addChild(sn);
 
 		const float xs[2] = {11.f, 29.f};
 		const float ys[3] = {22.f, 45.f, 68.f};
@@ -230,10 +234,6 @@ struct TM2Widget : ModuleWidget {
 			addOutput(createOutputCentered<PJ301MPort>(mm2px(Vec(xs[c], 117.f)), module, TM2::OUT_A_OUTPUT + c));
 		}
 
-		SnailWidget* sn = new SnailWidget();
-		sn->box.pos = mm2px(Vec(11.7f, 116.0f));
-		sn->box.size = mm2px(Vec(20.7f, 11.4f));
-		addChild(sn);
 
 		// sneaky feature toggle: unlabeled slide switch laid horizontal on the
 		// bottom screw-hole line; on = the memory screen lights the band under

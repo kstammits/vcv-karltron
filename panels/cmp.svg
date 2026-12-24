@@ -16,20 +16,27 @@ HOLE-COLS: 7.74
   <!-- dual comparator, 6HP, laid out per the karltron.com hardware panel
        (cmp_comp): diagonal 16 mm KarlKnobs (green), then per channel an
        aligned column of A jacks, B jacks, green 5 mm LED, C jacks; the
-       row symbols A / B / = / C centered in the middle column; snail
+       row symbols A / > / B / = / C centered in the middle column; snail
        bottom right, hole bottom left, title top right -->
   <text x="20.09" y="6.2" font-family="Arial Rounded MT Bold" font-size="5.5" font-weight="bold" text-anchor="middle" fill="#111">CMP</text>
   <!-- row symbols, centered between the two jacks of each row -->
-  <text x="15.24" y="53" font-family="Helvetica" font-size="2.8" text-anchor="middle" fill="#333">A</text>
-  <text x="15.24" y="69" font-family="Helvetica" font-size="2.8" text-anchor="middle" fill="#333">B</text>
-  <text x="15.24" y="85" font-family="Helvetica" font-size="2.8" text-anchor="middle" fill="#333">=</text>
-  <text x="15.24" y="101" font-family="Helvetica" font-size="2.8" text-anchor="middle" fill="#333">C</text>
+  <text x="15.24" y="71" font-family="Helvetica" font-size="4.5" text-anchor="middle" fill="#333">A</text>
+  <text x="15.24" y="79" font-family="Helvetica" font-size="4.5" text-anchor="middle" fill="#333">&gt;</text>
+  <text x="15.24" y="87" font-family="Helvetica" font-size="4.5" text-anchor="middle" fill="#333">B</text>
+  <text x="15.24" y="99" font-family="Helvetica" font-size="4.5" text-anchor="middle" fill="#333">=</text>
+  <text x="15.24" y="111" font-family="Helvetica" font-size="4.5" text-anchor="middle" fill="#333">C</text>
+  <!-- knob trails per the hardware print: tick above each knob, thin
+       line below elbowing outboard toward the jack stack -->
+  <line x1="9.5" y1="8.5" x2="9.5" y2="12" stroke="#111" stroke-width="0.35"/>
+  <polyline points="9.5,29.5 7.5,37 7.5,60" fill="none" stroke="#111" stroke-width="0.35"/>
+  <line x1="19.5" y1="31.5" x2="19.5" y2="35" stroke="#111" stroke-width="0.35"/>
+  <polyline points="19.5,52.5 22.3,57 22.3,62" fill="none" stroke="#111" stroke-width="0.35"/>
   <!-- jack rings: A/B inputs metal, C output black ring (house style) -->
-  <circle cx="7.62" cy="52" r="2.6" fill="#c9c9c9"/><circle cx="7.62" cy="52" r="1.5" fill="#1c1c1c"/>
-  <circle cx="7.62" cy="68" r="2.6" fill="#c9c9c9"/><circle cx="7.62" cy="68" r="1.5" fill="#1c1c1c"/>
-  <circle cx="7.62" cy="100" r="3.3" fill="#1c1c1c"/><circle cx="7.62" cy="100" r="2.6" fill="#c9c9c9"/><circle cx="7.62" cy="100" r="1.5" fill="#1c1c1c"/>
-  <circle cx="22.86" cy="52" r="2.6" fill="#c9c9c9"/><circle cx="22.86" cy="52" r="1.5" fill="#1c1c1c"/>
-  <circle cx="22.86" cy="68" r="2.6" fill="#c9c9c9"/><circle cx="22.86" cy="68" r="1.5" fill="#1c1c1c"/>
-  <circle cx="22.86" cy="100" r="3.3" fill="#1c1c1c"/><circle cx="22.86" cy="100" r="2.6" fill="#c9c9c9"/><circle cx="22.86" cy="100" r="1.5" fill="#1c1c1c"/>
+  <circle cx="7.62" cy="70" r="2.6" fill="#c9c9c9"/><circle cx="7.62" cy="70" r="1.5" fill="#1c1c1c"/>
+  <circle cx="7.62" cy="86" r="2.6" fill="#c9c9c9"/><circle cx="7.62" cy="86" r="1.5" fill="#1c1c1c"/>
+  <circle cx="7.62" cy="110" r="3.3" fill="#1c1c1c"/><circle cx="7.62" cy="110" r="2.6" fill="#c9c9c9"/><circle cx="7.62" cy="110" r="1.5" fill="#1c1c1c"/>
+  <circle cx="22.86" cy="70" r="2.6" fill="#c9c9c9"/><circle cx="22.86" cy="70" r="1.5" fill="#1c1c1c"/>
+  <circle cx="22.86" cy="86" r="2.6" fill="#c9c9c9"/><circle cx="22.86" cy="86" r="1.5" fill="#1c1c1c"/>
+  <circle cx="22.86" cy="110" r="3.3" fill="#1c1c1c"/><circle cx="22.86" cy="110" r="2.6" fill="#c9c9c9"/><circle cx="22.86" cy="110" r="1.5" fill="#1c1c1c"/>
   <!-- snail: drawn by SnailWidget at (9.6, 117.3), 18.6 x 10.2 mm -->
 </svg>

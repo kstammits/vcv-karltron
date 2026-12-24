@@ -65,24 +65,27 @@ struct CmpWidget : ModuleWidget {
 		setModule(module);
 		setPanel(createPanel(asset::plugin(pluginInstance, "res/cmp.svg")));
 
-		// green 16 mm KarlKnobs staggered diagonally like the VCA
-		KarlKnob* ka = createParamCentered<KarlKnob>(mm2px(Vec(9.94f, 16.f)), module, Cmp::THR_A_PARAM);
+		// green 16 mm KarlKnobs staggered diagonally per the hw photo
+		// (hw_cmp_panel_grid): centers ~25mm apart, rims clear
+		KarlKnob* ka = createParamCentered<KarlKnob>(mm2px(Vec(9.5f, 21.f)), module, Cmp::THR_A_PARAM);
 		addParam(ka);
 		ka->setCol(KCOL_GREEN);
-		KarlKnob* kb = createParamCentered<KarlKnob>(mm2px(Vec(20.54f, 30.f)), module, Cmp::THR_B_PARAM);
+		KarlKnob* kb = createParamCentered<KarlKnob>(mm2px(Vec(19.5f, 44.f)), module, Cmp::THR_B_PARAM);
 		addParam(kb);
 		kb->setCol(KCOL_GREEN);
 
 		// two channels in aligned columns per the hardware print:
-		// A jacks, B jacks, green 5 mm LEDs, C jacks; row symbols centered
+		// A jacks, B jacks, green LEDs, C jacks stacked tight at the bottom
+		// (hw rows ~70/86/98/110); row symbols A > B = C centered
 		const float xs[2] = {7.62f, 22.86f};
-		const float ys[3] = {52.f, 68.f, 100.f}; // A, B, C rows; LED row at 84
+		const float ys[3] = {70.f, 86.f, 110.f}; // A, B, C rows; LED row at 98
 		const int inA[2] = {Cmp::IN_A_A_INPUT, Cmp::IN_A_B_INPUT};
 		const int inB[2] = {Cmp::IN_B_A_INPUT, Cmp::IN_B_B_INPUT};
 		for (int s = 0; s < 2; s++) {
 			addInput(createInputCentered<PJ301MPort>(mm2px(Vec(xs[s], ys[0])), module, inA[s]));
 			addInput(createInputCentered<PJ301MPort>(mm2px(Vec(xs[s], ys[1])), module, inB[s]));
-			addChild(createLightCentered<MediumLight<GreenLight>>(mm2px(Vec(xs[s], 84.f)), module, Cmp::LED_A + s));
+			// 5mm green domes like the Perk's (LargeLight = the 5mm LED svg)
+			addChild(createLightCentered<LargeLight<GreenLight>>(mm2px(Vec(xs[s], 98.f)), module, Cmp::LED_A + s));
 			addOutput(createOutputCentered<PJ301MPort>(mm2px(Vec(xs[s], ys[2])), module, Cmp::OUT_C_A_OUTPUT + s));
 		}
 		SnailWidget* sn = new SnailWidget();

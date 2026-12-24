@@ -16,6 +16,15 @@ HOLE-COLS: 7.5
   
   <text x="28.5" y="10" font-family="Arial Rounded MT Bold" font-size="7.5" font-weight="bold" text-anchor="middle" fill="#111">uVCO</text>
 
+  <!-- knob range ticks (silkscreen, per hardware photo; hug the rims) -->
+  <line x1="6.64" y1="13.64" x2="4.94" y2="11.94" stroke="#333" stroke-width="0.35"/>
+  <line x1="19.36" y1="13.64" x2="21.06" y2="11.94" stroke="#333" stroke-width="0.35"/>
+  <line x1="22.14" y1="27.64" x2="20.44" y2="25.94" stroke="#333" stroke-width="0.35"/>
+  <line x1="34.86" y1="27.64" x2="36.56" y2="25.94" stroke="#333" stroke-width="0.35"/>
+  <line x1="6.14" y1="43.64" x2="4.44" y2="41.94" stroke="#333" stroke-width="0.35"/>
+  <line x1="18.86" y1="43.64" x2="20.56" y2="41.94" stroke="#333" stroke-width="0.35"/>
+  <line x1="21.64" y1="58.64" x2="19.94" y2="56.94" stroke="#333" stroke-width="0.35"/>
+  <line x1="34.36" y1="58.64" x2="36.06" y2="56.94" stroke="#333" stroke-width="0.35"/>
   <!-- coarse knob: green -->
   <text x="5.2" y="25" font-family="Helvetica" font-size="2.4" text-anchor="end" fill="#333">LFO</text>
   <text x="21.2" y="25" font-family="Helvetica" font-size="2.4" text-anchor="start" fill="#333">UHF</text>

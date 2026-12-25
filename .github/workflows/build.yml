@@ -2,12 +2,14 @@ name: build
 
 # Builds the plugin on GitHub-hosted runners for all three desktop platforms
 # using VCV's official per-platform Rack SDK zips (vcvrack.com/manual/Building).
-# Artifacts: dist/karltron-<version>-<platform>.vcvplugin, downloadable from
-# the Actions run page.
+# - Push to master: build all 3 platforms, artifacts on the run page.
+# - Push a v* tag: same builds, then attach the three packages to a GitHub
+#   Release for that tag (tag must match plugin.json's version).
 
 on:
   push:
     branches: [master]
+    tags: ["v*"]
   workflow_dispatch:
 
 jobs:
@@ -104,3 +106,39 @@ jobs:
           name: karltron-win-x64
           path: dist/*.vcvplugin
           if-no-files-found: error
+
+  # On a v* tag push: collect the three platform packages and attach them
+  # to a GitHub Release for that tag. Guard: the tag must match the
+  # plugin.json version (the VCV library flow depends on that alignment).
+  publish:
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: [build-unix, build-windows]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download all platform packages
+        uses: actions/download-artifact@v4
+        with:
+          pattern: karltron-*
+          merge-multiple: true
+          path: packages
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="$GITHUB_REF_NAME"
+          version="${tag#v}"
+          plugin_version=$(jq -r .version plugin.json)
+          if [ "$version" != "$plugin_version" ]; then
+            echo "::error::tag $tag does not match plugin.json version $plugin_version"
+            exit 1
+          fi
+          ls -la packages
+          gh release create "$tag" packages/*.vcvplugin \
+            --title "karltron $version" \
+            --notes "VCV Rack 2 plugin, version $version. Files: win-x64 (Windows), lin-x64 (Linux), mac-arm64 (macOS Apple Silicon). Source: https://github.com/kstammits/vcv-karltron"

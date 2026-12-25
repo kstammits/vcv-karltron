@@ -13,6 +13,9 @@ struct TrigButton : ParamWidget {
 		box.size = mm2px(Vec(12.f, 12.f));
 	}
 
+	// Momentary: the param tracks the held state (1 while pressed, 0 on
+	// release), so an engine can read it as a manual gate or edge-detect a
+	// one-shot press. Null-guarded like the other widgets here.
 	void onButton(const ButtonEvent& e) override {
 		if (e.button != GLFW_MOUSE_BUTTON_LEFT) return;
 		if (e.action == GLFW_PRESS) {
@@ -21,6 +24,8 @@ struct TrigButton : ParamWidget {
 			if (pq) pq->setValue(1.f);
 		} else if (e.action == GLFW_RELEASE) {
 			pressed = false;
+			ParamQuantity* pq = getParamQuantity();
+			if (pq) pq->setValue(0.f);
 		}
 	}
 

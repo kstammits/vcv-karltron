@@ -7,8 +7,9 @@
 // Karl's switch spec (Dec 22):
 //   - gate:   trigger completes the cycle, holds at full while In is high
 //             (keyboard sustain); In low mid-rise releases from there.
-//             The manual button latches the envelope open: each click toggles
-//             a held gate so it sustains with no gate cable (Karl, Dec 23)
+//             The manual button is a momentary gate: hold it and the
+//             envelope holds open, release and it falls (Karl, Dec 24 -
+//             it was a latch until he asked for a real button)
 //   - mute:   disconnects the In trigger AND the button; LED stays dark
 //   - trig:   rises only while In is high, then immediately falls — a pluck
 //             regardless of gate length (button fires the same pluck)
@@ -26,7 +27,7 @@ struct ADAR : Module {
 		D_PARAM,
 		LEN_PARAM,  // 0 = normal caps, 1 = double-length envelope
 		GATE_PARAM, // 0 = gate, 1 = mute, 2 = trig
-		TRIG_PARAM, // manual button; module clears it after firing
+		TRIG_PARAM, // manual button; param = held state, widget clears on release
 		PARAMS_LEN
 	};
 	enum InputId { GATE_INPUT, INPUTS_LEN };
@@ -37,7 +38,6 @@ struct ADAR : Module {
 	int stage = 0; // 0 idle, 1 rise, 2 fall, 3 hold (gate position)
 	bool trigBtn = false; // button-fired cycle finishes on its own, no gate
 	bool gatePrev = false;
-	bool latch = false;   // gate mode: button latches the envelope open
 	bool btnPrev = false; // button edge detection
 
 	ADAR() {
@@ -57,8 +57,9 @@ struct ADAR : Module {
 
 		bool gateHigh = inputs[GATE_INPUT].getVoltage() > 1.0f;
 		bool edge = gateHigh && !gatePrev;
+		// the param is the held state itself (TrigButton clears it on
+		// release), so nothing to consume - gate mode reads it as a gate
 		bool btn = params[TRIG_PARAM].getValue() > 0.5f;
-		if (btn) params[TRIG_PARAM].setValue(0.f); // consume the press
 		bool btnEdge = btn && !btnPrev;
 		btnPrev = btn;
 		gatePrev = gateHigh;
@@ -66,16 +67,11 @@ struct ADAR : Module {
 		int gsw = (int)std::round(params[GATE_PARAM].getValue());
 		float lenMul = params[LEN_PARAM].getValue() > 0.5f ? 2.0f : 1.0f;
 
-		// gate position: the manual button latches the envelope open - each
-		// click toggles a held gate (Karl: "hold open when I click it in"), so
-		// the envelope sustains at full until the button is clicked again. trig
-		// keeps the button a one-shot pluck; mute disconnects it entirely.
-		if (gsw == 0) {
-			if (btnEdge) latch = !latch;
-		} else {
-			latch = false;
-		}
-		bool held = gateHigh || latch; // In gate OR the latched button
+		// gate position: the manual button is a momentary gate - held, it
+		// holds the envelope open; released, the envelope falls (Karl, Dec 24;
+		// it latched until he asked for a real button). trig keeps the button
+		// a one-shot pluck; mute disconnects it entirely.
+		bool held = gateHigh || (gsw == 0 && btn);
 
 		if (gsw == 1) {
 			// mute: In trigger and button disconnected; envelope and LED dead
@@ -83,9 +79,11 @@ struct ADAR : Module {
 			trigBtn = false;
 			env = 0.0f;
 		} else {
-			if (edge || btn) {
+			// fire: In edge, or the button - level-held in gate position (a
+			// manual gate), one-shot per press in trig position
+			if (edge || (gsw == 0 ? btn : btnEdge)) {
 				stage = 1;
-				trigBtn = gsw != 0 && btn; // trig button pluck rises to full
+				trigBtn = gsw == 2 && btnEdge; // trig pluck completes on its own
 			}
 			if (gsw == 0 && (stage == 0 || stage == 2) && held) {
 				stage = 1; // gate position is level-sensitive: held rises
@@ -102,7 +100,7 @@ struct ADAR : Module {
 				if (env >= 1.0f) {
 					env = 1.0f;
 					if (gsw == 0 && held) {
-						stage = 3; // gate: hold at full while In or latch held
+						stage = 3; // gate: hold at full while In or button held
 						trigBtn = false;
 					} else {
 						stage = 2; // trig + button cycles fall right away
@@ -111,7 +109,7 @@ struct ADAR : Module {
 					stage = 2; // released mid-rise: fall from here
 				}
 			} else if (stage == 3) {
-				if (!held) stage = 2; // In low AND latch off: release
+				if (!held) stage = 2; // In low AND button released: release
 			} else if (stage == 2) {
 				env -= dt / td;
 				if (env <= 0.0f) {

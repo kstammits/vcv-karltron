@@ -1,0 +1,106 @@
+name: build
+
+# Builds the plugin on GitHub-hosted runners for all three desktop platforms
+# using VCV's official per-platform Rack SDK zips (vcvrack.com/manual/Building).
+# Artifacts: dist/karltron-<version>-<platform>.vcvplugin, downloadable from
+# the Actions run page.
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+jobs:
+  build-unix:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            sdk: Rack-SDK-latest-lin-x64.zip
+            platform: lin-x64
+          - os: macos-latest
+            sdk: Rack-SDK-latest-mac-arm64.zip
+            platform: mac-arm64
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install build tools (Linux)
+        if: matrix.platform == 'lin-x64'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            jq zstd unzip curl \
+            libx11-dev libglu1-mesa-dev libxrandr-dev libxinerama-dev \
+            libxcursor-dev libxi-dev zlib1g-dev libasound2-dev \
+            libgtk2.0-dev libgtk-3-dev libjack-jackd2-dev libpulse-dev \
+            pkg-config autoconf libtool cmake git wget
+
+      - name: Install build tools (macOS)
+        if: matrix.platform == 'mac-arm64'
+        run: brew install jq zstd
+
+      - name: Fetch Rack SDK
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/rack-sdk.zip" \
+            "https://vcvrack.com/downloads/${{ matrix.sdk }}"
+          mkdir -p "$RUNNER_TEMP/rack-sdk"
+          unzip -q "$RUNNER_TEMP/rack-sdk.zip" -d "$RUNNER_TEMP/rack-sdk"
+          sdk_dir=$(dirname "$(find "$RUNNER_TEMP/rack-sdk" -name plugin.mk -print -quit)")
+          echo "RACK_DIR=$sdk_dir" >> "$GITHUB_ENV"
+
+      - name: Build plugin
+        run: |
+          make dep
+          make dist
+
+      - name: Upload plugin package
+        uses: actions/upload-artifact@v4
+        with:
+          name: karltron-${{ matrix.platform }}
+          path: dist/*.vcvplugin
+          if-no-files-found: error
+
+  build-windows:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install MSYS2 + build tools
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: MINGW64
+          update: true
+          install: >-
+            git wget make tar unzip zip curl
+            mingw-w64-x86_64-gcc mingw-w64-x86_64-gdb
+            mingw-w64-x86_64-cmake autoconf automake libtool
+            jq python zstd mingw-w64-x86_64-pkgconf
+
+      - name: Fetch Rack SDK
+        run: |
+          tmp=$(cygpath -u "$RUNNER_TEMP")
+          curl -fsSL -o "$tmp/rack-sdk.zip" \
+            "https://vcvrack.com/downloads/Rack-SDK-latest-win-x64.zip"
+          mkdir -p "$tmp/rack-sdk"
+          unzip -q "$tmp/rack-sdk.zip" -d "$tmp/rack-sdk"
+          sdk_dir=$(dirname "$(find "$tmp/rack-sdk" -name plugin.mk -print -quit)")
+          echo "RACK_DIR=$sdk_dir" >> "$GITHUB_ENV"
+
+      - name: Build plugin
+        run: |
+          make dep
+          make dist
+
+      - name: Upload plugin package
+        uses: actions/upload-artifact@v4
+        with:
+          name: karltron-win-x64
+          path: dist/*.vcvplugin
+          if-no-files-found: error

@@ -1,13 +1,12 @@
 // karltron Crimps — logic / invert / rectify / min-max / noise / S&H utility,
 // 4HP (karltron.com/crimps)
-// Hardware: from-scratch rewrite of Mutable Instruments Kinks (cc-by-sa,
-// Karl's boards), identical featureset sans LEDs. Behavior per the Kinks
-// reference (Audible Instruments VCV): sign input -> invert / half-rectify /
-// full-rectify; logic A+B -> max / min (and/or for logic signals); Gaussian
-// noise source; sample & hold with its own trigger (unpatched S&H input
-// normalizes to the noise).
-// Panel per mgm_crimps render: light panel, SIGN / LOGIC / S&H sections,
-// two jack columns, glyphs for the waveforms, snail bottom.
+// Hardware: from-scratch rewrite of Mutable Instruments Kinks (cc-by-sa),
+// identical featureset sans LEDs. Behavior per the Kinks reference (Audible
+// Instruments VCV): sign input -> invert / half-rectify / full-rectify;
+// logic A+B -> max / min (and/or for logic signals); Gaussian noise source;
+// sample & hold with its own trigger (unpatched S&H input normalizes to the
+// noise). Panel: light panel, SIGN / LOGIC / S&H sections, two jack columns,
+// glyphs for the waveforms, snail bottom.
 #include "plugin.hpp"
 #include "snail.hpp"
 #include <cmath>

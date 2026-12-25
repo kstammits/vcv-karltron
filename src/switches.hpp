@@ -120,8 +120,8 @@ struct NormSwitch : ParamWidget {
 	}
 };
 
-// Karl's Saws2 slide switch: small vertical slider, squarish thumb in a
-// short track. Hardware cutout is only ~2.1x the toggle body tall (Karl),
+// Saws2 slide switch: small vertical slider, squarish thumb in a
+// short track. Hardware cutout is only ~2.1x the toggle body tall,
 // so the track is 7.1 mm over a 3.6 mm thumb; silver house palette because
 // near-black was hard to read on the cream panel. Up = engaged, matching the
 // panel's "+" mark; click toggles and the thumb springs between detents.

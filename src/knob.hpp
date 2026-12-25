@@ -231,8 +231,8 @@ struct MetalKnob : Knob {
 		float ang = knobAngle(knobNorm(getParamQuantity()));
 		// glossy black scalloped skirt: a shallow polar wave (7 lobes, depth
 		// ~0.12R) read off dd_4849.jpg; union-of-circles lobes read as a
-		// flower, this undulates like the molded hardware (Karl Dec 23)
-		float A = R * 0.08f; // shallower undulation, Karl Dec 23
+		// flower, this undulates like the molded hardware
+		float A = R * 0.08f; // shallower undulation
 		float R0 = R - A;   // lobe tips still touch R
 		auto skirtPath = [&]() {
 			nvgBeginPath(args.vg);
@@ -257,7 +257,6 @@ struct MetalKnob : Knob {
 		skirtPath();
 		// sheen stays screen-fixed on one side: a highlight riding the
 		// rotation is the most unphysical thing there is, looks painted on
-		// (Karl Dec 23)
 		NVGpaint hg = nvgRadialGradient(args.vg, c.x - R * 0.45f, c.y - R * 0.5f, R * 0.1f, R,
 			nvgRGBA(0xff, 0xff, 0xff, 100), nvgRGBA(0xff, 0xff, 0xff, 0));
 		nvgFillPaint(args.vg, hg);

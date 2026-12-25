@@ -4,21 +4,19 @@
 // marks, a red/green LED per channel showing output polarity, and a small
 // slide switch at the bottom of each fader that moves the bottom of its
 // range from -3 V (bipolar) to 0 V (unipolar, "extra precision"). This is
-// the 2-channel panel version (8 HP, Karl Dec 24: wider fader caps, range
-// switches laid horizontal and labeled - / + - left bipolar, right unipolar,
-// LED brightness follows the level, standard snail) - instantiate
-// three copies for the full six-channel board.
+// the 2-channel panel version (8 HP): wider fader caps, range switches laid
+// horizontal and labeled - / + (left bipolar, right unipolar), LED brightness
+// follows the level, standard snail - instantiate three copies for the full
+// six-channel board.
 #include "plugin.hpp"
 #include "switches.hpp"
 #include "snail.hpp"
 #include "led.hpp"
 
 // Panel geometry constants (mm), shared by the panel art and the widget:
-// slot runs y 32..106 (74 mm - Karl Dec 24: taller, using the panel space
-// the removed "out"/"2ch" prints freed), cap 12 mm tall, so 62 mm of
-// travel. Cap is
-// 12 mm wide on the 8HP panel (Karl Dec 24: wider knobs there); the widget
-// box is 13 mm wide so the cap never overflows its hit area.
+// slot runs y 32..106 (74 mm tall, using the space the removed "out"/"2ch"
+// prints freed), cap 12 mm tall x 12 mm wide, so 62 mm of travel; the
+// widget box is 13 mm wide so the cap never overflows its hit area.
 static const float DCCF_SLOT_TOP = 32.f;
 static const float DCCF_SLOT_H = 74.f;
 static const float DCCF_CAP_H = 12.f;
@@ -160,7 +158,7 @@ struct Dccf : Module {
 			bool uni = params[MODE1_PARAM + c].getValue() > 0.5f;
 			float v = uni ? f * 3.f : f * 6.f - 3.f;
 			outputs[OUT1 + c].setVoltage(v);
-			// polarity LED: gradual (Karl Dec 24) - the lit half brightens
+			// polarity LED: gradual - the lit half brightens
 			// with |level|: green above 0, red below, dark at 0
 			bool neg = v < -0.001f;
 			float mag = std::min(1.f, std::fabs(v) / 3.f);
@@ -180,13 +178,13 @@ struct Dccf : Module {
 struct DccfWidget : ModuleWidget {
 	DccfWidget(Dccf* module) {
 		setModule(module);
-		// DCCF keeps its purple panel in both themes (Karl, Dec 24): a plain
+		// DCCF keeps its purple panel in both themes: a plain
 		// light-only panel with no dark twin, so the dark-panels toggle never
 		// grays the purple board.
 		setPanel(createPanel<app::SvgPanel>(
 			asset::plugin(pluginInstance, "res/dccf.svg")));
 
-		// range switches laid horizontal (Karl Dec 24): thumb left = 0
+		// range switches laid horizontal: thumb left = 0
 		// (unipolar 0..+3 V), thumb right = + (bipolar -3..+3 V); 9x6 mm
 		// box centered on the switch spot, same pattern as the TM2 toggle
 		SlideSwitch* s1 = createParam<SlideSwitch>(mm2px(Vec(10.16f, 111.1f)), module, Dccf::MODE1_PARAM);
@@ -202,9 +200,8 @@ struct DccfWidget : ModuleWidget {
 
 		// faders: createParam wires module + paramId - a bare `new` left the
 		// param quantity null, every handler bailed on its null-guard, and
-		// the cap sat frozen at center (Karl's "wouldn't move at all", Dec
-		// 24). Box 13 mm wide x slot height, centered on the slot; cap jumps to the finger,
-		// drag is 1:1, scroll fine, double-click center.
+		// the cap sat frozen at center. Box 13 mm wide x slot height,
+		// centered on the slot.
 		KarlFader* f1 = createParam<KarlFader>(mm2px(Vec(10.16f, DCCF_SLOT_TOP + DCCF_SLOT_H / 2.f)), module, Dccf::FADER1_PARAM);
 		f1->box.size = mm2px(Vec(DCCF_BOX_W, DCCF_SLOT_H));
 		f1->box.pos = f1->box.pos.minus(f1->box.size.div(2.f));
@@ -232,7 +229,7 @@ struct DccfWidget : ModuleWidget {
 		led2->box.pos = mm2px(Vec(30.48f, 27.3f)).minus(led2->box.size.div(2));
 		addChild(led2);
 
-		// snail bottom center, standard size (Karl Dec 24: a bit larger),
+		// snail bottom center, standard size (a bit larger),
 		// white ink on the purple board
 		SnailWidget* sn = new SnailWidget();
 		sn->white = true;

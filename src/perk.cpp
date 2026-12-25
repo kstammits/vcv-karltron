@@ -66,12 +66,10 @@ struct Perk : Module {
 		tau *= std::pow(2.f, std::min(std::max(inputs[DECV_INPUT].getVoltage(), -4.f), 4.f) * 0.33f);
 		env *= std::expf(-dt / std::max(tau, 1e-4f));
 
-		// the level jack is a BYO envelope: patched in it REPLACES the
-		// internal envelope for the whole voice (depth + VCA + LED), never
-		// adds to it - a held level opens the sound and stays open (Karl:
-		// max(env, level) kept re-triggering the internal EG over it).
-		// Scaled x1.5 (Karl: x2 was too hot): full open at 3.33 V, a held
-		// 5 V still runs into overdrive like the hardware.
+		// BYO envelope REPLACES the internal one, never adds: the old
+		// max(env, level) kept re-triggering the internal EG over it.
+		// Scaled x1.5 (x2 was too hot): full open at 3.33 V, a held 5 V
+		// still runs into overdrive like the hardware.
 		bool byo = inputs[LEVEL_INPUT].isConnected();
 		float lvl = std::min(std::max(inputs[LEVEL_INPUT].getVoltage() * 1.5f, 0.f), 10.f);
 		float envUse = byo ? lvl : env;
@@ -84,10 +82,10 @@ struct Perk : Module {
 		fc = std::min(std::max(fc, 10.f), sr * 0.45f);
 		float g = std::tan(M_PI * fc / sr);
 		// q is the SVF damping (Q = 1/q), so the knob must LOWER it. The old
-		// mapping raised it with the knob - resonance went backwards (Karl:
-		// low clean, high muddled). Now q falls with the knob: Q ~ 0.7 at
-		// zero (clean, near-Butterworth). Cubic term so the top end keeps
-		// falling past Q~20: full = Q ~ 40, real self-oscillation (Karl).
+		// mapping raised it with the knob - resonance went backwards. Now q
+		// falls with the knob: Q ~ 0.7 at zero (clean, near-Butterworth).
+		// Cubic term so the top end keeps falling past Q~20: full = Q ~ 40,
+		// real self-oscillation.
 		float reso = params[RESO_PARAM].getValue();
 		float q = 1.5f / (1.f + reso * reso * reso * 60.f);
 

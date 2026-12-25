@@ -2,15 +2,14 @@
 // (karltron.com/xorbell)
 // Hardware: 4070 XOR + 40106 inverters. Five drone oscillators, deliberately
 // offset by five v/oct trimmers ("keeping them offset allows for the
-// dissonant metallic drone"). Karl: the key to the tone is that the five
-// trimmers do NOT default to 1.0 - each osc gets its own scale - so every
-// default here is off-nominal and unique. Under two output circuits. Green
-// knobs = primary tune per side; white knobs = attenuverters for the cv jack
-// per side; each circuit also works as a logic XOR for rhythm when driven.
-// Panel per the hardware photo / module-view video.
+// dissonant metallic drone"). The key to the tone: the five trimmers do NOT
+// default to 1.0 - each osc gets its own scale - so every default here is
+// off-nominal and unique. Under two output circuits. Green knobs = primary
+// tune per side; white knobs = attenuverters for the cv jack per side; each
+// circuit also works as a logic XOR for rhythm when driven.
 // Digital render: five square drones (side A tune = 2 oscs, side B tune =
-// 3) in a cascaded XOR tree with normals (Karl): in A normals to osc1^osc2,
-// in A2 to osc3, out A is their parity and normals up to in B, in B2 to
+// 3) in a cascaded XOR tree with normals: in A normals to osc1^osc2, in A2
+// to osc3, out A is their parity and normals up to in B, in B2 to
 // osc4^osc5, so out B is the five-osc parity - the cacophony. A plugged
 // cable breaks its jack's normal; over 0.5 V counts as high.
 #include "plugin.hpp"

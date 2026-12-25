@@ -1,15 +1,13 @@
 // karltron AD/AR — 555-style envelope generator (karltron.com/ad-ar)
-// Hardware (photo IMG_4847 + ModularGrid render + Karl's corrections):
-// 4HP; green manual button on top; red LED under it; 3-position gate/mute/trig
-// switch (center = mute); A knob (green) and D knob (red); envelope-length
-// switch (left = normal caps, right = double length, thin envelope symbols);
+// Hardware: 4HP; green manual button on top; red LED under it; 3-position
+// gate/mute/trig switch (center = mute); A knob (green) and D knob (red);
+// envelope-length switch (left = normal caps, right = double length);
 // In (gate) jack; Out + and Out - jacks; snail bottom.
-// Karl's switch spec (Dec 22):
+// Switch behavior:
 //   - gate:   trigger completes the cycle, holds at full while In is high
 //             (keyboard sustain); In low mid-rise releases from there.
 //             The manual button is a momentary gate: hold it and the
-//             envelope holds open, release and it falls (Karl, Dec 24 -
-//             it was a latch until he asked for a real button)
+//             envelope holds open, release and it falls.
 //   - mute:   disconnects the In trigger AND the button; LED stays dark
 //   - trig:   rises only while In is high, then immediately falls — a pluck
 //             regardless of gate length (button fires the same pluck)
@@ -68,9 +66,8 @@ struct ADAR : Module {
 		float lenMul = params[LEN_PARAM].getValue() > 0.5f ? 2.0f : 1.0f;
 
 		// gate position: the manual button is a momentary gate - held, it
-		// holds the envelope open; released, the envelope falls (Karl, Dec 24;
-		// it latched until he asked for a real button). trig keeps the button
-		// a one-shot pluck; mute disconnects it entirely.
+		// holds the envelope open; released, the envelope falls. trig keeps
+		// the button a one-shot pluck; mute disconnects it entirely.
 		bool held = gateHigh || (gsw == 0 && btn);
 
 		if (gsw == 1) {
@@ -146,9 +143,8 @@ struct ADARWidget : ModuleWidget {
 		// gate / mute / trig switch, top row
 		addParam(createParamCentered<LeverSwitch>(mm2px(Vec(10.16f, 41.f)), module, ADAR::GATE_PARAM));
 
-		// A (green) and D (red) knobs, per his panel photo.
-		// Centers 59.5/78.5: lower half lifted 2.5mm as a block (Dec 23
-		// reflow so the - jack clears the snail like the hw photo); art
+		// A (green) and D (red) knobs. Centers 59.5/78.5: lower half
+		// lifted 2.5mm as a block so the - jack clears the snail; art
 		// keeps the approved offsets — 0/+ scales at 68/87 below each
 		// knob, A/D letters at 55.5/74.5 upper-left, clear of the rim.
 		KarlKnob* a = createParamCentered<KarlKnob>(mm2px(Vec(10.16f, 59.5f)), module, ADAR::A_PARAM);

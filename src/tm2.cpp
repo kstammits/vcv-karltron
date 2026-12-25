@@ -136,13 +136,13 @@ struct TM2 : Module {
 // scalar mm -> px (mm2px only takes a Vec)
 static float MM(float v) { return mm2px(Vec(v, v)).x; }
 
-// Sneaky memory screen (Karl): a tiny pixel display in the empty band under
-// the Length knobs, lit by the unlabeled horizontal slide switch on the
-// bottom screw-hole line. Both channels get a band
-// of 32 bar-graph pixels (one per step): the value the step latches - turing:
-// the channel's own mem cell, pattern: the script note at (base + step).
-// Phosphor green, current step lit white. Draw-only: no onButton, clicks fall
-// through to whatever is underneath.
+// Sneaky memory screen: a tiny pixel display in the empty band under the
+// Length knobs, lit by the unlabeled horizontal slide switch on the bottom
+// screw-hole line. Both channels get a band of 32 bar-graph pixels (one per
+// step): the value the step latches - turing: the channel's own mem cell,
+// pattern: the script note at (base + step). Phosphor green, current step
+// lit white. Draw-only: no onButton, clicks fall through to whatever is
+// underneath.
 struct Tm2Screen : TransparentWidget {
 	TM2* m = nullptr;
 

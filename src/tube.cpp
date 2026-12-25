@@ -7,14 +7,12 @@
 // fully mute, baseline for an envelope, or blast it. SW1 (ON-ON) feeds the
 // output back through a diode censor into the input - phase-canceling and
 // quiet at many settings, glitchy self-resonance in the sweet spots.
-// Five LEDs under the panel light the tube (BOM D1-D5), per Karl: drawn
-// as wide glow halos that illuminate the tube rather than showing a lens
-// dot. The reds pulse with the in/out cv levels and the blue with the
-// wave, all dark at negative voltage; amber is always on; green follows
-// the feedback-path audio when feed is on. Corners: in cv lower left, out
-// cv upper right, wave lower right, amber upper left. Panel per the
-// hardware headshot + the night-mode photo: micro DotKnobs (Mixer's),
-// vertical tube window, snail.
+// Five LEDs under the panel light the tube (BOM D1-D5), drawn as wide glow
+// halos that illuminate the tube rather than showing a lens dot. The reds
+// pulse with the in/out cv levels and the blue with the wave, all dark at
+// negative voltage; amber is always on; green follows the feedback-path
+// audio when feed is on. Corners: in cv lower left, out cv upper right,
+// wave lower right, amber upper left.
 // Digital render: strong exponential VCAs 2^(v/2) (unity at 0 V, 32x at
 // 10 V, 1/64 at -12 V = "completely muted"); the wave knob + cv add
 // -12..+12 to the ancillary grid - north (~0 V) is the clean VCA, other
@@ -22,7 +20,7 @@
 // slams the output to the opposite rail when the swing would go near the
 // negative rail - harsh square notch in the wave peak; diode censor
 // (tanh clamp ~0.65 V) + 8 kHz one-pole, inverted and fed back at the
-// input node so it cancels and re-enters the tube (Karl).
+// input node so it cancels and re-enters the tube.
 #include "plugin.hpp"
 #include "knob.hpp"
 #include "snail.hpp"
@@ -61,12 +59,12 @@ struct Tube : Module {
 		configLight(LED_FEED);
 	}
 
-	// Strong exponential VCA law (3906 + LM13700), Karl: "the in and out
-	// knobs run 'strong' vcas so the level is widely controlled". Positive
-	// side 2^(v/2): unity at 0 V, ~32x at 10 V. Negative side 2^v (1 V/oct,
+	// Strong exponential VCA law (3906 + LM13700): the in and out knobs
+	// run "strong" VCAs so the level is widely controlled. Positive side
+	// 2^(v/2): unity at 0 V, ~32x at 10 V. Negative side 2^v (1 V/oct,
 	// the classic rate): full CCW (-12 V) lands at ~1/4096 = -72 dB, truly
-	// closed - Karl: at 2^(v/2) the -36 dB floor still leaked through.
-	// "Set low a clean VCA, set high smash it" (karltron.com/tube).
+	// closed - at 2^(v/2) the -36 dB floor still leaked through. "Set low
+	// a clean VCA, set high smash it" (karltron.com/tube).
 	static float vcaG(float v) {
 		v = std::min(std::max(v, -12.f), 10.f);
 		return std::pow(2.f, v < 0.f ? v : 0.5f * v);
@@ -89,13 +87,12 @@ struct Tube : Module {
 		wob *= std::expf(-dt / 1.7f);
 		wob = std::min(std::max(wob, -0.8f), 0.8f);
 
-		// feed switch routes the output back into the input (Karl), summed
-		// at the input node before the input VCA so the in-cv knob still
-		// holds the loop gain; diode censor (~±0.65 V) then an 8 kHz
-		// one-pole, inverted (Karl) so it cancels against the input and
-		// the result runs back through the tube on its own - literally
-		// feeding the output to the input: cancellation plus a second
-		// dose of the shaping.
+		// feed switch routes the output back into the input, summed at the
+		// input node before the input VCA so the in-cv knob still holds the
+		// loop gain; diode censor (~±0.65 V) then an 8 kHz one-pole,
+		// inverted so it cancels against the input and the result runs back
+		// through the tube on its own - literally feeding the output to the
+		// input: cancellation plus a second dose of the shaping.
 		float xin = inputs[IN_INPUT].getVoltage();
 		if (fbOn) {
 			float d = std::tanhf(outputs[OUT_OUTPUT].getVoltage() / 0.65f) * 0.65f;
@@ -108,10 +105,10 @@ struct Tube : Module {
 		float x = xin * vcaG(cvin);
 
 		// wave = the grid voltage on the tube's ancillary grid (knob + cv
-		// jack summed, -12..+12). Karl: north (~0 V) is the clean VCA; the
-		// wave amount drives the signal toward the rails so it runs into
-		// the nonlinearities - hard-clip at +9 and the phase-inversion
-		// notch at -7.
+		// jack summed, -12..+12). North (~0 V) is the clean VCA; the wave
+		// amount drives the signal toward the rails so it runs into the
+		// nonlinearities - hard-clip at +9 and the phase-inversion notch
+		// at -7.
 		float g = std::min(std::max(cwv, -12.f), 12.f);
 		float d = std::fabsf(g) / 12.f;
 		float bend = g / 12.f;
@@ -121,12 +118,12 @@ struct Tube : Module {
 		float drive = 1.f + 3.f * d;
 		float xi = x * drive * (1.f + bend * 0.4f * (x > 0.f ? 1.f : -1.f)) + wob * d;
 
-		// TL072 phase inversion (Karl): the amp stays linear and clean
-		// until the swing would go near the negative rail, then it flips
-		// over - the output slams to the opposite rail, a harsh square
-		// notch in the wave peak, until the signal comes back inside the
-		// rail (small hysteresis so it doesn't chatter). Positive peaks
-		// just hard-clip at the rail.
+		// TL072 phase inversion: the amp stays linear and clean until the
+		// swing would go near the negative rail, then it flips over - the
+		// output slams to the opposite rail, a harsh square notch in the
+		// wave peak, until the signal comes back inside the rail (small
+		// hysteresis so it doesn't chatter). Positive peaks just hard-clip
+		// at the rail.
 		const float TRIP = -7.f, HOLD = -6.f, RAIL = 9.f;
 		float y;
 		if (inv) {

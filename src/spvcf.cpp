@@ -117,10 +117,6 @@ struct SpVcf : Module {
 		float inMed = inputs[IN_MED_INPUT].getVoltage() * d;
 		float inHi = inputs[IN_HI_INPUT].getVoltage() * d;
 
-		// Three matched cores, one per input jack, so each jack's signal
-		// comes out of Med as its own filter type (karltron.com/spvcf:
-		// "one output for three inputs"). Resonance feeds back into each
-		// core's bandpass lane, Steiner-style; self-oscillates at the top.
 		// (The old single-core lane sum was hp + bp + lp, which for a Low
 		// in reduced to (1-q)*bp -- a full null at q=1, mid-res-knob.)
 		float hp3 = laneHi.step(inHi, g, q);

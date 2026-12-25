@@ -1,13 +1,13 @@
 // Karltron bicolor polarity LED, drawn by hand - the one place the LED look
 // lives. Rack's LightWidget color overlay did not tint from the engine
-// lights in testing (Dec 23 - disks stayed amber), so this reads the
-// module's two light halves directly. Off = dark disk; lit = colored lens
-// whose alpha and halo scale with brightness. Include after plugin.hpp
-// (relies on its using-directives for rack names).
+// lights in testing (disks stayed amber), so this reads the module's two
+// light halves directly. Off = dark disk; lit = colored lens whose alpha
+// and halo scale with brightness. Include after plugin.hpp (relies on its
+// using-directives for rack names).
 #pragma once
 #include <widget/Widget.hpp>
 
-// internal option for the channel LED pair (Karl, Dec 23): the house default
+// internal option for the channel LED pair: the house default
 // is green = positive / red = negative; YELLOW_BLUE is the alternate pair
 // (yellow = positive / blue = negative) for a future dark edition. Flip the
 // one line below to switch.

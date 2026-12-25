@@ -1,14 +1,26 @@
-# Karltron VCV Rack Plugin
+# Karltron for VCV Rack
 
-Karltron Eurorack modules ported to a [VCV Rack 2](https://vcvrack.com/Rack) plugin.
-Hardware originals, build guides and BOMs live at [karltron.com](https://karltron.com)
-(module pages, e.g. [karltron.com/spvcf/](https://karltron.com/spvcf/)); the plugin's
-`pluginUrl` points there too so Rack's plugin browser shows the site.
+Karltron Eurorack modules as a [VCV Rack 2](https://vcvrack.com/Rack) plugin —
+18 modules ported from the hardware. The hardware originals, build guides and
+BOMs live at [karltron.com](https://karltron.com).
 
-Authored by Karl and Qwen4. Licensed GPL-3.0-or-later
-(see [`LICENSE.txt`](LICENSE.txt)).
+## Install
 
-## Modules (17)
+1. Download the plugin package for your platform from
+   [`dist/`](dist/) — the filename includes the version, e.g.
+   `karltron-2.1.44-mac-arm64.vcvplugin`.
+2. In VCV Rack, choose **Library → Install Plugin from File…** and pick the
+   downloaded file.
+3. Restart Rack when prompted. The karltron modules appear in the browser.
+
+Alternatively, drop the `.vcvplugin` file into Rack's user plugins folder
+(**Help → Open user folder**) and restart Rack — it unpacks the file on
+launch. Leave the file intact; Rack extracts it itself.
+
+The package is platform-specific. The only build today is macOS (Apple
+Silicon); Windows and Linux packages are not published yet.
+
+## Modules (18)
 
 | Module | Type | | Module | Type |
 |---|---|---|---|---|
@@ -22,39 +34,23 @@ Authored by Karl and Qwen4. Licensed GPL-3.0-or-later
 | Noise | noise | | Clock | clock |
 | Tube | waveshaper | | DCCF | cv offset |
 
-## Build and install
+## Build from source
 
-Building needs the VCV Rack plugin SDK at `RACK_DIR` (Makefile default
-`../sdk`) plus clang and make (Xcode CLT on macOS). This workspace keeps
-the SDK (2.6.6) one level up; a fresh clone must point `RACK_DIR` at its
-own SDK.
-
-```sh
-make dist        # builds plugin.dylib + tarball in dist/
-```
-
-`make install` only copies the tarball; to actually install it:
+Requires the [VCV Rack plugin SDK](https://vcvrack.com/manual/PluginDevelopmentTutorial)
+(2.6.6) and a C/C++ toolchain — Xcode command line tools on macOS. Point
+`RACK_DIR` at the SDK (this workspace keeps it one level up at `../sdk`).
 
 ```sh
-rm -rf "$HOME/Library/Application Support/Rack2/plugins-mac-arm64/karltron"
-make install
-cd "$HOME/Library/Application Support/Rack2/plugins-mac-arm64"
-tar --zstd -xf karltron-2.1.35-mac-arm64.vcvplugin
+bash build.sh    # builds, packages dist/karltron-<version>-<platform>.vcvplugin,
+                 # and copies it into your local Rack plugins folder
 ```
 
-After editing any header: `touch src/*.cpp` before rebuilding.
-Smoke test: `Rack -t 1` (append `END` to `~/Library/Application Support/Rack2/log.txt` first or it hangs; it only writes new PNGs, so `rm` the target screenshot to recapture).
+`make dist` builds the package only. Restart Rack after installing to load
+the new build.
 
-## Panel conventions
+## License
 
-- House print: `#111` title, `#333` labels on `#f2f0ea`; labels size 2.8, jack labels +6.8 below the jack.
-- Mount holes: run `python3 panels/make-holes.py` (default col `[7.74]`), then `sh panels/make-res.sh` to bake `res/`.
-- Knobs: 16 mm KarlKnobs (KCOL_BLUE), centralized in `src/knob.hpp`; on 6HP panels they stagger diagonally saws-style.
-- Slide switches: up = first option (default), down = second.
-- Panel truth: hardware photos / KiCad boards / karltron.com module pages win over renders when they disagree.
+GPL-3.0-or-later — see [LICENSE.txt](LICENSE.txt). Author: Karl Stamm.
 
-## Repo notes
-
-- `plugin.json` needs a module entry or Rack refuses the whole plugin; the Makefile globs `src/*.cpp`.
-- Plugin version is 2.1.35 (2.x tracks Rack 2, per Karl); bump the patch digit during development (2.1.36, ...).
-- Build artifacts (`build/`, `dist/`, `plugin.dylib`) are gitignored.
+The code and documentation were developed with LLM assistance (Qwen4);
+copyright is held by Karl Stamm.

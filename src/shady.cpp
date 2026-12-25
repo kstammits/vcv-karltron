@@ -5,10 +5,10 @@
 // unconnected inputs normalize to the internal +5 V reference; each channel
 // is an attenuator or an attenuverter (slide switch); the outputs are
 // daisy-chained - a channel whose out is unpatched keeps summing into the
-// next output, so adjacent groups mix. Each channel has a polarity LED pair
-// (Karl, Dec 23): green for a positive running mix, red for negative.
-// Panel per mgm_shady render: light theme, knobs right of a switch column,
-// bowtie/triangle mode glyphs, 1/2/3 labels over the LEDs, snail bottom.
+// next output, so adjacent groups mix. Each channel has a polarity LED pair:
+// green for a positive running mix, red for negative.
+// Panel: knobs right of a switch column, bowtie/triangle mode glyphs, 1/2/3
+// labels over the LEDs, snail bottom.
 #include "plugin.hpp"
 #include "knob.hpp"
 #include "snail.hpp"
@@ -31,7 +31,7 @@ struct Shady : Module {
 		config(PARAMS_LEN, INPUTS_LEN, OUTPUTS_LEN, LIGHTS_LEN);
 		for (int c = 0; c < 3; c++) {
 			// range suffix ("-1 to 1" / "0 to 1") is appended in the widget's
-			// step() from the mode switch; "balance" dropped (Karl, Dec 23)
+			// step() from the mode switch; "balance" dropped
 			configParam(GAIN1_PARAM + c, 0.f, 1.f, 0.5f, "Gain");
 			configSwitch(MODE1_PARAM + c, 0.f, 1.f, 1.f, "Mode (attenuator/attenuverter)");
 			configInput(IN1_INPUT + c, "In (normal +5 V)");
@@ -99,14 +99,13 @@ struct ShadyWidget : ModuleWidget {
 	}
 
 	// gain tooltip reports the range the knob actually sweeps in the current
-	// mode: attenuverter -1..1, attenuator 0..1 (Karl, Dec 23)
+	// mode: attenuverter -1..1, attenuator 0..1
 	float lastMode[3] = { -1.f, -1.f, -1.f };
 
 	void step() override {
 		// Step the widget tree first: ThemedSvgPanel swaps light/dark in its
 		// own step(), and overriding step() here without the base call used
-		// to starve it, leaving Shady stuck on whatever theme it loaded with
-		// (Karl, Dec 24).
+		// to starve it, leaving Shady stuck on whatever theme it loaded with.
 		Widget::step();
 		// -t capture and browser previews build widgets with a null module
 		if (!module) return;

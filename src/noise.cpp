@@ -6,10 +6,7 @@
 // thresholds noise into a random gate on a log-density scale: 0 = off
 // (threshold above the source's peak), 1 = the densest; an amber LED
 // pulses with it. Trig is a plain comparator level (high while the
-// source is above the threshold). The source is the two-sample
-// (triangular) noise lightly smoothed by a 100 Hz one-pole - white-noise
-// grain, softer at the bottom - closer to the analog module's normal-
-// distribution noise.
+// source is above the threshold).
 #include "plugin.hpp"
 #include "knob.hpp"
 #include "snail.hpp"

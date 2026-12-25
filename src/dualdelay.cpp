@@ -1,22 +1,20 @@
 // karltron Dual Delay — 12HP, two PT2399-style digital delays (karltron.com/dual-delay)
 // Hardware: analog controls + PT2399 chips, opamp crossfaders for dry/wet and
 // A-B pan; LEDs per delay clip the runaway feedback (self-oscillation at high
-// sustain is part of the character). Time law measured by Karl: ~40 ms CCW,
-// ~440 ms noon, ~1200 ms CW.
-// Panel per the hardware photo (IMG_4849): 2x3 knob grid (time/bright/sustain
-// per ch) + dry-wet and A-B crossfader knobs on the right; in / sep-switch /
-// in-B jacks on one row, out A / out B on the row below, mix at the right.
-// Hardware has five jacks; the dry/wet knob blends per channel onto the A and
-// B output jacks (no separate sum jack, matching the panel).
+// sustain is part of the character). Time law measured on the hardware:
+// ~40 ms CCW, ~440 ms noon, ~1200 ms CW.
+// Panel: 2x3 knob grid (time/bright/sustain per ch) + dry-wet and A-B
+// crossfader knobs on the right; in / sep-switch / in-B jacks on one row,
+// out A / out B below, mix at the right. Five jacks; the dry/wet knob blends
+// per channel onto the A and B output jacks (no separate sum jack).
 // The clip LED sits IN SERIES with the feedback path: its ~2.7 V forward drop
-// clips the positive swing and the reverse side clips early, so mad runaway
-// feedback gets the hardware's asymmetric squash (tone "color" set by Vf).
-// Below the knee the feedback is untouched; at high sustain the knob range
-// walks straight into it.
-// Volume chain (Karl): the passive input mux loses level to the unpatched
-// jack and the PT2399 headroom is a fraction of Eurorack's swing; the digital
-// render fixes both - dry unity, chip domain 0.5 in / 2.0 out make-up, lossy
-// mux average instead of a hot sum.
+// clips the positive swing and the reverse side clips early, so runaway
+// feedback gets the hardware's asymmetric squash. Below the knee the feedback
+// is untouched; at high sustain the knob range walks straight into it.
+// Volume chain: the passive input mux loses level to the unpatched jack and
+// the PT2399 headroom is a fraction of Eurorack's swing; the digital render
+// fixes both - dry unity, chip domain 0.5 in / 2.0 out make-up, lossy mux
+// average instead of a hot sum.
 // sep switch: vertical bat, sep up / mux down (value 0 = mux, inputs summed;
 // 1 = sep, each input feeds its own delay).
 #include "plugin.hpp"
@@ -26,13 +24,12 @@
 #include <vector>
 #include <cmath>
 
-// LED-in-series feedback clip (Karl): the LED only bites near the chip's
+// LED-in-series feedback clip: the LED only bites near the chip's
 // headroom (runaway territory), never at playing level. Above a knee it
 // COMPRESSES (slope < 1), asymmetric per hardware: forward knee at the
 // Vf-limited top, reverse side a touch earlier. Knees sit ABOVE the loop's
 // peak swing (~2.4 V at full sustain + hot input): knees inside the swing
-// lock the loop into a limit-cycle buzz - laser noises, no repeats (2.6.17).
-// (2.6.14 fixed the earlier reverse knee at -1 V with slope > 1.)
+// lock the loop into a limit-cycle buzz - laser noises, no repeats.
 static float ledFb(float v) {
 	const float p = 2.6f, n = -2.4f; // chip-domain knees (HEAD = 0.5 of +-5 V)
 	if (v > p) return p + std::tanh((v - p) * 0.35f) * 0.9f;
@@ -120,13 +117,8 @@ struct DualDelay : Module {
 		float in = inputs[IN_INPUT].getVoltage();
 		float inb = inputs[INB_INPUT].getVoltage();
 		bool sep = params[SEP_SWITCH].getValue() > 0.5f;
-		// hardware volume chain (Karl): passive mux loses level to the
-		// unpatched jack, and the PT2399 only takes a fraction of Eurorack's
-		// swing (scaled down in, back up out). Digital render fixes both:
-		// the chip lives in its headroom domain (HEAD in, MAKEUP out), and
-		// the mux sum is a lossy average, not a hot +.
 		// In mux mode the mux precedes the dry tap too: both stacks take dry
-		// from the same mix, so the A and B outs match (Karl).
+		// from the same mix, so the A and B outs match.
 		const float MUX = 0.7f, HEAD = 0.5f, MAKEUP = 2.0f;
 		float mix = in + inb;
 		float srcA = sep ? in : mix * MUX; // dry and feed taps share the source

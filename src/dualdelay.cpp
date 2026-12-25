@@ -179,7 +179,7 @@ struct DualDelay : Module {
 struct DualDelayWidget : ModuleWidget {
 	DualDelayWidget(DualDelay* module) : ModuleWidget() {
 		setModule(module);
-		setPanel(createPanel(asset::plugin(pluginInstance, "res/dualdelay.svg")));
+		setPanel(createKarltronPanel("dualdelay"));
 
 		// knob grid per the hardware photo (IMG_4849): left = A col 9.2,
 		// middle = B col 33.1, rows 17 / 42.5 / 67.5; right column 50.2 carries

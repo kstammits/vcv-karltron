@@ -79,7 +79,7 @@ struct Vca : Module {
 struct VcaWidget : ModuleWidget {
 	VcaWidget(Vca* module) : ModuleWidget() {
 		setModule(module);
-		setPanel(createPanel(asset::plugin(pluginInstance, "res/vca.svg")));
+		setPanel(createKarltronPanel("vca"));
 
 		// blue 16 mm KarlKnobs staggered diagonally per the hardware panel
 		// (hw_vca.jpeg: centers 9.7/18 and 20.3/38); the curve toggles and
@@ -108,12 +108,11 @@ struct VcaWidget : ModuleWidget {
 			}
 			addOutput(createOutputCentered<PJ301MPort>(mm2px(Vec(xs[s], ys[3])), module, Vca::OUT_A_OUTPUT + s));
 		}
+		// snail brand mark as texture (Rack's SVG renderer ignores <image>)
 		SnailWidget* sn = new SnailWidget();
 		sn->box.pos = mm2px(Vec(9.6f, 117.3f));
 		sn->box.size = mm2px(Vec(18.6f, 10.2f));
 		addChild(sn);
-
-		// snail brand mark as texture (Rack's SVG renderer ignores <image>)
 	}
 };
 

@@ -20,7 +20,7 @@ Authored by Karl and Qwen4. Licensed GPL-3.0-or-later
 | Shady | dual VCO | | Crimps | dual LFO |
 | VCA | dual VCA | | CMP | comparator |
 | Noise | noise | | Clock | clock |
-| Tube | waveshaper | | | |
+| Tube | waveshaper | | DCCF | cv offset |
 
 ## Build and install
 

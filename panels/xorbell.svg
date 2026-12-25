@@ -13,7 +13,7 @@ HOLE-COLS: 7.74
   <path fill="#1c1c1c" fill-opacity="0.55" d="M8.94 1.4 L6.54 1.4 A1.6 1.6 0 0 0 6.54 4.6 L8.94 4.6 A1.6 1.6 0 0 0 8.94 1.4 ZM8.94 123.9 L6.54 123.9 A1.6 1.6 0 0 0 6.54 127.1 L8.94 127.1 A1.6 1.6 0 0 0 8.94 123.9 Z"/>
   <!-- MOUNT-HOLES:END -->
 
-  
+  <text x="26.3" y="7.3" font-family="Arial Rounded MT Bold" font-size="6.2" font-weight="bold" text-anchor="middle" fill="#111">XORBell</text>
   <!-- measured from mg_xorbell.jpg: knobs (12.5,17)/(28.2,31.6)/(13,47.1)/(28.1,62.5);
        gold trims (28.2,20.2)/(12.8,30.3)/(12.7,35.7)/(12.8,60.9)/(12.9,67.2);
        jacks 8: in/cv/in top, in/cv/in mid, out/out bottom with black rings;
@@ -21,7 +21,6 @@ HOLE-COLS: 7.74
   <!-- mount holes top/bottom left, stadium per the 2.6.17 pass -->
   
   
-  <text x="26.3" y="7.3" font-family="Arial Rounded MT Bold" font-size="6.2" font-weight="bold" text-anchor="middle" fill="#111">XORBell</text>
   <!-- knob range ticks (silkscreen, per hardware photo) -->
   <line x1="6.14" y1="10.64" x2="4.44" y2="8.94" stroke="#333" stroke-width="0.35"/><line x1="18.86" y1="10.64" x2="20.56" y2="8.94" stroke="#333" stroke-width="0.35"/>
   <line x1="21.84" y1="25.24" x2="20.14" y2="23.54" stroke="#333" stroke-width="0.35"/><line x1="34.56" y1="25.24" x2="36.26" y2="23.54" stroke="#333" stroke-width="0.35"/>

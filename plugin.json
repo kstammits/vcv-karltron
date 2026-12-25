@@ -1,7 +1,7 @@
 {
   "slug": "karltron",
   "name": "karltron",
-  "version": "2.1.35",
+  "version": "2.1.43",
   "license": "GPL-3.0-or-later",
   "brand": "karltron",
   "author": "Karl Stamm",
@@ -158,6 +158,15 @@
         "VCA",
         "Distortion",
         "Waveshaper"
+      ]
+    },
+    {
+      "slug": "dccf",
+      "name": "DCCF",
+      "description": "2-channel DC CV offset: tall fader per channel, \u00b13 V bipolar (left, -) or 0/+3 V unipolar (right, +) via the horizontal range switch, red/green polarity LED that brightens with the level, white mid-travel hash; three copies make the six-channel board",
+      "tags": [
+        "Utility",
+        "CV"
       ]
     }
   ]

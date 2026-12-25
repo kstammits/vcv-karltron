@@ -13,6 +13,7 @@ HOLE-COLS: 7.74
   <path fill="#1c1c1c" fill-opacity="0.55" d="M8.94 1.4 L6.54 1.4 A1.6 1.6 0 0 0 6.54 4.6 L8.94 4.6 A1.6 1.6 0 0 0 8.94 1.4 ZM8.94 123.9 L6.54 123.9 A1.6 1.6 0 0 0 6.54 127.1 L8.94 127.1 A1.6 1.6 0 0 0 8.94 123.9 Z"/>
   <!-- MOUNT-HOLES:END -->
 
+  <text x="20.3" y="6.3" font-family="Arial Rounded MT Bold" font-size="6" font-weight="bold" text-anchor="middle" fill="#111">Shady</text>
   <!-- light theme, standard house print (Karl, Dec 23): off-white like the
        Saws/Mixer panels, #111 title / #333 labels. Mount holes drawn, not
        punched: house top stadium stack, round bottom (same as Crimps/Saws). -->
@@ -25,7 +26,6 @@ HOLE-COLS: 7.74
        jacks x 5.2/24.3 rows 79.5/93.5/107.5, snail bottom right -->
   <!-- title size/position per hardware photo (karltron.com/shady): cap ~4.5mm
        high on the panel, centered over the knob column, right of top hole -->
-  <text x="20.3" y="6.3" font-family="Arial Rounded MT Bold" font-size="6.0" font-weight="bold" text-anchor="middle" fill="#111">Shady</text>
   <!-- mode marks per channel, hugging the switch track, shapes per the
        hardware panel photo (karltron.com/shady): top = filled bowtie split
        by a rising diagonal (bipolar ramp, attenuverter); bottom = filled
@@ -36,7 +36,4 @@ HOLE-COLS: 7.74
   <!-- channel numbers CENTERED above each LED, cap ~3.6mm (font 5.0) per the
        hardware panel photo; LEDs are polarity meters: green = positive
        mix, red = negative -->
-  <text x="15" y="75.8" font-family="Arial Rounded MT Bold" font-size="5" font-weight="bold" text-anchor="middle" fill="#333">1</text>
-  <text x="15" y="89.8" font-family="Arial Rounded MT Bold" font-size="5" font-weight="bold" text-anchor="middle" fill="#333">2</text>
-  <text x="15" y="103.8" font-family="Arial Rounded MT Bold" font-size="5" font-weight="bold" text-anchor="middle" fill="#333">3</text>
 </svg>

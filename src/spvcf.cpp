@@ -16,7 +16,37 @@
 #include "knob.hpp"
 #include "snail.hpp"
 #include <cmath>
+#include <cstdlib>
 #include <algorithm>
+
+// exponential cutoff law: 25 Hz CCW -> 6.4 kHz CW; shared by the engine
+// below and the CutoffQuantity readout above
+static float cutoffHz(float p) {
+	return 25.f * std::pow(256.f, p);
+}
+
+// Cutoff readout in Hz: the knob sweeps 25 Hz..6.4 kHz on the law above,
+// so hover/drag shows the frequency ("1.0 kHz") instead of the raw 0-1
+// knob value, which read as a meaningless "x0.50". Typed Hz parses back.
+struct CutoffQuantity : engine::ParamQuantity {
+	std::string getDisplayValueString() override {
+		float hz = cutoffHz(getValue());
+		char buf[32];
+		if (hz >= 1000.f) snprintf(buf, sizeof(buf), "%.1f kHz", hz / 1000.f);
+		else if (hz >= 10.f) snprintf(buf, sizeof(buf), "%.0f Hz", hz);
+		else snprintf(buf, sizeof(buf), "%.1f Hz", hz);
+		return buf;
+	}
+
+	void setDisplayValueString(std::string s) override {
+		float hz = std::strtof(s.c_str(), nullptr);
+		if (hz <= 0.f) return;
+		if (s.find("k") != std::string::npos) hz *= 1000.f;
+		// invert 25 * 256^p = hz; log2(256) = 8
+		float p = std::log2(hz / 25.f) / 8.f;
+		setValue(std::max(0.f, std::min(1.f, p)));
+	}
+};
 
 struct SpVcf : Module {
 	enum ParamId {
@@ -29,30 +59,39 @@ struct SpVcf : Module {
 	};
 	enum OutputId { LO_OUTPUT, MED_OUTPUT, HI_OUTPUT, OUTPUTS_LEN };
 
-	float bp1 = 0.f, lp1 = 0.f, bp2 = 0.f, lp2 = 0.f, bp3 = 0.f, lp3 = 0.f;
 	float loA = 0.f, loB = 0.f;
+
+	// One state-variable lane (hp/bp/lp integrators, clamped to +/-10 V);
+	// step() returns the highpass term, which Med's sum needs
+	struct Lane {
+		float bp = 0.f, lp = 0.f;
+		float step(float in, float g, float q) {
+			float hp = in - lp - q * bp;
+			bp += g * hp;
+			lp += g * bp;
+			bp = std::min(std::max(bp, -10.f), 10.f);
+			lp = std::min(std::max(lp, -10.f), 10.f);
+			return hp;
+		}
+	};
+	Lane laneLo, laneMed, laneHi;
 
 	SpVcf() {
 		config(PARAMS_LEN, INPUTS_LEN, OUTPUTS_LEN);
-		configParam<TrimQuantity>(CUTOFF_PARAM, 0.f, 1.f, 0.5f, "Cutoff (exponential; V/oct tracked by the trimpot)");
-		configParam(FM_PARAM, -1.f, 1.f, 0.2f, "FM attenuverter for the FM jack (bipolar)");
-		configParam(RES_PARAM, 0.f, 1.f, 0.f, "Resonance (back into the bandpass lane; self-oscillates at the top)");
-		configParam(DRIVE_PARAM, 0.f, 1.f, 0.5f, "Drive (the input VCAs into the three lanes)");
+		configParam<CutoffQuantity>(CUTOFF_PARAM, 0.f, 1.f, 0.5f, "Cutoff (V/oct tracked)");
+		configParam(FM_PARAM, -1.f, 1.f, 0.2f, "FM attenuverter");
+		configParam(RES_PARAM, 0.f, 1.f, 0.f, "Resonance (self-osc at top)");
+		configParam(DRIVE_PARAM, 0.f, 1.f, 0.5f, "Drive");
 		configParam<TrimQuantity>(TRIM_PARAM, 0.9f, 1.1f, 1.0f, "V/oct tracking cal trim");
 		configInput(IN_LO_INPUT, "Low in (lowpass mode)");
 		configInput(IN_MED_INPUT, "Med in (bandpass mode)");
 		configInput(IN_HI_INPUT, "High in (highpass mode)");
 		configInput(VO_INPUT, "V/oct");
-		configInput(FM_INPUT, "FM (through the attenuverter)");
+		configInput(FM_INPUT, "FM");
 		configInput(RES_INPUT, "Resonance CV");
-		configOutput(LO_OUTPUT, "Low out (simple lowpass of Med, corner at cutoff)");
-		configOutput(MED_OUTPUT, "Med out (clean audio path; Low in = lowpass, Med in = bandpass, High in = highpass)");
-		configOutput(HI_OUTPUT, "High out (simple highpass of Med, corner at cutoff)");
-	}
-
-	// exponential cutoff law: 25 Hz CCW -> 6.4 kHz CW
-	static float cutoffHz(float p) {
-		return 25.f * std::pow(256.f, p);
+		configOutput(LO_OUTPUT, "Low out (lowpass of Med)");
+		configOutput(MED_OUTPUT, "Med out (LP/BP/HP by in)");
+		configOutput(HI_OUTPUT, "High out (highpass of Med)");
 	}
 
 	void process(const ProcessArgs& args) override {
@@ -84,28 +123,14 @@ struct SpVcf : Module {
 		// core's bandpass lane, Steiner-style; self-oscillates at the top.
 		// (The old single-core lane sum was hp + bp + lp, which for a Low
 		// in reduced to (1-q)*bp -- a full null at q=1, mid-res-knob.)
-		float hp1 = inLo - lp1 - q * bp1;
-		bp1 += g * hp1;
-		lp1 += g * bp1;
-		bp1 = std::min(std::max(bp1, -10.f), 10.f);
-		lp1 = std::min(std::max(lp1, -10.f), 10.f);
-
-		float hp2 = inMed - lp2 - q * bp2;
-		bp2 += g * hp2;
-		lp2 += g * bp2;
-		bp2 = std::min(std::max(bp2, -10.f), 10.f);
-		lp2 = std::min(std::max(lp2, -10.f), 10.f);
-
-		float hp3 = inHi - lp3 - q * bp3;
-		bp3 += g * hp3;
-		lp3 += g * bp3;
-		bp3 = std::min(std::max(bp3, -10.f), 10.f);
-		lp3 = std::min(std::max(lp3, -10.f), 10.f);
+		float hp3 = laneHi.step(inHi, g, q);
+		laneLo.step(inLo, g, q);
+		laneMed.step(inMed, g, q);
 
 		// Med = the clean audio path: the matched lane of each jack summed
 		// (lp of Low in, bp of Med in, hp of High in), soft-clipped at
 		// unity gain so it stays clean until the drive knob pushes it
-		float med = std::tanh((lp1 + bp2 + hp3) / 4.5f) * 4.5f;
+		float med = std::tanh((laneLo.lp + laneMed.bp + hp3) / 4.5f) * 4.5f;
 		outputs[MED_OUTPUT].setVoltage(med);
 		// Lo/Hi are simple two-pole filters of Med, corner at the cutoff
 		// knob: Lo keeps the low end, Hi keeps the high end, 12 dB/oct.
@@ -123,7 +148,7 @@ struct SpVcf : Module {
 struct SpVcfWidget : ModuleWidget {
 	SpVcfWidget(SpVcf* module) : ModuleWidget() {
 		setModule(module);
-		setPanel(createPanel(asset::plugin(pluginInstance, "res/spvcf.svg")));
+		setPanel(createKarltronPanel("spvcf"));
 
 		// positions measured from mg_spvcf.jpg; KarlKnob colors per the
 		// photo markers: green cutoff, white FM, pink res, orange drive

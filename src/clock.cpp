@@ -139,7 +139,7 @@ struct Clock : Module {
 struct ClockWidget : ModuleWidget {
 	ClockWidget(Clock* module) : ModuleWidget() {
 		setModule(module);
-		setPanel(createPanel(asset::plugin(pluginInstance, "res/clock.svg")));
+		setPanel(createKarltronPanel("clock"));
 
 		// staggered metal-top knobs, the hardware's silver-capped pair
 		addParam(createParamCentered<MetalKnob>(mm2px(Vec(10.5f, 40.f)), module, Clock::COARSE_PARAM));

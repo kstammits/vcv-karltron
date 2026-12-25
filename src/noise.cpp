@@ -65,7 +65,7 @@ struct Noise : Module {
 	Noise() {
 		config(PARAMS_LEN, INPUTS_LEN, OUTPUTS_LEN, LIGHTS_LEN);
 		configParam(COLOR_PARAM, 0.f, 1.f, 0.5f, "Color (crossfades red and blue)");
-		configParam(TRIG_PARAM, 0.f, 1.f, 0.f, "Trig density (log scale; 0 = off, 1 = densest gate)");
+		configParam(TRIG_PARAM, 0.f, 1.f, 0.f, "Trig density (0 = off)");
 		configOutput(OUT_WHITE_OUTPUT, "White noise out");
 		configOutput(OUT_RED_OUTPUT, "Red noise out (159 Hz lowpass)");
 		configOutput(OUT_BLUE_OUTPUT, "Blue noise out (159 Hz highpass)");
@@ -113,7 +113,7 @@ struct Noise : Module {
 struct NoiseWidget : ModuleWidget {
 	NoiseWidget(Noise* module) : ModuleWidget() {
 		setModule(module);
-		setPanel(createPanel(asset::plugin(pluginInstance, "res/noise.svg")));
+		setPanel(createKarltronPanel("noise"));
 
 		// one column per the hardware panel: color knob (yellow cap in the
 		// photo, the house KarlKnob default), then the 0/+ trigger knob
@@ -129,12 +129,11 @@ struct NoiseWidget : ModuleWidget {
 		}
 		// amber LED pulses with the trig, left of the Trig jack per photo
 		addChild(createLightCentered<MediumLight<YellowLight>>(mm2px(Vec(5.44f, 110.f)), module, Noise::LED_TRIG));
+		// snail brand mark as texture (Rack's SVG renderer ignores <image>)
 		SnailWidget* sn = new SnailWidget();
 		sn->box.pos = mm2px(Vec(0.86f, 117.3f));
 		sn->box.size = mm2px(Vec(18.6f, 10.2f));
 		addChild(sn);
-
-		// snail brand mark as texture (Rack's SVG renderer ignores <image>)
 	}
 };
 

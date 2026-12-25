@@ -68,11 +68,11 @@ struct TM2 : Module {
 
 	TM2() {
 		config(PARAMS_LEN, INPUTS_LEN, OUTPUTS_LEN, LIGHTS_LEN);
-		configParam(PROB_A, 0.f, 1.f, 0.f, "Probability of change (0 = repeat, 1 = 50% random)");
+		configParam(PROB_A, 0.f, 1.f, 0.f, "Probability of change");
 		configParam<LenQuantity>(LEN_A, 0.f, 1.f, 0.25f, "Sequence length", " steps");
 		configParam(ATT_A, 0.f, 1.f, 1.f, "Output attenuation");
 		configSwitch(MODE_A, 0.f, 1.f, 0.f, "Mode (turing / pattern)");
-		configParam(PROB_B, 0.f, 1.f, 0.f, "Probability of change (0 = repeat, 1 = 50% random)");
+		configParam(PROB_B, 0.f, 1.f, 0.f, "Probability of change");
 		configParam<LenQuantity>(LEN_B, 0.f, 1.f, 0.25f, "Sequence length", " steps");
 		configParam(ATT_B, 0.f, 1.f, 1.f, "Output attenuation");
 		configSwitch(MODE_B, 0.f, 1.f, 0.f, "Mode (turing / pattern)");
@@ -211,7 +211,10 @@ struct Tm2Screen : TransparentWidget {
 struct TM2Widget : ModuleWidget {
 	TM2Widget(TM2* module) : ModuleWidget() {
 		setModule(module);
-		setPanel(createPanel(asset::plugin(pluginInstance, "res/tm2.svg")));
+		setPanel(createKarltronPanel("tm2"));
+		// snail is board print under the widgets: drawn in draw() (the layer-0
+		// pass) so the panel paints first and every widget - jacknut included -
+		// lands on top, the way the hardware stacks print under the jacknut
 		SnailWidget* sn = new SnailWidget();
 		sn->box.pos = mm2px(Vec(11.02f, 117.3f));
 		sn->box.size = mm2px(Vec(18.6f, 10.2f));

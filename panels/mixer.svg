@@ -13,9 +13,6 @@ HOLE-COLS: 7.5
   <path fill="#1c1c1c" fill-opacity="0.55" d="M8.7 1.4 L6.3 1.4 A1.6 1.6 0 0 0 6.3 4.6 L8.7 4.6 A1.6 1.6 0 0 0 8.7 1.4 ZM8.7 123.9 L6.3 123.9 A1.6 1.6 0 0 0 6.3 127.1 L8.7 127.1 A1.6 1.6 0 0 0 8.7 123.9 Z"/>
   <!-- MOUNT-HOLES:END -->
 
-  
-  
-  
   <text x="19" y="10" font-family="Arial Rounded MT Bold" font-size="7.5" font-weight="bold" text-anchor="middle" fill="#111">Mixer</text>
   <line x1="4" y1="100" x2="26.5" y2="100" stroke="#111" stroke-width="0.8"/>
 <circle cx="7.5" cy="22" r="2.3" fill="#c9c9c9"/><circle cx="7.5" cy="22" r="1.5" fill="#1c1c1c"/><circle cx="7.5" cy="44" r="2.3" fill="#c9c9c9"/><circle cx="7.5" cy="44" r="1.5" fill="#1c1c1c"/><circle cx="7.5" cy="66" r="2.3" fill="#c9c9c9"/><circle cx="7.5" cy="66" r="1.5" fill="#1c1c1c"/><circle cx="7.5" cy="88" r="2.3" fill="#c9c9c9"/><circle cx="7.5" cy="88" r="1.5" fill="#1c1c1c"/><circle cx="7.5" cy="112" r="2.3" fill="#c9c9c9"/><circle cx="7.5" cy="112" r="1.5" fill="#1c1c1c"/>

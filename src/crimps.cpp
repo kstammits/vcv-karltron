@@ -63,7 +63,7 @@ struct Crimps : Module {
 struct CrimpsWidget : ModuleWidget {
 	CrimpsWidget(Crimps* module) : ModuleWidget() {
 		setModule(module);
-		setPanel(createPanel(asset::plugin(pluginInstance, "res/crimps.svg")));
+		setPanel(createKarltronPanel("crimps"));
 
 		// two jack columns (x 4.95 / 14.9, measured from the mgm_crimps mm
 		// grid); rows: sign in/out 23.5, rect out 36.5, logic in 58,

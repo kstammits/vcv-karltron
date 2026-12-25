@@ -133,7 +133,8 @@ struct ADAR : Module {
 struct ADARWidget : ModuleWidget {
 	ADARWidget(ADAR* module) : ModuleWidget() {
 		setModule(module);
-		setPanel(createPanel(asset::plugin(pluginInstance, "res/adar.svg")));
+		setPanel(createKarltronPanel("adar"));
+		// snail brand mark, bottom (texture widget; Rack SVG ignores <image>)
 		SnailWidget* sn = new SnailWidget();
 		sn->box.pos = mm2px(Vec(0.86f, 117.3f));
 		sn->box.size = mm2px(Vec(18.6f, 10.2f));
@@ -173,8 +174,6 @@ struct ADARWidget : ModuleWidget {
 		addInput(createInputCentered<PJ301MPort>(mm2px(Vec(10.16f, 97.f)), module, ADAR::GATE_INPUT));
 		addOutput(createOutputCentered<PJ301MPort>(mm2px(Vec(10.16f, 105.f)), module, ADAR::POS_OUTPUT));
 		addOutput(createOutputCentered<PJ301MPort>(mm2px(Vec(10.16f, 113.f)), module, ADAR::NEG_OUTPUT));
-
-		// snail brand mark, bottom (texture widget; Rack SVG ignores <image>)
 	}
 };
 

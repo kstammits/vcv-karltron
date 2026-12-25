@@ -74,7 +74,7 @@ struct Mult : Module {
 struct MultWidget : ModuleWidget {
 	MultWidget(Mult* module) : ModuleWidget() {
 		setModule(module);
-		setPanel(createPanel(asset::plugin(pluginInstance, "res/mult.svg")));
+		setPanel(createKarltronPanel("mult"));
 
 		// jack layout: 3 sets of 2x2, cols at x=6.4 / x=13.92, rows y=23..108
 		// (spread wider after title/snail removal left the bottom third empty)

@@ -13,11 +13,11 @@ HOLE-COLS: 7.5
   <path fill="#1c1c1c" fill-opacity="0.55" d="M8.7 1.4 L6.3 1.4 A1.6 1.6 0 0 0 6.3 4.6 L8.7 4.6 A1.6 1.6 0 0 0 8.7 1.4 ZM8.7 123.9 L6.3 123.9 A1.6 1.6 0 0 0 6.3 127.1 L8.7 127.1 A1.6 1.6 0 0 0 8.7 123.9 Z"/>
   <!-- MOUNT-HOLES:END -->
 
+  <text x="10.16" y="11.5" font-family="Arial Rounded MT Bold" font-size="5.5" font-weight="bold" text-anchor="middle" fill="#111">Noise</text>
   <!-- white-noise generator, 4HP, laid out per the karltron.com hardware
        panel (IMG_5430): one column - color knob (Red/blue legend), trigger
        knob (0/+ legend), then White/Red/Blue/Color/Trig jacks with the
        names rotated beside them, amber LED left of Trig, snail bottom -->
-  <text x="10.16" y="11.5" font-family="Arial Rounded MT Bold" font-size="5.5" font-weight="bold" text-anchor="middle" fill="#111">Noise</text>
   <!-- knob legends -->
   <text x="5.0" y="31.5" font-family="Helvetica" font-size="2.8" text-anchor="middle" fill="#333">Red</text>
   <text x="15.3" y="31.5" font-family="Helvetica" font-size="2.8" text-anchor="middle" fill="#333">blue</text>

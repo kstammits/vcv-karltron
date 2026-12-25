@@ -32,11 +32,11 @@ struct Xorbell : Module {
 
 	Xorbell() {
 		config(PARAMS_LEN, INPUTS_LEN, OUTPUTS_LEN);
-		configParam(TUNE_A, 0.f, 1.f, 0.5f, "Primary tune, side A (exponential drone base)");
-		configParam(TUNE_B, 0.f, 1.f, 0.5f, "Primary tune, side B (exponential drone base)");
+		configParam(TUNE_A, 0.f, 1.f, 0.5f, "Primary tune A");
+		configParam(TUNE_B, 0.f, 1.f, 0.5f, "Primary tune B");
 		// default +0.2 (Karl): 0 nulls the CV jacks entirely, no action
-		configParam(ATTV_A, -1.f, 1.f, 0.2f, "CV attenuverter, side A (bipolar)");
-		configParam(ATTV_B, -1.f, 1.f, 0.2f, "CV attenuverter, side B (bipolar)");
+		configParam(ATTV_A, -1.f, 1.f, 0.2f, "CV attenuverter A");
+		configParam(ATTV_B, -1.f, 1.f, 0.2f, "CV attenuverter B");
 		configParam<TrimQuantity>(TRIM1, 0.9f, 1.1f, 0.95f, "Osc 1 v/oct cal trim (offset = dissonance)");
 		configParam<TrimQuantity>(TRIM2, 0.9f, 1.1f, 0.98f, "Osc 2 v/oct cal trim (offset = dissonance)");
 		configParam<TrimQuantity>(TRIM3, 0.9f, 1.1f, 1.05f, "Osc 3 v/oct cal trim (offset = dissonance)");
@@ -95,7 +95,7 @@ struct Xorbell : Module {
 struct XorbellWidget : ModuleWidget {
 	XorbellWidget(Xorbell* module) : ModuleWidget() {
 		setModule(module);
-		setPanel(createPanel(asset::plugin(pluginInstance, "res/xorbell.svg")));
+		setPanel(createKarltronPanel("xorbell"));
 
 		// positions measured from mg_xorbell.jpg; KarlKnob colors per the
 		// photo markers: green tunes, white attenuverters

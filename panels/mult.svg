@@ -13,9 +13,6 @@ HOLE-COLS: 7.5
   <path fill="#1c1c1c" fill-opacity="0.55" d="M8.7 1.4 L6.3 1.4 A1.6 1.6 0 0 0 6.3 4.6 L8.7 4.6 A1.6 1.6 0 0 0 8.7 1.4 ZM8.7 123.9 L6.3 123.9 A1.6 1.6 0 0 0 6.3 127.1 L8.7 127.1 A1.6 1.6 0 0 0 8.7 123.9 Z"/>
   <!-- MOUNT-HOLES:END -->
 
-  
-
-
   <!-- set 1 jacks -->
   <g>
     <circle cx="5.7" cy="23" r="2.3" fill="#c9c9c9"/><circle cx="5.7" cy="23" r="1.5" fill="#1c1c1c"/>
@@ -57,6 +54,4 @@ HOLE-COLS: 7.5
   <!-- no snail widget (removed earlier; bottom stays empty) -->
 
   <!-- mount holes -->
-  
-  
 </svg>

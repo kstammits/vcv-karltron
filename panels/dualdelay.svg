@@ -13,6 +13,7 @@ HOLE-COLS: 7.4, 53.3
   <path fill="#1c1c1c" fill-opacity="0.55" d="M8.6 1.4 L6.2 1.4 A1.6 1.6 0 0 0 6.2 4.6 L8.6 4.6 A1.6 1.6 0 0 0 8.6 1.4 ZM54.5 1.4 L52.1 1.4 A1.6 1.6 0 0 0 52.1 4.6 L54.5 4.6 A1.6 1.6 0 0 0 54.5 1.4 ZM8.6 123.9 L6.2 123.9 A1.6 1.6 0 0 0 6.2 127.1 L8.6 127.1 A1.6 1.6 0 0 0 8.6 123.9 ZM54.5 123.9 L52.1 123.9 A1.6 1.6 0 0 0 52.1 127.1 L54.5 127.1 A1.6 1.6 0 0 0 54.5 123.9 Z"/>
   <!-- MOUNT-HOLES:END -->
 
+  <text x="30.8" y="6.9" font-family="Arial Rounded MT Bold" font-size="7" font-weight="bold" text-anchor="middle" fill="#111">Dual Delay</text>
   <!-- per-class hatching per dd_4849.jpg: time = diagonals; bright/sustain
        = fan (vertical + diagonals + sides); dry wet / A-B = circle + marks -->
   <line x1="2.84" y1="10.64" x2="1.14" y2="8.94" stroke="#333" stroke-width="0.25"/>
@@ -50,7 +51,6 @@ HOLE-COLS: 7.4, 53.3
        rows 14/40/68, right col 50.2 rows 27.5/51.8; jack row 1 at 88.7
        (in / sep-mux bat / in-B), out row 109.4, mix 49.6/99.8; old drawn
        holes dropped, house stamp carries the 7.4/53.3 columns -->
-  <text x="30.8" y="6.9" font-family="Arial Rounded MT Bold" font-size="7" font-weight="bold" text-anchor="middle" fill="#111">Dual Delay</text>
   <text x="22.7" y="31.3" font-family="Helvetica" font-size="2.8" text-anchor="middle" fill="#333">time</text>
   <text x="49.7" y="43.1" font-family="Helvetica" font-size="2.6" text-anchor="middle" fill="#333">dry wet</text>
   <text x="22.5" y="55.1" font-family="Helvetica" font-size="2.9" text-anchor="middle" fill="#333">bright</text>

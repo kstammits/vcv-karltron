@@ -35,8 +35,8 @@ struct Cmp : Module {
 
 	Cmp() {
 		config(PARAMS_LEN, INPUTS_LEN, OUTPUTS_LEN, LIGHTS_LEN);
-		configParam(THR_A_PARAM, 0.f, 1.f, 0.5f, "A threshold (attenuates the B path (+12 V normed when unpatched))");
-		configParam(THR_B_PARAM, 0.f, 1.f, 0.5f, "B threshold (attenuates the B path (+12 V normed when unpatched))");
+		configParam(THR_A_PARAM, 0.f, 1.f, 0.5f, "A threshold (scales B path)");
+		configParam(THR_B_PARAM, 0.f, 1.f, 0.5f, "B threshold (scales B path)");
 		configInput(IN_A_A_INPUT, "A compare in");
 		configInput(IN_B_A_INPUT, "B compare in (norm +12 V)");
 		configInput(IN_A_B_INPUT, "A compare in");
@@ -63,7 +63,7 @@ struct Cmp : Module {
 struct CmpWidget : ModuleWidget {
 	CmpWidget(Cmp* module) : ModuleWidget() {
 		setModule(module);
-		setPanel(createPanel(asset::plugin(pluginInstance, "res/cmp.svg")));
+		setPanel(createKarltronPanel("cmp"));
 
 		// green 16 mm KarlKnobs staggered diagonally per the hw photo
 		// (hw_cmp_panel_grid): centers ~25mm apart, rims clear
@@ -88,12 +88,11 @@ struct CmpWidget : ModuleWidget {
 			addChild(createLightCentered<LargeLight<GreenLight>>(mm2px(Vec(xs[s], 98.f)), module, Cmp::LED_A + s));
 			addOutput(createOutputCentered<PJ301MPort>(mm2px(Vec(xs[s], ys[2])), module, Cmp::OUT_C_A_OUTPUT + s));
 		}
+		// snail brand mark as texture (Rack's SVG renderer ignores <image>)
 		SnailWidget* sn = new SnailWidget();
 		sn->box.pos = mm2px(Vec(9.6f, 117.3f));
 		sn->box.size = mm2px(Vec(18.6f, 10.2f));
 		addChild(sn);
-
-		// snail brand mark as texture (Rack's SVG renderer ignores <image>)
 	}
 };
 

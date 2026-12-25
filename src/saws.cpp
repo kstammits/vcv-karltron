@@ -15,6 +15,7 @@
 #include "knob.hpp"
 #include "switches.hpp"
 #include "snail.hpp"
+#include "tunelaw.hpp"
 #include <cmath>
 #include <cstdlib>
 
@@ -24,7 +25,7 @@
 struct TuneQuantity : engine::ParamQuantity {
 	std::string getDisplayValueString() override {
 		float cp = getValue();
-		float oct = (cp <= 0.5f) ? cp * 24.212f : 12.106f + (cp - 0.5f) * 10.368f;
+		float oct = tuneOct(cp);
 		float hz = 0.1f * std::pow(2.0f, oct);
 		char buf[32];
 		if (hz >= 1000.f) snprintf(buf, sizeof(buf), "%.1f kHz", hz / 1000.f);
@@ -39,7 +40,7 @@ struct TuneQuantity : engine::ParamQuantity {
 		if (hz <= 0.f) return;
 		if (s.find("k") != std::string::npos) hz *= 1000.f;
 		float oct = std::log2(hz / 0.1f);
-		float cp = (oct <= 12.106f) ? oct / 24.212f : 0.5f + (oct - 12.106f) / 10.368f;
+		float cp = tuneCpFromOct(oct);
 		setValue(std::max(0.f, std::min(1.f, cp)));
 	}
 };
@@ -74,19 +75,19 @@ struct Saws : Module {
 
 	Saws() {
 		config(PARAMS_LEN, INPUTS_LEN, OUTPUTS_LEN, 0);
-		configParam<TuneQuantity>(TUNE_PARAM, 0.f, 1.f, 0.5f, "Coarse tune (0.1 Hz .. >15 kHz, up = 440 Hz)");
-		configParam(FINE1_PARAM, -0.55f, 0.55f, 0.f, "Saw 1 fine tune (+/- half octave)");
-		configParam(FINE2_PARAM, -0.55f, 0.55f, 0.f, "Saw 2 fine tune (+/- half octave)");
-		configParam(FINE3_PARAM, -0.55f, 0.55f, 0.f, "Saw 3 fine tune (+/- half octave)");
-		configParam(FM_PARAM, 0.f, 1.f, 0.f, "FM amount for fm input");
-		configParam<TrimQuantity>(TRIM1_PARAM, 0.9f, 1.1f, 0.95f, "Saw 1 V/oct cal trim (scales the whole octave range)");
-		configParam<TrimQuantity>(TRIM2_PARAM, 0.9f, 1.1f, 1.0f, "Saw 2 V/oct cal trim (scales the whole octave range)");
-		configParam<TrimQuantity>(TRIM3_PARAM, 0.9f, 1.1f, 1.05f, "Saw 3 V/oct cal trim (scales the whole octave range)");
-		configSwitch(SAW1_SWITCH, 0.f, 1.f, 1.f, "Saw 1 in the mix (+ engaged)");
-		configSwitch(SAW2_SWITCH, 0.f, 1.f, 1.f, "Saw 2 in the mix (+ engaged)");
-		configSwitch(SAW3_SWITCH, 0.f, 1.f, 1.f, "Saw 3 in the mix (+ engaged)");
+		configParam<TuneQuantity>(TUNE_PARAM, 0.f, 1.f, 0.5f, "Coarse tune");
+		configParam(FINE1_PARAM, -0.55f, 0.55f, 0.f, "Saw 1 fine tune");
+		configParam(FINE2_PARAM, -0.55f, 0.55f, 0.f, "Saw 2 fine tune");
+		configParam(FINE3_PARAM, -0.55f, 0.55f, 0.f, "Saw 3 fine tune");
+		configParam(FM_PARAM, 0.f, 1.f, 0.f, "FM amount");
+		configParam<TrimQuantity>(TRIM1_PARAM, 0.9f, 1.1f, 0.95f, "Saw 1 v/oct cal");
+		configParam<TrimQuantity>(TRIM2_PARAM, 0.9f, 1.1f, 1.0f, "Saw 2 v/oct cal");
+		configParam<TrimQuantity>(TRIM3_PARAM, 0.9f, 1.1f, 1.05f, "Saw 3 v/oct cal");
+		configSwitch(SAW1_SWITCH, 0.f, 1.f, 1.f, "Saw 1 in mix");
+		configSwitch(SAW2_SWITCH, 0.f, 1.f, 1.f, "Saw 2 in mix");
+		configSwitch(SAW3_SWITCH, 0.f, 1.f, 1.f, "Saw 3 in mix");
 		configInput(VO_INPUT, "1 V/oct");
-		configInput(FM_INPUT, "FM CV (amount by FM knob)");
+		configInput(FM_INPUT, "FM CV");
 		configOutput(OUT_OUTPUT, "Saw mix");
 	}
 
@@ -95,7 +96,7 @@ struct Saws : Module {
 		// coarse law shared with uVCO: mid = 440 Hz at 0 V, sub-audio CCW,
 		// >15 kHz CW; each core adds its fine pot, the FM jack and V/oct
 		float cp = params[TUNE_PARAM].getValue();
-		float k = (cp <= 0.5f) ? cp * 24.212f : 12.106f + (cp - 0.5f) * 10.368f;
+		float k = tuneOct(cp);
 		float voV = inputs[VO_INPUT].getVoltage();
 		float fmOct = (inputs[FM_INPUT].getVoltage() / 5.0f) * params[FM_PARAM].getValue();
 		const float fine[3] = {
@@ -128,7 +129,7 @@ struct Saws : Module {
 struct SawsWidget : ModuleWidget {
 	SawsWidget(Saws* module) : ModuleWidget() {
 		setModule(module);
-		setPanel(createPanel(asset::plugin(pluginInstance, "res/saws.svg")));
+		setPanel(createKarltronPanel("saws"));
 
 		// knob colors per the hardware photo, but wiring per Karl's correction:
 		// the green knob is the coarse tune (the "Tune" silk sits beside it),
@@ -165,12 +166,11 @@ struct SawsWidget : ModuleWidget {
 		addInput(createInputCentered<PJ301MPort>(mm2px(Vec(7.0f, 96.f)), module, Saws::FM_INPUT));
 		addInput(createInputCentered<PJ301MPort>(mm2px(Vec(7.0f, 110.7f)), module, Saws::VO_INPUT));
 		addOutput(createOutputCentered<PJ301MPort>(mm2px(Vec(22.4f, 110.3f)), module, Saws::OUT_OUTPUT));
+		// snail brand mark as texture (Rack's SVG renderer ignores <image>)
 		SnailWidget* sn = new SnailWidget();
 		sn->box.pos = mm2px(Vec(9.6f, 117.3f));
 		sn->box.size = mm2px(Vec(18.6f, 10.2f));
 		addChild(sn);
-
-		// snail brand mark as texture (Rack's SVG renderer ignores <image>)
 	}
 };
 

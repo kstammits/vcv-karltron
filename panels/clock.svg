@@ -13,13 +13,13 @@ HOLE-COLS: 7.74
   <path fill="#1c1c1c" fill-opacity="0.55" d="M8.94 1.4 L6.54 1.4 A1.6 1.6 0 0 0 6.54 4.6 L8.94 4.6 A1.6 1.6 0 0 0 8.94 1.4 ZM8.94 123.9 L6.54 123.9 A1.6 1.6 0 0 0 6.54 127.1 L8.94 127.1 A1.6 1.6 0 0 0 8.94 123.9 Z"/>
   <!-- MOUNT-HOLES:END -->
 
+  <text x="20" y="9" font-family="Arial Rounded MT Bold" font-size="7" font-weight="bold" text-anchor="middle" fill="#111">Clock</text>
   <!-- ComplexClock, 6HP, laid out per the karltron.com hardware panel
        (IMG_4930): in jack + master toggle across the top (the toggle's
        mark is the hardware's "x"), staggered metal-top time knobs, then
        four rows of out jack + green LED + x label with the x1 and x3
        toggles on the right; snail bottom right, hole bottom left,
        title top -->
-  <text x="20" y="9" font-family="Arial Rounded MT Bold" font-size="7" font-weight="bold" text-anchor="middle" fill="#111">Clock</text>
   <text x="7" y="29.5" font-family="Helvetica" font-size="2.8" text-anchor="middle" fill="#333">in</text>
   <text x="24.5" y="29.5" font-family="Helvetica" font-size="3.2" text-anchor="middle" fill="#333">×</text>
   <text x="3.4" y="58.5" font-family="Helvetica" font-size="3.5" text-anchor="start" fill="#333">Time</text>

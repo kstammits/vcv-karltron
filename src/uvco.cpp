@@ -8,6 +8,7 @@
 #include "plugin.hpp"
 #include "knob.hpp"
 #include "snail.hpp"
+#include "tunelaw.hpp"
 #include <cmath>
 
 struct UVCO : Module {
@@ -45,9 +46,9 @@ struct UVCO : Module {
 
 	UVCO() {
 		config(PARAMS_LEN, INPUTS_LEN, OUTPUTS_LEN, LIGHTS_LEN);
-		configParam(COARSE_PARAM, 0.f, 1.f, 0.5f, "Coarse tune (0.1 Hz .. >15 kHz, up = 440 Hz)");
+		configParam(COARSE_PARAM, 0.f, 1.f, 0.5f, "Coarse tune");
 		configParam(FINE_PARAM, -1.f, 1.f, 0.f, "Fine tune (+/- 1 octave)");
-		configParam(FM_PARAM, 0.f, 1.f, 0.4f, "FM amount for fm input");
+		configParam(FM_PARAM, 0.f, 1.f, 0.4f, "FM amount");
 		configParam(PW_PARAM, 0.f, 1.f, 0.6f, "Pulse width");
 		configParam<TrimQuantity>(TRIM_PARAM, 0.9f, 1.1f, 1.0f, "V/oct cal trim (scales the whole octave range)");
 		configInput(VO_INPUT, "1 V/oct");
@@ -80,7 +81,7 @@ struct UVCO : Module {
 		// coarse law per hardware: fully CCW = 0.1 Hz (sub-audio), straight up = 440 Hz,
 		// fully CW = >15 kHz; piecewise-linear in octaves around the up position
 		float cp = params[COARSE_PARAM].getValue();
-		float k = (cp <= 0.5f) ? cp * 24.212f : 12.106f + (cp - 0.5f) * 10.368f;
+		float k = tuneOct(cp);
 		// cal trim (Karl): scales the whole octave sum, not just v/oct
 		float oct = params[TRIM_PARAM].getValue() *
 			(k + params[FINE_PARAM].getValue() + fmOct + voV);
@@ -112,7 +113,7 @@ struct UVCO : Module {
 struct UVCOWidget : ModuleWidget {
 	UVCOWidget(UVCO* module) : ModuleWidget() {
 		setModule(module);
-		setPanel(createPanel(asset::plugin(pluginInstance, "res/uvco.svg")));
+		setPanel(createKarltronPanel("uvco"));
 
 		// Karl-style knobs: green / yellow / white / blue, per his panel photos
 		KarlKnob* coarse = createParamCentered<KarlKnob>(mm2px(Vec(13.f, 20.f)), module, UVCO::COARSE_PARAM);
@@ -141,12 +142,11 @@ struct UVCOWidget : ModuleWidget {
 		// gold cal trimpot at the board's RV4 hole, left of PW (same widget
 		// and cal mapping as Saws: drag/wheel scales v/oct, dbl-click resets)
 		addParam(createParamCentered<GoldTrimpot>(mm2px(Vec(13.7f, 69.5f)), module, UVCO::TRIM_PARAM));
+		// snail brand mark as texture (Rack's SVG renderer ignores <image>)
 		SnailWidget* sn = new SnailWidget();
 		sn->box.pos = mm2px(Vec(11.02f, 117.3f));
 		sn->box.size = mm2px(Vec(18.6f, 10.2f));
 		addChild(sn);
-
-		// snail brand mark as texture (Rack's SVG renderer ignores <image>)
 	}
 };
 

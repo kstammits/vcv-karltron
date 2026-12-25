@@ -13,6 +13,7 @@
 #include "knob.hpp"
 #include "snail.hpp"
 #include "switches.hpp"
+#include "led.hpp"
 #include <cmath>
 #include <algorithm>
 
@@ -31,10 +32,10 @@ struct Shady : Module {
 		for (int c = 0; c < 3; c++) {
 			// range suffix ("-1 to 1" / "0 to 1") is appended in the widget's
 			// step() from the mode switch; "balance" dropped (Karl, Dec 23)
-			configParam(GAIN1_PARAM + c, 0.f, 1.f, 0.5f, "Channel gain");
-			configSwitch(MODE1_PARAM + c, 0.f, 1.f, 1.f, "Channel mode (attenuator / attenuverter)");
-			configInput(IN1_INPUT + c, "Channel input (normal +5 V)");
-			configOutput(OUT1_OUTPUT + c, "Channel output (daisy-chained mix)");
+			configParam(GAIN1_PARAM + c, 0.f, 1.f, 0.5f, "Gain");
+			configSwitch(MODE1_PARAM + c, 0.f, 1.f, 1.f, "Mode (attenuator/attenuverter)");
+			configInput(IN1_INPUT + c, "In (normal +5 V)");
+			configOutput(OUT1_OUTPUT + c, "Out (daisy-chained)");
 			configLight(LED1_POS + 2 * c);
 			configLight(LED1_NEG + 2 * c);
 		}
@@ -60,71 +61,10 @@ struct Shady : Module {
 	}
 };
 
-// internal option for the channel LED pair (Karl, Dec 23): the house default
-// is green = positive / red = negative; YELLOW_BLUE is the alternate pair
-// (yellow = positive / blue = negative) for a future dark edition. Flip the
-// one line below to switch.
-enum class LedPalette { RED_GREEN, YELLOW_BLUE };
-static const LedPalette LED_PALETTE = LedPalette::RED_GREEN;
-
-// Shady channel LED, drawn by hand: Rack's LightWidget color overlay did not
-// tint from the engine lights in testing (Dec 23 - disks stayed amber), so
-// this reads the module's two light halves directly. Off = dark disk; lit =
-// colored lens whose alpha and halo scale with brightness.
-struct PolarityLed : Widget {
-	engine::Module* module = nullptr;
-	int posId = 0;
-	int negId = 0;
-
-	PolarityLed() {
-		// 6mm box so the hardware-size lens (5.4mm disk, per the panel photo)
-		// and its lit halo fit
-		box.size = mm2px(Vec(6.f, 6.f));
-	}
-
-	void drawLayer(const DrawArgs& args, int layer) override {
-		if (layer != 1) return;
-		// the -t 1 screenshot re-render path draws a null-module instance of
-		// every widget; it shows the unlit disk only so captures keep the
-		// LED positions (the live scene has the real module and gets colors)
-		float bpos = 0.f, bneg = 0.f;
-		if (module) {
-			bpos = module->lights[posId].getBrightness();
-			bneg = module->lights[negId].getBrightness();
-		}
-		float cx = box.size.x / 2.f, cy = box.size.y / 2.f;
-		float r = box.size.x / 2.f;
-		// unlit: dark disk on the light panel
-		nvgBeginPath(args.vg);
-		nvgCircle(args.vg, cx, cy, r * 0.9f);
-		nvgFillColor(args.vg, nvgRGBA(0x2a, 0x2a, 0x2a, 0xff));
-		nvgFill(args.vg);
-		float b = std::max(bpos, bneg);
-		if (b <= 0.001f) return;
-		NVGcolor col = bpos >= bneg
-			? (LED_PALETTE == LedPalette::RED_GREEN ? SCHEME_GREEN : SCHEME_YELLOW)
-			: (LED_PALETTE == LedPalette::RED_GREEN ? SCHEME_RED : SCHEME_BLUE);
-		unsigned char cr = (unsigned char)(col.r * 255.f);
-		unsigned char cg = (unsigned char)(col.g * 255.f);
-		unsigned char cb = (unsigned char)(col.b * 255.f);
-		// halo
-		nvgBeginPath(args.vg);
-		nvgCircle(args.vg, cx, cy, r * 1.2f);
-		nvgFillColor(args.vg, nvgRGBA(cr, cg, cb, (unsigned char)(b * 60.f)));
-		nvgFill(args.vg);
-		// lens
-		nvgBeginPath(args.vg);
-		nvgCircle(args.vg, cx, cy, r * 0.9f);
-		nvgFillColor(args.vg, nvgRGBA(cr, cg, cb,
-			(unsigned char)(60.f + b * 195.f)));
-		nvgFill(args.vg);
-	}
-};
-
 struct ShadyWidget : ModuleWidget {
 	ShadyWidget(Shady* module) : ModuleWidget() {
 		setModule(module);
-		setPanel(createPanel(asset::plugin(pluginInstance, "res/shady.svg")));
+		setPanel(createKarltronPanel("shady"));
 
 		// positions from the mgm_shady mm grid: knobs (19,17.5)/(19,37)/(19,56.5),
 		// switch column left at x 5, LEDs mid at x 15, in/out jacks x 5.2/24.3
@@ -150,13 +90,12 @@ struct ShadyWidget : ModuleWidget {
 			led->box.pos = mm2px(Vec(15.f, 79.5f + c * 14.f)).minus(led->box.size.div(2));
 			addChild(led);
 		}
+		// big snail bottom-right, per the hardware render (~11-30 x 116-128);
+		// light panel -> house black ink
 		SnailWidget* sn = new SnailWidget();
 		sn->box.pos = mm2px(Vec(9.6f, 117.3f));
 		sn->box.size = mm2px(Vec(18.6f, 10.2f));
 		addChild(sn);
-
-		// big snail bottom-right, per the hardware render (~11-30 x 116-128);
-		// light panel -> house black ink
 	}
 
 	// gain tooltip reports the range the knob actually sweeps in the current
@@ -164,6 +103,11 @@ struct ShadyWidget : ModuleWidget {
 	float lastMode[3] = { -1.f, -1.f, -1.f };
 
 	void step() override {
+		// Step the widget tree first: ThemedSvgPanel swaps light/dark in its
+		// own step(), and overriding step() here without the base call used
+		// to starve it, leaving Shady stuck on whatever theme it loaded with
+		// (Karl, Dec 24).
+		Widget::step();
 		// -t capture and browser previews build widgets with a null module
 		if (!module) return;
 		for (int c = 0; c < 3; c++) {
@@ -171,7 +115,7 @@ struct ShadyWidget : ModuleWidget {
 			if (m == lastMode[c]) continue;
 			lastMode[c] = m;
 			module->getParamQuantity(Shady::GAIN1_PARAM + c)->name =
-				m ? "Channel gain (-1 to 1)" : "Channel gain (0 to 1)";
+				m ? "Gain (-1 to 1)" : "Gain (0 to 1)";
 		}
 	}
 };

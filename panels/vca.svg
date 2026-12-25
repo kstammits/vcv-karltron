@@ -13,13 +13,13 @@ HOLE-COLS: 7.74
   <path fill="#1c1c1c" fill-opacity="0.55" d="M8.94 1.4 L6.54 1.4 A1.6 1.6 0 0 0 6.54 4.6 L8.94 4.6 A1.6 1.6 0 0 0 8.94 1.4 ZM8.94 123.9 L6.54 123.9 A1.6 1.6 0 0 0 6.54 127.1 L8.94 127.1 A1.6 1.6 0 0 0 8.94 123.9 Z"/>
   <!-- MOUNT-HOLES:END -->
 
+  <text x="20.2" y="8.5" font-family="Arial Rounded MT Bold" font-size="7.5" font-weight="bold" text-anchor="middle" fill="#111">VCA</text>
   <!-- basic dual VCA, 6HP, laid out per the karltron.com hardware panel
        (vca122_tri2): diagonal 16 mm KarlKnobs, one aligned row of two
        curve toggles (Log up / Lin, labels centered in the middle column),
        then four aligned jack rows per side, top to bottom: cv, cv, in, out;
        middle-column labels cv / in / out; snail bottom right, hole bottom
        left, title top right clear of the top-left hole -->
-  <text x="20.2" y="8.5" font-family="Arial Rounded MT Bold" font-size="7.5" font-weight="bold" text-anchor="middle" fill="#111">VCA</text>
   <!-- curve toggle labels, centered between the two switches -->
   <text x="15.24" y="55.5" font-family="Helvetica" font-size="2.8" text-anchor="middle" fill="#333">log</text>
   <text x="15.24" y="67.2" font-family="Helvetica" font-size="2.8" text-anchor="middle" fill="#333">lin</text>

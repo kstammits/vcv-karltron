@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="40.64mm"
+   height="128.5mm"
+   viewBox="0 0 40.64 128.5"
+   version="1.1"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:xlink="http://www.w3.org/1999/xlink">
+<!-- MOUNT-HOLES:BEGIN (house style, stamped by make-holes.py) -->
+HOLE-COLS: 7.74
+  <path fill="#6a1152" d="M0 0 H40.64 V128.5 H0 ZM8.94 1.4 L6.54 1.4 A1.6 1.6 0 0 0 6.54 4.6 L8.94 4.6 A1.6 1.6 0 0 0 8.94 1.4 ZM8.94 123.9 L6.54 123.9 A1.6 1.6 0 0 0 6.54 127.1 L8.94 127.1 A1.6 1.6 0 0 0 8.94 123.9 Z"/>
+  <path fill="#c9c9c9" d="M6.44 0.8 L9.04 0.8 A2.2 2.2 0 0 1 9.04 5.2 L6.44 5.2 A2.2 2.2 0 0 1 6.44 0.8 ZM8.94 1.4 L6.54 1.4 A1.6 1.6 0 0 0 6.54 4.6 L8.94 4.6 A1.6 1.6 0 0 0 8.94 1.4 ZM6.44 123.3 L9.04 123.3 A2.2 2.2 0 0 1 9.04 127.7 L6.44 127.7 A2.2 2.2 0 0 1 6.44 123.3 ZM8.94 123.9 L6.54 123.9 A1.6 1.6 0 0 0 6.54 127.1 L8.94 127.1 A1.6 1.6 0 0 0 8.94 123.9 Z"/>
+  <path fill="#1c1c1c" fill-opacity="0.55" d="M8.94 1.4 L6.54 1.4 A1.6 1.6 0 0 0 6.54 4.6 L8.94 4.6 A1.6 1.6 0 0 0 8.94 1.4 ZM8.94 123.9 L6.54 123.9 A1.6 1.6 0 0 0 6.54 127.1 L8.94 127.1 A1.6 1.6 0 0 0 8.94 123.9 Z"/>
+  <!-- MOUNT-HOLES:END -->
+
+  <text x="24.8" y="7.5" font-family="Arial Rounded MT Bold" font-size="6" font-weight="bold" text-anchor="middle" fill="#f2f0ea">DCCF</text>
+  <!-- DCCF, 8HP, 2 channels - the 2ch version of the six-channel DCCF
+       controller board (karltron.com/dccf): purple PCB, one tall fader per
+       channel with a white hash at mid-travel, black cap with white mark
+       (drawn live by KarlFader, 12 mm wide on the 8HP), out jack +
+       red/green polarity LED above each slot, and a horizontal slide switch
+       at the bottom of each fader labeled - / + that moves the fader's
+       bottom end from -3 V (bipolar, thumb left) to 0 V (unipolar, thumb
+       right). LED brightness follows the level. Title right of the top hole
+       per house 8HP precedent. Snail bottom center, standard size, white
+       ink. -->
+  <!-- jack rings: house output style (black ring, silver, dark bore) -->
+  <circle cx="10.16" cy="18.5" r="3.3" fill="#1c1c1c"/><circle cx="10.16" cy="18.5" r="2.6" fill="#c9c9c9"/><circle cx="10.16" cy="18.5" r="1.5" fill="#1c1c1c"/>
+  <circle cx="30.48" cy="18.5" r="3.3" fill="#1c1c1c"/><circle cx="30.48" cy="18.5" r="2.6" fill="#c9c9c9"/><circle cx="30.48" cy="18.5" r="1.5" fill="#1c1c1c"/>
+  <!-- fader slots: dark recess, 5.5 mm wide, y 32..106 (taller, Karl Dec 24
+       - the removed "out"/"2ch" prints freed the space); white hash at
+       mid-travel (y 69) where the cap parks at 0 V, broken at the slot -
+       the paint can't bridge the opening (Karl Dec 24) -->
+  <rect x="7.41" y="32" width="5.5" height="74" rx="2.75" fill="#3a0a2c"/>
+  <rect x="27.73" y="32" width="5.5" height="74" rx="2.75" fill="#3a0a2c"/>
+  <rect x="5.66" y="68.55" width="1.75" height="0.9" rx="0.45" fill="#f2f0ea"/>
+  <rect x="12.91" y="68.55" width="1.75" height="0.9" rx="0.45" fill="#f2f0ea"/>
+  <rect x="25.98" y="68.55" width="1.75" height="0.9" rx="0.45" fill="#f2f0ea"/>
+  <rect x="33.23" y="68.55" width="1.75" height="0.9" rx="0.45" fill="#f2f0ea"/>
+  <!-- range switch labels, horizontal switch: left = - (bipolar -3..+3 V),
+       right = + (unipolar 0..+3 V) -->
+  <text x="3.86" y="112.1" font-family="Helvetica" font-size="3" text-anchor="middle" fill="#e6e2d8">&#8722;</text>
+  <text x="16.46" y="112.1" font-family="Helvetica" font-size="3" text-anchor="middle" fill="#e6e2d8">+</text>
+  <text x="24.18" y="112.1" font-family="Helvetica" font-size="3" text-anchor="middle" fill="#e6e2d8">&#8722;</text>
+  <text x="36.78" y="112.1" font-family="Helvetica" font-size="3" text-anchor="middle" fill="#e6e2d8">+</text>
+  <!-- snail: drawn by SnailWidget (white ink) at (11.02, 117.3), standard 18.6 x 10.2 mm -->
+</svg>

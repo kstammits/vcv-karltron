@@ -6,19 +6,25 @@
 #include <widget/Widget.hpp>
 
 struct SnailWidget : Widget {
-	// black ink is the house snail for light panels; dark panels (Shady) get
-	// the white-ink twin, per the hardware renders
+	// black ink is the house snail for light panels; dark panels get the
+	// white-ink twin, per the hardware renders. The dark-panels setting
+	// swaps every themed panel live, so the snail follows it too; DCCF's
+	// white-on-purple snail sets white explicitly.
 	bool white = false;
 
 	SnailWidget() {
 		box.size = mm2px(Vec(13.f, 7.15f));
 	}
 
-	void drawLayer(const DrawArgs& args, int layer) override {
-		if (layer != 1) return;
+	// Rack paints every widget's draw() (the layer-0 pass) before any
+	// drawLayer(1) art, so printing here - not in drawLayer - is what puts the
+	// snail under the jacks, whose framebuffer blits in the layer-0 pass.
+	void draw(const DrawArgs& args) override {
 		// Window caches by path; re-fetch per frame per its API contract
 		std::shared_ptr<Image> img = APP->window->loadImage(
-			asset::plugin(pluginInstance, white ? "res/snail_white.png" : "res/snail.png"));
+			asset::plugin(pluginInstance,
+				(white || settings::preferDarkPanels)
+					? "res/snail_white.png" : "res/snail.png"));
 		if (!img) return;
 		nvgSave(args.vg);
 		// nvgImagePattern RETURNS the paint; it must be passed to nvgFillPaint

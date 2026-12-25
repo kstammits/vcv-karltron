@@ -13,6 +13,7 @@ HOLE-COLS: 7.74
   <path fill="#1c1c1c" fill-opacity="0.55" d="M8.94 1.4 L6.54 1.4 A1.6 1.6 0 0 0 6.54 4.6 L8.94 4.6 A1.6 1.6 0 0 0 8.94 1.4 ZM8.94 123.9 L6.54 123.9 A1.6 1.6 0 0 0 6.54 127.1 L8.94 127.1 A1.6 1.6 0 0 0 8.94 123.9 Z"/>
   <!-- MOUNT-HOLES:END -->
 
+  <text x="19.5" y="9.5" font-family="Arial Rounded MT Bold" font-size="7.5" font-weight="bold" text-anchor="middle" fill="#111">Tube</text>
   <!-- Tube, 6HP, laid out per the karltron.com/tube hardware headshot and
        the night-mode photo: title + "waveshaping vca" subtitle across the
        top; vertical tube window centered with the five panel LEDs
@@ -20,7 +21,6 @@ HOLE-COLS: 7.74
        window; in cv / wave / out cv jacks left with the micro DotKnobs
        (Mixer's) right; in + out across the bottom; snail bottom, hole
        bottom left. All jacks metal-nut per the headshot. -->
-  <text x="19.5" y="9.5" font-family="Arial Rounded MT Bold" font-size="7.5" font-weight="bold" text-anchor="middle" fill="#111">Tube</text>
   <text x="15.24" y="14.6" font-family="Helvetica" font-size="2.6" text-anchor="middle" fill="#333">waveshaping vca</text>
 
   <!-- tube window: dark glass slot + Jan6418 filament silhouette; the
@@ -31,8 +31,11 @@ HOLE-COLS: 7.74
   <rect x="12.04" y="16.8" width="2.2" height="34.4" rx="1.1" fill="#ffffff" fill-opacity="0.07"/>
 
   <!-- Karl: a transparent disc over the tube cheaply simulates it lit up
-       (flat warm wash, no gradient; the LED widgets glow on top) -->
-  <ellipse cx="15.24" cy="34" rx="4.4" ry="17.5" fill="#ffcf8a" fill-opacity="0.10"/>
+       (flat warm wash, no gradient; the LED widgets glow on top). rx stays
+       under the slot half-width (3.8) so the wash never spills onto the
+       face - on the graphite panel the spill read as light shining
+       through the panel (Karl) -->
+  <ellipse cx="15.24" cy="34" rx="3.6" ry="17.5" fill="#ffcf8a" fill-opacity="0.10"/>
   <ellipse cx="15.24" cy="34" rx="2.6" ry="13" fill="#ffd9a0" fill-opacity="0.14"/>
 
   <text x="6.2" y="38" font-family="Helvetica" font-size="2.8" text-anchor="middle" fill="#333">feed</text>

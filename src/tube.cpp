@@ -45,7 +45,7 @@ struct Tube : Module {
 
 	Tube() {
 		config(PARAMS_LEN, INPUTS_LEN, OUTPUTS_LEN, LIGHTS_LEN);
-		configParam(OFF_IN_PARAM, -12.f, 12.f, 0.f, "in cv offset (±12 V, like the hardware pot)");
+		configParam(OFF_IN_PARAM, -12.f, 12.f, 0.f, "in cv offset (±12 V)");
 		configParam(OFF_WAVE_PARAM, -12.f, 12.f, 0.f, "wave cv offset (±12 V)");
 		configParam(OFF_OUT_PARAM, -12.f, 12.f, 0.f, "out cv offset (±12 V)");
 		configSwitch(FEED_PARAM, 0.f, 1.f, 0.f, "Feed (up = out back through the diode into in)");
@@ -75,9 +75,10 @@ struct Tube : Module {
 	void process(const ProcessArgs& args) override {
 		float dt = args.sampleTime;
 
-		float cin = inputs[CVIN_INPUT].getVoltage() + params[OFF_IN_PARAM].getValue();
+		// (cvin/cwv/cvout, not cin/cout: those are the C++ stream names)
+		float cvin = inputs[CVIN_INPUT].getVoltage() + params[OFF_IN_PARAM].getValue();
 		float cwv = inputs[CVWAVE_INPUT].getVoltage() + params[OFF_WAVE_PARAM].getValue();
-		float cout = inputs[CVOUT_INPUT].getVoltage() + params[OFF_OUT_PARAM].getValue();
+		float cvout = inputs[CVOUT_INPUT].getVoltage() + params[OFF_OUT_PARAM].getValue();
 		bool fbOn = params[FEED_PARAM].getValue() > 0.5f;
 
 		// tube wobble: the operating point drifts slowly, "analog and
@@ -104,7 +105,7 @@ struct Tube : Module {
 		else {
 			fbLP = 0.f; // switch off: the section is dead, start clean on
 		}
-		float x = xin * vcaG(cin);
+		float x = xin * vcaG(cvin);
 
 		// wave = the grid voltage on the tube's ancillary grid (knob + cv
 		// jack summed, -12..+12). Karl: north (~0 V) is the clean VCA; the
@@ -140,7 +141,7 @@ struct Tube : Module {
 			y = std::min(std::max(xi, -RAIL), RAIL);
 		}
 
-		outputs[OUT_OUTPUT].setVoltage(std::min(std::max(y * vcaG(cout), -10.f), 10.f));
+		outputs[OUT_OUTPUT].setVoltage(std::min(std::max(y * vcaG(cvout), -10.f), 10.f));
 
 		// LEDs per Karl: under the panel, shining across the tube; the reds
 		// pulse with the in/out cv levels and the blue with the wave (knob +
@@ -151,12 +152,20 @@ struct Tube : Module {
 		lights[LED_AMBER].setBrightness(0.85f);
 		// reds use a sqrt curve (Karl: light up sooner, lower threshold):
 		// visibly lit by ~1 V instead of only near full scale at 6 V
-		lights[LED_IN].setBrightness(std::sqrt(std::min(std::max(cin, 0.f) / 6.f, 1.f)));
+		lights[LED_IN].setBrightness(std::sqrt(std::min(std::max(cvin, 0.f) / 6.f, 1.f)));
 		lights[LED_WAVE].setBrightness(std::min(std::max(cwv, 0.f) / 10.f, 1.f) * 0.95f);
-		lights[LED_OUT].setBrightness(std::sqrt(std::min(std::max(cout, 0.f) / 6.f, 1.f)));
+		lights[LED_OUT].setBrightness(std::sqrt(std::min(std::max(cvout, 0.f) / 6.f, 1.f)));
 		lights[LED_FEED].setBrightness(fbOn ? std::min(std::fabsf(fbLP) / 0.65f, 1.f) * 0.7f : 0.f);
 	}
 };
+
+// The tube window cutout in panel mm, matching the tube panel art (the
+// dark glass slot at x 11.44-19.04, y 16-52). Glow halos are clipped to
+// it: neighboring halos overlap across the slot by design, but the spill
+// onto the panel face read as light shining through the panel once the
+// face is graphite (Karl, dark theme round).
+static const Vec kWindowPos(11.44f, 16.f);
+static const Vec kWindowSize(7.6f, 36.f);
 
 // Glow-only light: a wide radial halo, no lens - Karl wants to see the
 // tube lit ("wider brightness halo ... rather than see the LED"). Same
@@ -187,6 +196,10 @@ struct TubeGlow : ModuleLightWidget {
 		// this nanovg has no gradient stops: two stacked radials (core to
 		// 55%, then falloff to the rim) shape the same saturated wash
 		float r = box.size.x / 2.f;
+		// keep the wash inside the window cutout (see kWindowPos above)
+		Vec slot = mm2px(kWindowPos) - box.pos;
+		Vec slotSize = mm2px(kWindowSize);
+		nvgScissor(args.vg, slot.x, slot.y, slotSize.x, slotSize.y);
 		NVGpaint p = nvgRadialGradient(args.vg, c.x, c.y, 0.f, r * 0.55f, a, m);
 		NVGpaint q = nvgRadialGradient(args.vg, c.x, c.y, r * 0.55f, r, m, z);
 		nvgBeginPath(args.vg);
@@ -197,13 +210,14 @@ struct TubeGlow : ModuleLightWidget {
 		nvgRect(args.vg, 0.f, 0.f, box.size.x, box.size.y);
 		nvgFillPaint(args.vg, q);
 		nvgFill(args.vg);
+		nvgResetScissor(args.vg);
 	}
 };
 
 struct TubeWidget : ModuleWidget {
 	TubeWidget(Tube* module) : ModuleWidget() {
 		setModule(module);
-		setPanel(createPanel(asset::plugin(pluginInstance, "res/tube.svg")));
+		setPanel(createKarltronPanel("tube"));
 
 		// micro DotKnobs (the Mixer's), per the headshot: the panel is a
 		// tight squeeze - 35 mm tube + three knobs

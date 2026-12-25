@@ -13,6 +13,7 @@ HOLE-COLS: 7.74
   <path fill="#1c1c1c" fill-opacity="0.55" d="M8.94 1.4 L6.54 1.4 A1.6 1.6 0 0 0 6.54 4.6 L8.94 4.6 A1.6 1.6 0 0 0 8.94 1.4 ZM8.94 123.9 L6.54 123.9 A1.6 1.6 0 0 0 6.54 127.1 L8.94 127.1 A1.6 1.6 0 0 0 8.94 123.9 Z"/>
   <!-- MOUNT-HOLES:END -->
 
+  <text x="21.5" y="8.5" font-family="Arial Rounded MT Bold" font-size="5.5" font-weight="bold" text-anchor="middle" fill="#111">spVCF</text>
   <!-- panel background punched at the mount holes (nonzero winding: outer CW,
        holes CCW). The hole is the house INNER stadium - same outline as the
        other panels' black holes (r1.6 caps at x 6.54/8.94, 2.4x3.2 rect) -
@@ -29,7 +30,6 @@ HOLE-COLS: 7.74
        Lo Med Hi (labels below, rotated "in" left), 3 passive taps (black rings,
        rotated "out" left); stadium mount holes top/bottom left, punched -->
 
-  <text x="21.5" y="8.5" font-family="Arial Rounded MT Bold" font-size="5.5" font-weight="bold" text-anchor="middle" fill="#111">spVCF</text>
   <!-- knob range ticks (silkscreen, per hardware photo; hug the rims) -->
   <line x1="21.04" y1="15.14" x2="19.34" y2="13.44" stroke="#333" stroke-width="0.35"/>
   <line x1="33.76" y1="15.14" x2="35.46" y2="13.44" stroke="#333" stroke-width="0.35"/>

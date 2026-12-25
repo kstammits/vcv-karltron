@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="20.32mm"
+   height="128.5mm"
+   viewBox="0 0 20.32 128.5"
+   version="1.1"
+   id="svg26"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg"><defs
+   id="defs26" />
+<!-- MOUNT-HOLES:BEGIN (house style, stamped by make-holes.py) -->
+
+HOLE-COLS: 7.5
+  <path
+   fill="#2a2a2a"
+   d="M0 0 H20.32 V128.5 H0 ZM8.7 1.4 L6.3 1.4 A1.6 1.6 0 0 0 6.3 4.6 L8.7 4.6 A1.6 1.6 0 0 0 8.7 1.4 ZM8.7 123.9 L6.3 123.9 A1.6 1.6 0 0 0 6.3 127.1 L8.7 127.1 A1.6 1.6 0 0 0 8.7 123.9 Z"
+   id="path1" />
+<path
+   fill="#c9c9c9"
+   d="M6.2 0.8 L8.8 0.8 A2.2 2.2 0 0 1 8.8 5.2 L6.2 5.2 A2.2 2.2 0 0 1 6.2 0.8 ZM8.7 1.4 L6.3 1.4 A1.6 1.6 0 0 0 6.3 4.6 L8.7 4.6 A1.6 1.6 0 0 0 8.7 1.4 ZM6.2 123.3 L8.8 123.3 A2.2 2.2 0 0 1 8.8 127.7 L6.2 127.7 A2.2 2.2 0 0 1 6.2 123.3 ZM8.7 123.9 L6.3 123.9 A1.6 1.6 0 0 0 6.3 127.1 L8.7 127.1 A1.6 1.6 0 0 0 8.7 123.9 Z"
+   id="path2" />
+<path
+   fill="#1c1c1c"
+   fill-opacity="0.55"
+   d="M8.7 1.4 L6.3 1.4 A1.6 1.6 0 0 0 6.3 4.6 L8.7 4.6 A1.6 1.6 0 0 0 8.7 1.4 ZM8.7 123.9 L6.3 123.9 A1.6 1.6 0 0 0 6.3 127.1 L8.7 127.1 A1.6 1.6 0 0 0 8.7 123.9 Z"
+   id="path3" />
+<!-- MOUNT-HOLES:END -->
+<!-- set 1 jacks -->
+<g
+   id="g10">
+  <circle
+     cx="5.7"
+     cy="23"
+     r="2.3"
+     fill="#c9c9c9"
+     id="circle3" />
+  <circle
+     cx="5.7"
+     cy="23"
+     r="1.5"
+     fill="#1c1c1c"
+     id="circle4" />
+  <circle
+     cx="14.6"
+     cy="23"
+     r="2.3"
+     fill="#c9c9c9"
+     id="circle5" />
+  <circle
+     cx="14.6"
+     cy="23"
+     r="1.5"
+     fill="#1c1c1c"
+     id="circle6" />
+  <circle
+     cx="5.7"
+     cy="40"
+     r="2.3"
+     fill="#c9c9c9"
+     id="circle7" />
+  <circle
+     cx="5.7"
+     cy="40"
+     r="1.5"
+     fill="#1c1c1c"
+     id="circle8" />
+  <circle
+     cx="14.6"
+     cy="40"
+     r="2.3"
+     fill="#c9c9c9"
+     id="circle9" />
+  <circle
+     cx="14.6"
+     cy="40"
+     r="1.5"
+     fill="#1c1c1c"
+     id="circle10" />
+</g>
+<path
+   d="M 5.1804686,27.767188 H 5.3234373 V 28.6 H 5.1804686 Z m 0,-0.314844 h 0.1429687 v 0.159375 H 5.1804686 Z m 0.3554687,0.310938 h 0.1335938 v 0.11875 q 0.059375,-0.07344 0.1257812,-0.105469 0.066406,-0.03203 0.1476563,-0.03203 0.178125,0 0.240625,0.124218 0.034375,0.06797 0.034375,0.194532 V 28.6 H 6.0749998 v -0.527343 q 0,-0.07656 -0.022656,-0.123438 -0.0375,-0.07813 -0.1359375,-0.07813 -0.05,0 -0.082031,0.01016 -0.057812,0.01719 -0.1015625,0.06875 -0.035156,0.04141 -0.046094,0.08594 -0.010156,0.04375 -0.010156,0.125781 V 28.6 h -0.140625 z m 0.3304688,-0.02031 z"
+   id="text10"
+   style="font-size:1.6px;font-family:Helvetica;text-anchor:middle;fill:#f2f0ea"
+   aria-label="in" />
+<!-- divider + norm switch 1 -->
+<line
+   x1="1.6"
+   y1="48.5"
+   x2="4.0"
+   y2="48.5"
+   stroke="#f2f0ea"
+   stroke-width="0.35"
+   id="line10" />
+<line
+   x1="16.3"
+   y1="48.5"
+   x2="18.7"
+   y2="48.5"
+   stroke="#f2f0ea"
+   stroke-width="0.35"
+   id="line11" />
+<rect
+   x="7.66"
+   y="47"
+   width="5"
+   height="3"
+   rx="1"
+   fill="#e8e8e8"
+   stroke="#f2f0ea"
+   stroke-width="0.3"
+   id="rect11" />
+<!-- set 2 jacks -->
+<g
+   id="g18">
+  <circle
+     cx="5.7"
+     cy="57"
+     r="2.3"
+     fill="#c9c9c9"
+     id="circle11" />
+  <circle
+     cx="5.7"
+     cy="57"
+     r="1.5"
+     fill="#1c1c1c"
+     id="circle12" />
+  <circle
+     cx="14.6"
+     cy="57"
+     r="2.3"
+     fill="#c9c9c9"
+     id="circle13" />
+  <circle
+     cx="14.6"
+     cy="57"
+     r="1.5"
+     fill="#1c1c1c"
+     id="circle14" />
+  <circle
+     cx="5.7"
+     cy="74"
+     r="2.3"
+     fill="#c9c9c9"
+     id="circle15" />
+  <circle
+     cx="5.7"
+     cy="74"
+     r="1.5"
+     fill="#1c1c1c"
+     id="circle16" />
+  <circle
+     cx="14.6"
+     cy="74"
+     r="2.3"
+     fill="#c9c9c9"
+     id="circle17" />
+  <circle
+     cx="14.6"
+     cy="74"
+     r="1.5"
+     fill="#1c1c1c"
+     id="circle18" />
+</g>
+<path
+   d="m 5.1804686,61.767186 h 0.1429687 v 0.832812 H 5.1804686 Z m 0,-0.314844 h 0.1429687 v 0.159375 H 5.1804686 Z m 0.3554687,0.310938 h 0.1335938 v 0.11875 q 0.059375,-0.07344 0.1257812,-0.105469 0.066406,-0.03203 0.1476563,-0.03203 0.178125,0 0.240625,0.124218 0.034375,0.06797 0.034375,0.194532 v 0.536718 H 6.0749998 v -0.527343 q 0,-0.07656 -0.022656,-0.123438 -0.0375,-0.07813 -0.1359375,-0.07813 -0.05,0 -0.082031,0.01016 -0.057812,0.01719 -0.1015625,0.06875 -0.035156,0.04141 -0.046094,0.08594 -0.010156,0.04375 -0.010156,0.125781 v 0.438281 h -0.140625 z m 0.3304688,-0.02031 z"
+   id="text18"
+   style="font-size:1.6px;font-family:Helvetica;text-anchor:middle;fill:#f2f0ea"
+   aria-label="in" />
+<!-- divider + norm switch 2 -->
+<line
+   x1="1.6"
+   y1="82.5"
+   x2="4.0"
+   y2="82.5"
+   stroke="#f2f0ea"
+   stroke-width="0.35"
+   id="line18" />
+<line
+   x1="16.3"
+   y1="82.5"
+   x2="18.7"
+   y2="82.5"
+   stroke="#f2f0ea"
+   stroke-width="0.35"
+   id="line19" />
+<rect
+   x="7.66"
+   y="81"
+   width="5"
+   height="3"
+   rx="1"
+   fill="#e8e8e8"
+   stroke="#f2f0ea"
+   stroke-width="0.3"
+   id="rect19" />
+<!-- set 3 jacks -->
+<g
+   id="g26">
+  <circle
+     cx="5.7"
+     cy="91"
+     r="2.3"
+     fill="#c9c9c9"
+     id="circle19" />
+  <circle
+     cx="5.7"
+     cy="91"
+     r="1.5"
+     fill="#1c1c1c"
+     id="circle20" />
+  <circle
+     cx="14.6"
+     cy="91"
+     r="2.3"
+     fill="#c9c9c9"
+     id="circle21" />
+  <circle
+     cx="14.6"
+     cy="91"
+     r="1.5"
+     fill="#1c1c1c"
+     id="circle22" />
+  <circle
+     cx="5.7"
+     cy="108"
+     r="2.3"
+     fill="#c9c9c9"
+     id="circle23" />
+  <circle
+     cx="5.7"
+     cy="108"
+     r="1.5"
+     fill="#1c1c1c"
+     id="circle24" />
+  <circle
+     cx="14.6"
+     cy="108"
+     r="2.3"
+     fill="#c9c9c9"
+     id="circle25" />
+  <circle
+     cx="14.6"
+     cy="108"
+     r="1.5"
+     fill="#1c1c1c"
+     id="circle26" />
+</g>
+<path
+   d="m 5.1804686,95.767186 h 0.1429687 v 0.832812 H 5.1804686 Z m 0,-0.314844 h 0.1429687 v 0.159375 H 5.1804686 Z m 0.3554687,0.310938 h 0.1335938 v 0.11875 q 0.059375,-0.07344 0.1257812,-0.105469 0.066406,-0.03203 0.1476563,-0.03203 0.178125,0 0.240625,0.124218 0.034375,0.06797 0.034375,0.194532 v 0.536718 H 6.0749998 v -0.527343 q 0,-0.07656 -0.022656,-0.123438 -0.0375,-0.07813 -0.1359375,-0.07813 -0.05,0 -0.082031,0.01016 -0.057812,0.01719 -0.1015625,0.06875 -0.035156,0.04141 -0.046094,0.08594 -0.010156,0.04375 -0.010156,0.125781 v 0.438281 h -0.140625 z m 0.3304688,-0.02031 z"
+   id="text26"
+   style="font-size:1.6px;font-family:Helvetica;text-anchor:middle;fill:#f2f0ea"
+   aria-label="in" />
+<!-- snail brand mark -->
+<!-- no snail widget (removed earlier; bottom stays empty) -->
+<!-- mount holes -->
+</svg>

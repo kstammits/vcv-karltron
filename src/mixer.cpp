@@ -48,7 +48,7 @@ struct Mixer : Module {
 struct MixerWidget : ModuleWidget {
 	MixerWidget(Mixer* module) : ModuleWidget() {
 		setModule(module);
-		setPanel(createPanel(asset::plugin(pluginInstance, "res/mixer.svg")));
+		setPanel(createKarltronPanel("mixer"));
 
 		const float jx = 7.5f, kx = 20.f;
 		const float ys[4] = {22.f, 44.f, 66.f, 88.f};
@@ -61,13 +61,12 @@ struct MixerWidget : ModuleWidget {
 
 		KarlKnob* m = createParamCentered<KarlKnob>(mm2px(Vec(kx, 111.f)), module, Mixer::MASTER_PARAM);
 		addParam(m);
+		// snail brand mark, bottom (texture widget; Rack SVG ignores <image>)
 		SnailWidget* sn = new SnailWidget();
 		sn->box.pos = mm2px(Vec(9.6f, 117.3f));
 		sn->box.size = mm2px(Vec(18.6f, 10.2f));
 		addChild(sn);
 		m->setCol(KCOL_GREEN); // as on the render
-
-		// snail brand mark, bottom (texture widget; Rack SVG ignores <image>)
 	}
 };
 
